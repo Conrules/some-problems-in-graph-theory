@@ -1,0 +1,155 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{A Circular Coloring of Haddad's Steiner Triple System of Order 21}{A Circular Coloring of Haddad's Steiner Triple System of Order 21}
+
+\paperabstract{Eslahchi and Rafiey asked whether the circular chromatic number of every Steiner triple system of order at least thirteen equals its weak chromatic number. We answer this question negatively by giving a $(10,3)$-coloring of Haddad's Steiner triple system of order $21$, whose weak chromatic number is four.}{Steiner triple system, circular coloring, cyclic order}
+
+\section{The Question}
+A Steiner triple system on $n$ points is a collection of triples, called blocks, in which each pair of points occurs exactly once. Its weak chromatic number $\chi$ is the least number of colors needed to avoid monochromatic blocks. In a $(p,q)$-coloring each point receives an integer in $\{0,\ldots,p-1\}$ and each block must contain some pair with absolute color difference between $q$ and $p-q$, inclusive. The infimum of $p/q$ over such colorings with positive integral parameters is $\chi_c$.
+
+Eslahchi and Rafiey \cite{B} ask whether $\chi_c=\chi$ for every Steiner triple system of order at least thirteen. Their threshold excludes the familiar seven-point example. We use a different classical system.
+
+\begin{theorem}
+Haddad's system $H$ of order $21$ satisfies $\chi_c(H)\leq10/3<4=\chi(H)$.
+\end{theorem}
+\begin{proof}
+The equality $\chi(H)=4$ is known~\cite{H,E}. Thus it suffices to construct a $(10,3)$-coloring. We give the system in the encoding of \cite{E}. Number the points from $0$ to $20$. At each step take the lexicographically least uncovered pair and complete it to a block by taking the next base-36 digit of the following string as the third point. Mark all three pairs covered. Concatenate the two lines.
+\begin{center}\ttfamily
+2468bcfgjk578achijk867cbjkhi7ihfgkj\\
+8dekjihhijkgfjkhiegedgfkjgfedikkjih
+\end{center}
+Assign the following residues in point order.
+\[
+ (3,3,0,9,3,7,1,8,7,7,2,3,9,6,5,4,2,0,6,9,6).
+\]
+For a block $B$ let $d(B)$ be the largest of the three circular distances $\min\{|c_i-c_j|,10-|c_i-c_j|\}$ on its pairs. The seventy blocks give $31$ values of $3$, $23$ of $4$ and $16$ of $5$. In particular each block contains a pair of absolute difference between $3$ and $7$. Thus the displayed vector is a $(10,3)$-coloring. Grouping the residues into the four intervals $[0,2],[3,5],[6,8],\{9\}$ also gives an ordinary weak four-coloring, since no one interval contains a witnessing pair.
+\end{proof}
+
+\section{Verification of the Coloring}
+We include the complete verification. The first loop removes each pair as soon as it is used. It checks both the triple system and the distribution of $d(B)$ above. The second part verifies the lower bound on $\chi$ independently of the published classification. At point $i$ we test exactly the blocks whose largest point is $i$. The existing colors and at most one new color are tried, in order of first use. Every coloring has a representative in this order by permuting color names. A complete three-coloring would trigger the assertion at depth 21. The program terminates normally and counts $568\,965$ legal prefixes including the empty prefix.
+{\small
+\begin{verbatim}
+from itertools import combinations
+code = ('2468bcfgjk578achijk867cbjkhi7ihfgkj'
+        '8dekjihhijkgfjkhiegedgfkjgfedikkjih')
+c = [3,3,0,9,3,7,1,8,7,7,2,3,9,6,5,4,2,0,6,9,6]
+pairs = set(combinations(range(21), 2))
+prev = [[] for _ in c]
+dist = []
+for symbol in code:
+    u, v = min(pairs)
+    a, b, d = sorted([u, v, int(symbol, 36)])
+    assert 0 <= a < b < d < 21
+    edges = list(combinations([a,b,d], 2))
+    for e in edges:
+        pairs.remove(e)
+    ds = [abs(c[i]-c[j]) for i,j in edges]
+    dist.append(max(min(a,10-a) for a in ds))
+    prev[d].append((a,b))
+assert not pairs
+assert sorted(dist) == [3]*31 + [4]*23 + [5]*16
+
+def search(x):
+    i = len(x)
+    assert i < 21
+    count = 1
+    for h in range(min(3, max(x, default=-1)+2)):
+        if all(not (x[a] == x[b] == h) for a,b in prev[i]):
+            count += search(x+[h])
+    return count
+
+print(search([]))
+\end{verbatim}
+}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{B} C. Eslahchi and A. Rafiey, \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf\#page=53}{BCC problem 18.11}, British Combinatorial Conference, 2001, DM402.
+\bibitem{H} Haddad, On the chromatic numbers of Steiner triple systems, J. Combin. Des. 7 (1999), 1--10.
+\bibitem{E} G. Erskine and T. S. Griggs, \href{https://doi.org/10.1016/j.disc.2024.114158}{Properties of Steiner triple systems of order 21}, Discrete Math. 347 (2024), 114158, Sections 3--4.
+\end{thebibliography}
+
+\end{document}

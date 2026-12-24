@@ -1,0 +1,141 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Defective Colorings of Unions of Planar and Outerplanar Graphs}{Defective Colorings of Unions of Planar and Outerplanar Graphs}
+
+\paperabstract{We construct graphs whose edges partition into $p$ planar and $o$ outerplanar layers and whose chromatic number with defect $d$ is exactly $2p+o+2$, for $0\leq d\leq2(p+o)-1$. Deleting any vertex or edge lowers this number by one. For two layers and defect two, the constructions have orders $364$, $121$ and $40$, answering three questions of Yancey.}{defective coloring, graph thickness, planar graph, outerplanar graph}
+
+\section{The Decomposition Problem}
+In a coloring with defect $d$ each vertex has at most $d$ neighbors of its own color. A planar layer is a spanning planar subgraph. An outerplanar layer additionally admits a plane drawing with all vertices on its outer face. The thickness of a graph is the minimum number of planar layers partitioning its edges.
+
+Yancey \cite{Y} asks whether two planar layers can obstruct five colors with defect two, and how the question changes if one or both layers must be outerplanar. We use the standard recursive obstruction to defective coloring \cite[Lemma 1]{W}. We show that it is critical for coloring with defect $d$ and give a partition of its edges into the required layers.
+
+\begin{theorem}\label{main}
+Let $p,o\geq0$ be integers with $t=p+o\geq1$. For every integer $0\leq d\leq2t-1$ there is a connected graph whose edges partition into $p$ planar layers and $o$ outerplanar layers and for which exactly $2p+o+2$ colors are needed at defect $d$. Every proper subgraph admits such a coloring with $2p+o+1$ colors. Its order is
+$\sum_{i=0}^{2p+o+1}(d+1)^i$.
+\end{theorem}
+
+\section{The Tree and Its Layers}
+Put $b=d+1$ and $h=2p+o+2$. Start with a complete rooted $b$-ary tree of $h$ levels, numbering the root level zero. Form $G_h$ by joining every vertex to every strict descendant.
+
+\begin{lemma}
+For each $h\geq1$ the least number of colors in a coloring of $G_h$ with defect $d$ is $h$. Deleting any vertex or edge lowers this number by one.
+\end{lemma}
+\begin{proof}
+Coloring by depth gives a proper $h$-coloring. Conversely, the root has at most $d$ descendants of its own color. As $b=d+1$, some child subtree avoids that color. It induces $G_{h-1}$, so induction gives the lower bound, starting with a single vertex.
+
+We next prove the deletion assertion by induction on $h$. It is clear for $h=1$. Suppose $h\geq2$. If we delete the root, coloring the remaining levels by depth suffices. In every other case give the root color one and distinguish a child subtree containing the deleted vertex or the lower end of the deleted edge. In each of the $d$ other child subtrees, give color one to its root and color the remaining levels by depth with colors $2,\ldots,h-1$. The vertices of color one now induce a star with $d$ leaves.
+
+If the deletion is within the distinguished subtree, use induction there with colors $2,\ldots,h-1$. If the deleted edge joins the original root to a descendant $v$, first color the distinguished subtree minus $v$ with these same colors by induction, and then give $v$ color one. It has no neighbor of color one, since the edge to the root was deleted and different child subtrees are anticomplete. Thus $h-1$ colors always suffice. Fewer cannot suffice, since in either case we could restore the graph using one extra color for the deleted vertex or for one end of the deleted edge.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+Assign the $2p+o$ depths $0,\ldots,h-3$ to the $t$ layers, with two depths for each planar layer and one for each outerplanar layer. For an edge whose shallower endpoint has one of these depths, place it in the layer assigned to that depth. What remains consists precisely of the edges from each vertex at depth $h-2$ to its $b$ leaf children. At each such vertex partition these edges among the $t$ layers with at most two per layer. This is possible since $b\leq2t$. The rules give every edge a unique layer.
+
+In a layer assigned one depth $r$, vertices above $r$ are isolated. Each vertex at depth $r$ is adjacent to all vertices below it in its subtree, and these subtrees are disjoint. After deleting this universal vertex in one subtree, only isolated vertices, single edges and paths on three vertices remain. A disjoint union of paths with one universal vertex added is outerplanar. Place the universal vertex first on a circle, list the paths consecutively in path order around the rest of the circle, and draw straight chords. Only the edges from the universal vertex can be diagonals, so no pair crosses.
+
+Now take a layer assigned depths $r<s$. Again separate the subtrees rooted at depth $r$. In one such subtree delete its root. The remaining graph has exactly the single-depth structure just considered, with centers at depth $s$ and possibly isolated vertices above $s$. It is outerplanar. Restoring the root as a universal vertex preserves planarity, since all vertices lie on a common face and the new edges can be drawn in that face. Equivalently, use the circular drawing on one hemisphere and join to a pole on the other. Thus all required embeddings exist. By the lemma, $G_h$ requires $h$ colors at defect $d$ and every proper subgraph is colorable with $h-1$ colors. There are $b^i$ vertices at depth $i$, giving the stated order.
+\end{proof}
+
+\section{Two Layers}
+Taking $d=2$ gives the following instances of \textbf{Theorem~\ref{main}}. The last column is the number of colors ruled out at this defect.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Layers & Levels & Vertices & Colors\\ \midrule
+Two planar & 6 & 364 & 5\\
+One planar and one outerplanar & 5 & 121 & 4\\
+Two outerplanar & 4 & 40 & 3\\ \bottomrule
+\end{tabular}
+\end{center}
+The first graph has thickness exactly two because a root-to-leaf chain induces $K_6$. Every planar graph is properly four-colorable, so the least thickness obstructing five colors with defect two is exactly two. This settles Question 1 of \cite{Y}, and the last two rows settle both parts of Question 3. The same three obstructions hold for defect three by changing the branching factor to four.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{Y} M. Yancey, \href{https://dwest.web.illinois.edu/regs/impthic.html}{Thickness for improper colorings}, REGS (2012), Questions 1 and 3.
+\bibitem{W} D. R. Wood, \href{https://www.combinatorics.org/DS23}{Defective and clustered graph colouring}, Electron. J. Combin., Dynamic Survey 23 (2018).
+\end{thebibliography}
+
+\end{document}

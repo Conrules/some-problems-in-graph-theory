@@ -1,0 +1,201 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Antimagic Edge Labelings of Odd Prisms\\with Vertex Sums of Difference Four}{Antimagic Edge Labelings of Odd Prisms with Vertex Sums of Difference Four}
+
+\paperabstract{For every odd $n\geq7$, we construct a bijection from the edges of the prism $C_n\square P_2$ to $\{1,\ldots,3n\}$ for which the vertex weights form an arithmetic progression of difference four. We use reflection and exchange of the two layers to reduce the problem to two multiset identities on a path. Five families of affine formulas and three modifications at the ends of the path give the required identities. The proof includes a finite symbolic certificate.}{antimagic labeling, prism, arithmetic progression}
+
+\section{Introduction}
+Ba\v ca and Holl\"ander \cite{BH} studied labelings of the ordinary prism by consecutive integers. Its vertex weights are the sums on the three incident edges. The following assertion is the odd-order conjecture recorded in \cite[Section 6.2]{G}, also attributed there to Bodendiek and Walther.
+\begin{theorem}\label{main}
+For each odd $n\ge7$ there is a bijection from $E(C_n\square P_2)$ to $[3n]$ whose vertex weights are
+\[
+ (n+7)/2+4j,\qquad 0\le j<2n.
+\]
+\end{theorem}
+Indeed, if the first weight is $w$, then summing the $2n$ weights counts each edge label twice. Thus $2n(w+2(2n-1))=3n(3n+1)$, which forces $w=\frac{n+7}{2}$. A related claim for generalized Petersen graphs appears in \cite[Conjecture 3]{V}. Each of its two printed weight sets contains successive entries differing by seven. Such entries cannot both lie in a progression of difference four, so those displayed sets do not verify the assertion. We give a separate construction.
+
+\section{Reduction to Two Multiset Identities}
+Write $n=2m+1$ and $c=3m+2$. The edge labels are symmetric about $c$ and the weights are symmetric about $3c$. We therefore require reflection followed by exchange of the layers to send every label $x$ to $2c-x$. Index both rims cyclically by $-m,\ldots,m$. Take three integer sequences $S,R,e$ of length $m$, indexed from zero, and a terminal integer $J$. On the upper rim label the edges $i(i+1)$ and $(-i)(-i-1)$, $0\le i<m$, respectively by
+\[
+ c+S_i+e_i,\qquad c-S_i+e_i .
+\]
+Give the closing edge from $m$ to $-m$ label $c+J$. Reflect the upper rim across zero and replace each label $x$ by $2c-x$ on the lower rim. Rungs at $\pm(i+1)$ receive $c\pm R_i$, and the rung at zero receives $c$.
+
+\begin{lemma}\label{lem}
+Set $S_m=0$, $e_m=J$. It suffices that $e_0=1$, $|e_i+e_{i+1}|=2$ for $0\le i<m$, and that the following multiset equalities hold:
+\[
+\begin{aligned}
+ \{|J|\}\uplus\biguplus_{i<m}\{|S_i-e_i|,|S_i+e_i|,|R_i|\}&=[3m+1],\\
+ \{|S_i+S_{i+1}+R_i|:0\le i<m\}&=\{8,16,\ldots,8m\}.
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Apart from the central rung all edge labels occur in complementary pairs. The first identity gives every absolute deviation from $1$ to $3m+1$ once per pair. Hence the labels are precisely $1,\ldots,2c-1$, with $2c-1=3n$. Subtract $3c$ from every vertex weight. Reflection and layer exchange negate these deviations. The upper vertex at zero has deviation $2e_0$. At each positive coordinate $i+1$ the two layers give
+\[
+ S_i+S_{i+1}+R_i\ \pm\ (e_i+e_{i+1}).
+\]
+The second identity and $|e_i+e_{i+1}|=2$ now give, up to reflection, the absolute deviations $2$ and $8j\pm2$ for $1\le j\le m$. Restoring both signs gives exactly the requested progression starting at $3c-8m-2=m+4$.
+\end{proof}
+
+\section{Construction and Verification}
+The tables in \texttt{checks/verify.py} are part of the proof. We explain the common interval argument which verifies the identities for all parameter values in each table. Put $m=8k+r$ with $0\le r<8$. Except when specified set all $e_i=J=1$.
+
+\subsection{The six initial cases}
+For the six exceptional values use these sequences. Only at $m=10$ change the final $e$ to $-3$ and $J$ to five.
+\begin{center}\small
+\begin{tabular}{cll}
+\toprule
+$m$&$S$&$R$\\\midrule
+3&$6,9,5$&$9,2,3$\\
+4&$-4,3,9,10$&$-7,12,13,6$\\
+5&$-7,-15,-14,-3,4$&$-10,-11,-7,-9,12$\\
+6&$-7,-15,-14,-8,4,3$&$-18,-19,-10,-12,17,-11$\\
+7&$-8,-14,-21,-11,-7,4,3$&$-18,-21,-16,-14,19,17,-11$\\
+10&$19,29,30,8,12,18,24,2,7,13$&$24,21,26,-12,2,14,22,15,-4,27$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct substitution verifies \textbf{Lemma~\ref{lem}}. For all remaining cases $k\ge1$, and $k\ge2$ when $r=2$.
+
+\subsection{The four base families}
+For $r=0,3,6,7$ use row family $r$ of \texttt{TABLES}. Triples $(a,b,c')$ denote $ak+bt+c'$ and pairs $(a,c')$ denote $ak+c'$. A row $(X,Y,C,\ell)$ supplies $(S_i,R_i)=(X,Y)$ for $0\le t<k+\ell$. Read by increasing $t$, then in table order. Each family has eight rows. The first $r$ have $\ell=1$ and the others $\ell=0$. Hence there are $8k+r$ positions.
+
+We first describe the interval test used in \texttt{base\_symbolic}. For each row the next $X'$ uses the next row at $t$, or row zero at $t+1$ after row seven. The last virtual value is zero by substitution at $t=k$ in row $r$. Check $C=\pm(X+X'+Y)$ coefficientwise. For each of $X-1,X+1,Y,C$ evaluate at $t=0,k+\ell-1$. Choose a common sign making both endpoints positive for all $k\ge1$. This amounts to a nonnegative slope in $k$ and value at least one for $k=1$. Affinity in $t$ gives the same sign throughout, and the coefficient of $t$ has absolute value eight.
+
+Thus each row gives intervals with step eight. For label residues choose representatives $u=2,\ldots,9$ and write values as $8z+u$. For weights use $8z$. Sorting the intervals by lower endpoint at $k=1$ gives the following endpoint identities, tested as pairs of coefficients in $k$:
+\[
+\begin{array}{c|cc}
+ &\text{first rank}&\text{one past last rank}\\\hline
+\text{labels of residue }u &0&3k+\lfloor(3r+1-u)/8\rfloor+1\\
+\text{weights}&1&8k+r+1
+\end{array}
+\]
+Each successive interval starts one after the previous end, coefficientwise. Their positive lengths therefore certify this same ordering for every $k$. The terminal label one completes the first multiset.
+
+\subsection{Replacing the two ends of a path}
+For $r=1,2,4$ begin with family $b$ and use the corresponding entry $(b,L,F,E,J,Q)$ of \texttt{PATCHES}. The parameters are
+\[
+\begin{array}{c|rrrrr}
+r&b&L&F&E&J\\\hline
+1&0&2&5&0&5\\
+2&0&3&5&1&1\\
+4&3&1&4&1&1
+\end{array}
+\]
+Split $Q$ into its first $L+E$ entries $U$, a single marker with second component $y$, and a remaining list to read backwards as $P$. Each ordinary entry gives $(S,R,e)$. For $S,e$ concatenate $P$, the old path stripped of its first $F$ and last $L$ entries, and $U$. For $R$ do the same but remove one more old entry at the right and append $y$ at the very end. The unchanged middle has length at least one since $8k+b>F+L$.
+
+Each term in \textbf{Lemma~\ref{lem}} involves only one position and its successor. Thus all terms strictly inside the retained interval cancel when the two identities are compared. Accordingly, \texttt{patch\_check} compares only changed terms in the two multisets, including the old last surviving center's outgoing rung and weight. All nearby formulas are affine in $k$ by using $t=0,k-1,k$ as appropriate. For an absolute value fix the sign by making the slope nonnegative and checking positivity at one. Compare the sorted coefficient pairs of the new labels with those of the removed labels, including the old terminal one, augmented by
+\[
+ 24k+3b+2,\ldots,24k+3r+1 .
+\]
+The new side includes $|J|$. For weights the added entries are $64k+8j$ for $b<j\le r$. Both comparisons give equality. The short offset list obtained by replacing the unchanged middle by one entry equal to one starts with one and every consecutive pair, including the terminal $J$, sums to $\pm2$. Repeating the middle ones preserves this property.
+
+\subsection{The remaining residue class}
+Use \texttt{five\_S} and \texttt{five\_R}. For each row $(b,c',d,s,\ell)$ the affine expression is
+\[
+ s\big(8bk+c'+8t\big)\quad(d=1),\qquad
+ s\big(8bk+c'+8(k+\ell-1-t)\big)\quad(d=-1).
+\]
+Read as before. Temporarily keep the virtual next center from row five at $t=k$. The same interval comparison gives the label range $[2,24k+16]$ and weights $8,16,\ldots,64k+40$. Replace the final five centers and six rungs by
+\[
+\begin{aligned}
+ S_{\rm end}&=(-24k-14,-24k-15,-24k-11,-8k-3,16k+8),\\
+ R_{\rm end}&=(-8k-5,-16k-11,-8k-6,-8k-10,3,8k+8).
+\end{aligned}
+\]
+The six old positions start at row seven with $t=k-1$, followed by rows zero through four at $t=k$. Comparing absolute affine pairs preserves all sixteen affected labels and six weights, now with virtual center zero. This is the final comparison in \texttt{five\_symbolic}.
+
+These cases exhaust $m\geq3$. By \textbf{Lemma~\ref{lem}}, this proves \textbf{Theorem~\ref{main}}. In addition to the symbolic verification, \texttt{checks/verify.py} computes the labels directly on the prism for every odd $n$ from $7$ to $2401$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{3}
+\bibitem{BH} M. Ba\v ca and I. Holl\"ander, \href{https://combinatorialpress.com/article/ars/Volume\%20048/volume-48-paper-29.pdf}{On $(a,d)$-antimagic prisms}, Ars Combinatoria \textbf{48} (1998), 297--306.
+\bibitem{G} J.~A. Gallian, \href{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf\#page=249}{A dynamic survey of graph labeling}, Electronic Journal of Combinatorics, DS6, 29th edition (2026), pp.~249, 258.
+\bibitem{V} S. Vimala and A. Nagarani, \href{https://www.researchpublish.com/upload/book/Solutions\%20of\%20the\%20Open-2678.pdf\#page=3}{Solutions of the open problems in antimagic valuations}, International Journal of Mathematics and Physical Sciences Research \textbf{3}(2) (2015--2016), 48--52.
+\end{thebibliography}
+
+\end{document}

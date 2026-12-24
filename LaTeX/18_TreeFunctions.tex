@@ -1,0 +1,305 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Infima and Attainment for Domination\\and Irredundance Functions on Trees}{Infima and Attainment for Domination and Irredundance Functions on Trees}
+
+\paperabstract{We prove that the infimum weight of a positive minimal dominating function and the infimum weight of a maximal fractional irredundant function are integers whenever the closed-neighborhood matrix is balanced. On trees we compute both values and decide whether they are attained in linear time. The same criterion for strict feasibility applies to a polytope and to its minimum-weight face, allowing us to decide attainment without enumerating the optimal solutions. We also construct trees on which the first infimum is arbitrarily large compared with the domination number.}{tree, fractional domination, irredundance, dynamic programming}
+
+\section{Introduction}
+
+For a finite simple graph $G$ and a function $f:V(G)\to[0,1]$
+write $c_f(w)=\sum_{u\in N[w]}f(u)$ and $|f|=\sum_u f(u)$.
+Here $N[w]$ is the closed neighborhood. We consider the following
+two questions from Hedetniemi's list \cite[Problems 7 and 13]{list}.
+\begin{enumerate}[leftmargin=*]
+\item A positive minimal dominating function has $f(u)>0$ for all
+$u$, $c_f(w)\ge1$ for all $w$, and for each $u$ some $w\in N[u]$
+with $c_f(w)=1$. The last condition is exactly coordinatewise
+minimality under domination. Existence on every graph is known
+\cite{positive}. Write $m_+(G)$ for the infimum of its possible
+weights.
+\item An irredundant function has, for each $u$ with $f(u)>0$,
+a witness $w\in N[u]$ with $c_f(w)=1$. Maximality means that
+no different irredundant function dominates it coordinatewise.
+The infimum of the weights of maximal functions is
+$\operatorname{ir}_f(G)$. Here the original question specifies
+rational coordinates.
+\end{enumerate}
+
+\begin{theorem}\label{main}
+If the closed-neighborhood matrix is balanced then both infima
+are integers. On an $n$-vertex tree one can compute both values
+and decide attainment in $O(n)$ time on a word RAM. Consequently
+one can decide existence at weight at most $K$, with additional
+cost for reading and comparing the threshold.
+\end{theorem}
+
+There are two difficulties. The maximality condition excludes simultaneous increases on an arbitrary set of vertices. Also, the infimum need not be attained, even on a tree. We first reduce maximality to a condition on closed neighborhoods. We then apply a single criterion for strict inequalities, first to decide which regions are nonempty and then to decide whether an optimal face meets such a region.
+
+\section{A Local Characterization of Maximality}
+
+Call a function weakly irredundant if each positive coordinate
+has a witness with $c_f(w)\le1$. The weak set is downward closed.
+It is compact, since at each $u$ the condition is a finite disjunction
+of $f(u)=0$ and closed inequalities.
+
+\begin{lemma}
+The maximal weakly irredundant functions coincide with the maximal
+irredundant functions.
+\end{lemma}
+\begin{proof}
+If a positive coordinate of a maximal weak function has no tight
+witness, some witness is strictly below one and the coordinate
+itself is less than one. None of the rows containing this coordinate
+is tight. A sufficiently small increase therefore preserves every
+row's comparison with one, a contradiction. Thus every maximal
+weak function is irredundant and hence maximal in the smaller class.
+Conversely, if an irredundant function has a strict extension in
+the weak set, maximize the weight in the compact weak set above
+the original function. The maximizer is a strict extension and is
+maximal weak, hence irredundant. For rational initial data this
+maximizer can be taken rational, since the feasible set is a finite
+union of rational polytopes.
+\end{proof}
+
+\begin{lemma}\label{test}
+A weakly irredundant $f$ is maximal exactly when for every $v$
+with $f(v)<1$ at least one of the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $f(v)=0$ and every row indexed by $N[v]$ has sum at least one.
+\item Some $u$ with $f(u)>0$ has the property that every weak
+witness $w$ of $u$ is tight and contains $v$ in $N[w]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In (a), increasing $v$ would leave $v$ without a witness. In (b)
+it would remove every witness of $u$. If both fail, each old
+positive coordinate has a witness that is slack or unaffected.
+A newly positive $v$ would itself have a slack witness. Finiteness
+allows one positive increment small enough for all these witnesses.
+Downward closure reduces any possible strict extension to a
+single-coordinate increase.
+\end{proof}
+
+\section{Strict Patterns and Integral Witnesses}
+
+Use two partitions $P=(Z,M,O;L,E,H)$ of the vertex set.
+The first records zero, strictly intermediate and unit coordinates.
+The second records neighborhood sums below, equal to and above one.
+For the irredundance problem require the weak condition and
+\textbf{Lemma~\ref{test}}. For the positive problem require $Z=L=\varnothing$
+and a vertex of $E$ in every closed neighborhood. Denote the
+appropriate local requirement by $A(P)$. It uses only adjacency,
+equality and membership in the six sets.
+
+Let $Q_P$ be the subset of the unit cube defined by
+\[
+ x_Z=0,\quad x_O=1,\qquad
+ c_x(w)\begin{cases}
+ \le1 & w\in L,\\
+ =1 & w\in E,\\
+ \ge1 & w\in H.
+ \end{cases}
+\]
+If a point of the prescribed strict pattern exists, $Q_P$ is its
+region's closure. Indeed, every point of $Q_P$ can be approximated
+by taking positive convex combinations with that strict point.
+
+\begin{lemma}
+If the closed-neighborhood matrix is balanced, each $Q_P$ is integral.
+\end{lemma}
+\begin{proof}
+Recall that a zero-one matrix is balanced if it has no odd-order
+square submatrix with two ones in each row and column. At a vertex $x$ of $Q_P$, let $B$ consist of the neighborhood rows tight at $x$.
+The packing polytope $\{y\in[0,1]^V:By\le\mathbf 1\}$ is integral
+by the balanced-matrix theorem \cite{FHO}, since taking row subsets
+and appending unit rows preserves balance. The tight rows together
+with the tight coordinate bounds uniquely determine $x$. They
+remain tight constraints in the packing polytope, so $x$ is also
+a vertex there. Thus $x$ is binary.
+\end{proof}
+
+We now give a common criterion for feasibility and attainment.
+
+\begin{lemma}\label{average}
+Let $Q\subseteq[0,1]^n$ be an integral polytope and let $\ell_1,\ldots,\ell_s$ be affine functions nonnegative on $Q$. For every nonempty face $F$ of $Q$, including $Q$ itself, the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Some $x\in F$ satisfies $\ell_i(x)>0$ for all $i$.
+\item For each $i$ there is a binary point $x_i\in F$ satisfying $\ell_i(x_i)>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Every point of $F$ is a convex combination of vertices of $F$, all of which are binary vertices of $Q$. A strict inequality at the combination must hold at some summand. Conversely, if $s>0$, average the $s$ points in \textup{(ii)}. For each $i$ one summand gives a positive value and all the others give nonnegative values. For $s=0$, take any vertex of $F$. In either case the resulting point is rational.
+\end{proof}
+
+Write $C(P,D)$ if the incidence vector of $D\subseteq V$ belongs to $Q_P$. Let $S(P)$ denote the following conditions, where each set $D$ is required to satisfy $C(P,D)$.
+\begin{enumerate}[leftmargin=*]
+\item At least one such $D$ exists.
+\item For each $v\in M$, one such $D$ contains $v$ and another omits $v$.
+\item For each $w\in L$, some such $D$ misses $N[w]$ entirely, and for each $w\in H$, some such $D$ meets $N[w]$ at least twice.
+\end{enumerate}
+The first condition gives nonemptiness. The other two express \textup{(ii)} of \textbf{Lemma~\ref{average}} for $Q_P$ and the strict inequalities $x_v>0$, $1-x_v>0$ on $M$, $1-c_x(w)>0$ on $L$ and $c_x(w)-1>0$ on $H$. Hence $S(P)$ is equivalent to the existence of a point with exactly the prescribed pattern.
+
+For either problem, the desired infimum therefore equals
+\[
+ m=\min\{|D|: R(P,D)\},\qquad
+ R(P,D)=A(P)\land S(P)\land C(P,D).
+\]
+Indeed each admissible strict region has the same infimum as its
+closure, whose minimum occurs at a binary point. There are finitely
+many patterns. A binary minimizer of the closure need not have the
+strict pattern itself.
+
+\section{A Second Pass for Attainment}
+
+Trees have totally balanced closed-neighborhood matrices by
+Farber's characterization of strongly chordal graphs \cite{Farber}.
+All tests in $R$ are fixed monadic second-order formulas, using
+vertex-set quantification. Counting up to two in a neighborhood
+requires only two vertex variables. Root the tree and use its
+first-child, next-sibling binary encoding, where original children
+are definable by reachability along a sibling chain. The standard
+tree automaton construction for monadic second-order optimization
+\cite{ALS} gives a fixed finite automaton on trees labeled by
+membership bits for $P,D$.
+
+For a vertex $v$ and state $q$, let $b_v(q)$ be the least number
+of $D$ bits equal to one in a labeling and run of its subtree
+ending in $q$. For each transition take the sum of the child costs
+and the local $D$ bit, minimizing over compatible child states
+and local labels. Use infinity for infeasible states. The least
+accepting cost at the root is $m$. This takes linear time as
+there are constantly many states and costs at most $n$.
+
+At each node record the finite set of transitions attaining a
+finite minimum for their output state, including their local labels.
+At the root also record the accepting states of cost $m$. A run is
+globally optimal exactly when it uses these recorded transitions
+and ends at a recorded accepting state. Sufficiency follows by
+induction. For necessity, replacing a suboptimal subtree by a less
+expensive one with the same state would preserve acceptance and
+lower the total cost. The replacement is allowed to change local
+pattern labels because the first minimization ranged over all of
+them.
+
+On the resulting labeled tree, the relation $R^*(P,D)$ asserting the existence of such a run is itself a fixed monadic second-order formula. We quantify one vertex set per state and check the transitions locally. Replace each requirement $C(P,D)$ in $S(P)$ by $R^*(P,D)$ and denote the new condition by $S^*(P)$. A second linear-time pass decides whether there is a pattern $P$ with $A(P)$ and $S^*(P)$.
+
+Indeed, for any admissible pattern $P$ with $S(P)$, the set $F_P=\{x\in Q_P:\sum_v x_v=m\}$ is either empty or a minimum-weight face of $Q_P$. By optimality of the recorded runs, the binary points of $F_P$ are exactly the incidence vectors satisfying $R^*(P,D)$. Thus the first condition in $S^*(P)$ rules out the empty face, and the remaining conditions apply \textbf{Lemma~\ref{average}} to $F_P$. It is essential here that the same $P$ be used for all the witnesses, although $D$ may vary. This proves that the second pass decides attainment, including attainment by rational coordinates.
+
+For a threshold $K<m$ the answer is negative, and for $K>m$ the definition of the infimum gives a positive answer. When $K=m$, use the second pass. This proves \textbf{Theorem~\ref{main}}.
+
+\section{An Unbounded Gap}
+
+For $k\geq2$ take a vertex $v$ adjacent to $k$ vertices $u_1,\ldots,u_k$, and give each $u_i$ exactly $r_i\geq2$ additional leaves. The domination number is $k$. The set of all $u_i$ dominates the tree, and a dominating set must meet the closed neighborhood of a leaf at each $u_i$. These $k$ neighborhoods are disjoint.
+
+Let $a_i=f(u_i)$ for a positive minimal dominating function. Each row at $u_i$ has sum strictly greater than one since it properly contains a leaf row and all coordinates are positive. Therefore each leaf can have a tight witness only at itself, and $v$ can have one only at $v$. The leaves at $u_i$ have value $1-a_i$, and $f(v)=1-\sum_i a_i$. Conversely, any positive $a_i$ with $\sum_i a_i<1$ give a positive minimal dominating function in this way. Its weight is
+\[
+ 1+\sum_{i=1}^k r_i-\sum_{i=1}^k r_i a_i.
+\]
+The last sum is strictly less than $\max_i r_i$ and can be made arbitrarily close to it by letting one $a_i$ with largest $r_i$ tend to one. Thus $m_+(G)=1+\sum_i r_i-\max_i r_i$, and this infimum is not attained. For $k=2$ and $r_1=r_2=r$ this gives $m_+(G)=r+1$ and $\gamma(G)=2$. Hence the ratio is unbounded.
+
+\Needspace{23\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{list} S. T. Hedetniemi,
+\href{https://people.computing.clemson.edu/~hedet/domination.html}
+{Problems on Domination, Irredundance and Independence in Graphs}
+(1998), Problems 7 and 13.
+\bibitem{positive} E. J. Cockayne, G. Fricke, S. T. Hedetniemi and
+C. M. Mynhardt, Properties of minimal dominating functions of graphs,
+\emph{Ars Combin.} \textbf{41} (1995), 107--115.
+\bibitem{FHO} D. R. Fulkerson, A. J. Hoffman and R. Oppenheim,
+On balanced matrices, \emph{Math. Programming Study} \textbf{1}
+(1974), 120--132.
+\bibitem{Farber} M. Farber,
+\href{https://doi.org/10.1016/0012-365X(83)90154-1}
+{Characterizations of strongly chordal graphs},
+\emph{Discrete Math.} \textbf{43} (1983), 173--189.
+\bibitem{ALS} S. Arnborg, J. Lagergren and D. Seese,
+\href{https://doi.org/10.1016/0196-6774(91)90006-K}
+{Easy problems for tree-decomposable graphs},
+\emph{J. Algorithms} \textbf{12} (1991), 308--340.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,186 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{The Super Edge-Magic Deficiency of Disjoint Complete Bipartite Graphs}{The Super Edge-Magic Deficiency of Disjoint Complete Bipartite Graphs}
+
+\paperabstract{Ichishima and Oshima conjectured that $\mu_s(mK_{s,t})=m(st-s-t)+1$ for $m\geq1$ and $s,t\geq2$. We give a labeling showing that $\mu_s(2K_{2,4})\leq2$, whereas the proposed value is five. A finite enumeration gives equality in our bound. We extend the labeling to independent blow-ups of bipartite graphs and odd numbers of disjoint copies. As a consequence the difference between the conjectured value and the deficiency can be arbitrarily large even when both part sizes tend to infinity.}{super edge-magic labeling, deficiency, complete bipartite graph}
+
+\section{Introduction}
+For a graph with $p$ vertices and $q$ edges a super edge-magic labeling assigns $1,\ldots,p+q$ bijectively to its vertices and edges, assigns $1,\ldots,p$ to the vertices and makes the sum of each edge label and its endpoint labels constant. The super edge-magic deficiency $\mu_s(G)$ is the least number of isolated vertices one must adjoin for such a labeling to exist, with value $\infty$ if impossible. Write $mG$ for $m$ disjoint copies of $G$. Ichishima and Oshima~\cite[Conjecture~1]{io} proposed
+\begin{equation}\label{io}
+ \mu_s(mK_{s,t})=m(st-s-t)+1\qquad (m\ge1,\ s,t\ge2).
+\end{equation}
+
+We disprove~\eqref{io} using the consecutive-sum characterization~\cite[Lemma~1.1]{io}. Assign distinct vertex labels from $[1,M]$, where all intervals here are integer intervals. If the $q$ endpoint sums run through $[a,a+q-1]$ once each, fill the missing labels with isolates. Give an edge of endpoint sum $h$ the label $M+q+a-h$. The resulting edge labels occupy $[M+1,M+q]$, as required. Conversely the magic sum forces consecutive endpoint sums.
+
+\begin{theorem}\label{small}
+We have $\mu_s(2K_{2,4})=2$.
+\end{theorem}
+\begin{proof}
+Use these vertex labels on the two parts of each component.
+\begin{center}
+\begin{tabular}{cllc}
+\toprule
+Component & Small part & Large part & Endpoint sums\\
+\midrule
+1 & $\{1,3\}$ & $\{4,5,8,9\}$ & $[5,12]$\\
+2 & $\{2,6\}$ & $\{11,12,13,14\}$ & $[13,20]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sums run through $[5,20]$ without repetition. Giving the two isolated vertices labels $7$ and $10$ and using the rule above gives magic sum $35$. Thus $\mu_s(2K_{2,4})\leq2<5$, which already disproves~\eqref{io}.
+
+To exclude $M=12,13$, enumerate disjoint sets $A,B\subseteq[1,M]$ of sizes two and four. Retain $(A\cup B,A+B)$ when the sumset has size eight and span at most fifteen. For each integer $3\le a\le 2M-16$, discard records whose sumsets fall outside $I=[a,a+15]$. For every remaining record $(V,S)$ inspect all records $(W,I\setminus S)$. A labeling exists exactly when one such pair satisfies $V\cap W=\varnothing$. Indeed, the bounds on $a$ follow from the extreme sums $3$ and $2M-1$, and any permissible labeling gives the two records by restricting to the two components. The integer enumeration in \texttt{replay.py} gives the following counts, with ordered pairs counted over all starts $a$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$M$ & Retained before fixing $a$ & Complementary pairs & Disjoint pairs\\
+\midrule
+12 & 4,124 & 2,912 & 0\\
+13 & 7,241 & 7,740 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus fewer than two isolates cannot suffice.
+\end{proof}
+
+\section{Independent Blow-ups and Disjoint Copies}
+
+Let $G$ be a bipartite graph with a fixed bipartition $(X,Y)$. For positive integers $R,L$, form $G_{R,L}$ by replacing each vertex of $X$ by $R$ independent vertices and each vertex of $Y$ by $L$ independent vertices. Replace every edge by all edges between the corresponding sets of copies.
+
+\begin{lemma}\label{copies}
+Suppose that $G$ admits distinct vertex labels from $[1,M]$ giving consecutive endpoint sums without repetition. For every odd $d\geq1$,
+\[
+ \mu_s(dG_{R,L})\leq d\bigl(MLR-R|X|-L|Y|\bigr).
+\]
+\end{lemma}
+\begin{proof}
+First multiply each label on $X$ by $L$. Replace each vertex of $Y$ of label $b$ by $L$ copies with labels $(b-1)L+1,\ldots,bL$. Distinct old labels give disjoint intervals of labels. Each edge with old sum $a$ now gives $L$ edges with sums $[(a-1)L+1,aL]$, each occurring once. These intervals are consecutive as $a$ varies. Interchanging the parts and repeating the construction with $R$ gives the required labeling of $G_{R,L}$ in $[1,MLR]$.
+
+Put $d=2h+1$ and index the copies by $i=0,\ldots,d-1$. In copy $i$ replace the labels $a,b$ on the two parts by
+\[
+ d(a-1)+1+i,\qquad d(b-1)+1+((i+h)\bmod d),
+\]
+respectively. Both offsets are permutations of $0,\ldots,d-1$, so all vertex labels are distinct. The sum of the offsets is $2i+h$ for $0\leq i\leq h$ and $2i-h-1$ for $h+1\leq i\leq2h$. These two progressions give every integer from $h$ to $3h$ once. Thus the $d$ copies of each edge give an interval of $d$ consecutive sums, and increasing the old sum by one translates this interval by $d$. The result follows by subtracting the number of vertices from the available $dMLR$ labels.
+\end{proof}
+
+\begin{theorem}
+For positive integers $L,R$ and odd $d\geq1$,
+\[
+ \mu_s(2dK_{2R,4L})\leq d(14LR-4R-8L).
+\]
+The right side is smaller than the value in~\eqref{io} by $2dLR+1$.
+\end{theorem}
+\begin{proof}
+Apply \textbf{Lemma~\ref{copies}} to the labeling in \textbf{Theorem~\ref{small}} with $M=14$, $|X|=4$ and $|Y|=8$. The proposed value is $2d(8LR-2R-4L)+1$, which gives the difference.
+\end{proof}
+
+\section{A Second Family}
+\begin{proposition}
+If $r\ge3$, then $\mu_s(2K_{2,3r})\le 2r-3$.
+\end{proposition}
+\begin{proof}
+Use the pairs of parts $(A,B)$ and $(C,D)$ given by
+\[
+\begin{aligned}
+ A&=\{r+1,2r+1\},&
+ C&=\{2r,7r\},\\
+ B&=[1,r]\cup[2r+2,3r+1]\cup[7r+2,8r+1],\\
+ D&=\{r+2\}\cup[3r+3,6r+1].
+\end{aligned}
+\]
+The four sets are disjoint. The first component produces the intervals $[r+2,3r+1]$, $[3r+3,5r+2]$ and $[8r+3,10r+2]$. The second contributes the singletons $3r+2,8r+2$ and the intervals $[5r+3,8r+1]$, $[10r+3,13r+1]$. Their union has $12r$ consecutive values. The largest vertex label is $8r+1$ and there are $6r+4$ vertices.
+\end{proof}
+
+By \textbf{Lemma~\ref{copies}} the second construction also gives $\mu_s(2dK_{2R,3rL})\leq d((8r+1)LR-4R-6rL)$ for $r\geq3$ and odd $d$. In this case the difference from the proposed value is at least $(4r-1)dLR+1$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{io} R. Ichishima and A. Oshima,
+\href{https://jims-a.org/index.php/jimsa/article/download/19/pdf_1}{On the super edge-magic deficiency and $\alpha$-valuations of graphs},
+\emph{J. Indones. Math. Soc.}, Special Edition (2011), 59--69.
+\end{thebibliography}
+
+\end{document}

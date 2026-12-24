@@ -1,0 +1,2 @@
+All six even residue cases verified by Laurent polynomial identities.
+Direct even-case replay checked m=36,38,...,1000.

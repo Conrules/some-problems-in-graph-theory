@@ -1,0 +1,8 @@
+affine certificate (8, 0, 0) from t = 3 checked
+affine certificate (8, 4, 0) from t = 4 checked
+affine certificate (24, 0, 1) from t = 3 checked
+affine certificate (24, 0, 5) from t = 4 checked
+affine certificate (24, 12, 1) from t = 3 checked
+affine certificate (24, 12, 5) from t = 2 checked
+16 small cases checked
+direct independent graph check through n=2000

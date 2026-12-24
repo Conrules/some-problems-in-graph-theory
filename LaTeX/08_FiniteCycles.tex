@@ -1,0 +1,172 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+
+\paperheading{A Factor of Finite Cycles in Every Lichiardopol Arithmetic Graph}{A Factor of Finite Cycles in Every Lichiardopol Arithmetic Graph}
+
+\paperabstract{For an integer $m\geq2$, let $G_m$ be the graph on $\mathbb Z$ in which distinct integers $x$ and $y$ are adjacent if one is obtained from the other by adding $m$ or multiplying by $m$. We prove that the vertices of $G_m$ can be partitioned into finite cycles. This answers a question of Lichiardopol. For odd $m$ the partition is periodic in the indices of the multiples of $m$. For even $m$ we give an explicit recursion for the endpoints of the finite intervals used in the construction.}{arithmetic graph, cycle factor, infinite graph, integer partition}
+
+\section{Introduction}
+Lichiardopol~\cite[Problem BCC19.7]{bcc} asked two questions on Hamilton paths in $G_m$ and a third question on a partition of its vertex set into finite cycles. Russell~\cite{russell} treated the path questions. A spanning $2$-regular subgraph of an infinite graph may have double rays as components. We avoid this difficulty by partitioning the index set into finite intervals and constructing a $2$-regular subgraph separately on each interval.
+
+\begin{theorem}\label{cycles}
+For every integer $m\ge2$, the arithmetic graph $G_m$ on $\Z$ with edges $\{x,x+m\}$ and $\{x,mx\}$, omitting loops, has a spanning subgraph each of whose components is a finite cycle.
+\end{theorem}
+
+Write $c_i=mi$ for $i\in\Z$ and $t_i=i$ for $m\nmid i$. These two lists partition $\Z$. In each finite interval of indices $[a,b]$ we use its $c_i$ and all its defined $t_i$. The available edges include
+\[
+ c_i c_{i+1},\qquad t_i t_{i+m},\qquad t_i c_i,\qquad c_i c_{mi}\ (i\ne0).
+\]
+For integers $x<y$ with $m\nmid x$ and $y\equiv x\pmod m$, denote by $[x,y]_m$ the arithmetic progression of difference $m$ from $x$ to $y$. To each such progression we associate the path
+\[
+ c_x,t_x,t_{x+m},\ldots,t_y,c_y.
+\]
+The following observation will be used for both odd and even $m$.
+
+\begin{lemma}\label{degrees}
+Let $I=[a,b]\cap\Z$ with $a<b$. Partition the indices of the $t_i$ in $I$ into progressions $[x,y]_m$ as above and choose a set of additional edges $c_i c_{mi}$ within $I$ distinct from the edges of the path $c_a\cdots c_b$. Let $p_i$ count the chosen progressions with endpoint $i$ and the additional edges incident with $c_i$. Suppose we can omit edges from $c_a\cdots c_b$ so that the number omitted at each $c_i$ is $p_i$ for $a<i<b$ and $p_i-1$ for $i=a,b$. Then the vertices indexed by $I$ can be partitioned into cycles.
+\end{lemma}
+\begin{proof}
+Use all the paths corresponding to the progressions, the additional edges and the remaining edges of $c_a\cdots c_b$. Each $t_i$ has degree two since its index belongs to exactly one progression. Each $c_i$ gains $p_i$ incidences in addition to the retained path edges. By the assumed counts its degree is also two. Since $I$ is finite, each component is a finite cycle.
+\end{proof}
+
+\section{Odd Multipliers}
+Take the blocks $[2+2mk,1+2m(k+1)]$ for $k\in\Z$. Each nonzero residue occurs twice in each block, so its two indices give one progression. We take no additional edges. At each of the two multiples of $m$ we need both incident edges of the path on the $c_i$. The runs of nonmultiples before, between and after the multiples have lengths $m-2,m-1,1$, respectively. After retaining both edges at each multiple, the vertices still needing one edge form runs of lengths $m-3,m-3,0$. Since $m$ is odd, we can pair consecutive vertices in each run. This gives exactly the degrees required by \textbf{Lemma~\ref{degrees}}, also when $m=3$.
+
+\section{The Multiplier Two}
+The indices $-1,0,1$ give the cycle $c_{-1},c_0,c_1,t_1,t_{-1},c_{-1}$. Beginning at $a=2$, take the block $[a,2a+5]$ and then replace $a$ by $2a+6$. All starting indices are even. The following list, closed back to its first vertex, is one cycle per block:
+\[
+\begin{aligned}
+ &c_a,c_{a+1},\ t_{a+1},t_{a+3},\ldots,t_{2a+1},\\
+ &c_{2a+1},c_{2a+2},c_{2a+3},\ t_{2a+3},t_{2a+5},\\
+ &c_{2a+5},c_{2a+4},\ c_{a+2},c_{a+3},\ldots,c_{2a}.
+\end{aligned}
+\]
+For $a=2$ the final run $c_{a+2},\ldots,c_{2a}$ has one vertex. The last jump into that run and the closing edge are multiplication edges. The odd indices of the $t$ list and all indices of the $c$ list occur exactly once. Since $x\mapsto -x$ preserves both types of edges, the negatives of these cycles cover all indices at most $-2$.
+
+\section{Even Multipliers at Least Four}
+First take $[-m+1,m-1]$. Join the two $t$ vertices of each nonzero residue by the prescribed path. Retain both edges of the path on the $c_i$ incident with $c_0$ and pair the remaining $m-2$ consecutive vertices on either side. Beyond this block, start at $a=m$ and take $[a,m(a+3)-1]$, replacing $a$ by $m(a+3)$ at each step. These blocks cover $[m,\infty)\cap\Z$ with neither gaps nor overlap. Since negation is an automorphism, it remains to treat one positive block.
+
+For one positive block define row starts
+\[
+ B=a+m,\quad C=a+2m,\quad D=ma,\quad E=D+m,\quad F=D+2m.
+\]
+Here $C+m\le D$ since $a\ge m\ge4$. The end is $b=F+m-1$. The following intervals partition the indices of the $t$ vertices. Use all the corresponding paths.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Residues $r$ & Intervals with step $m$\\
+\midrule
+$1,2$ & $[a+r,B+r]_m,\ [C+r,D+r]_m,\ [E+r,F+r]_m$\\
+$3,\ldots,m-1$ & $[a+r,D+r]_m,\ [E+r,F+r]_m$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Add the two chords $c_a c_D$ and $c_{a+2}c_F$. Indeed $D=ma$ and $F=m(a+2)$. Use every edge of $c_a\cdots c_b$ except $c_{X+r}c_{X+r+1}$ at the following offsets. An empty progression contributes no omission.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Row $X$ & Omitted offsets $r$\\
+\midrule
+$a$ & $1,2$ and even $4\le r\le m-2$\\
+$B,C$ & $1$ in each row\\
+$D$ & even $0\le r\le m-2$\\
+$E$ & odd $1\le r\le m-1$\\
+$F$ & odd $1\le r\le m-3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We verify the conditions of \textbf{Lemma~\ref{degrees}}. The initial vertex $c_a$ retains its only path edge and is incident with $c_a c_D$. At $c_{a+2}$ we omit both path edges since this vertex belongs to a progression path and is incident with $c_{a+2}c_F$. At $c_D$ and $c_F$ we omit one edge each, the latter being the last edge starting in row $E$. The final vertex $c_b$ keeps its only path edge and is an endpoint of a progression path.
+
+In row $a$ each vertex with offset $1$ or with offset from $3$ through $m-1$ loses just one edge. In rows $B,C$ they account precisely for offsets $1,2$. In row $D$ they account for every offset, and in rows $E,F$ for every nonzero offset as far as $b-1$. All other rows have no progression endpoints. Thus each remaining internal vertex loses exactly one path edge if it is an endpoint of a progression, and none otherwise. \textbf{Lemma~\ref{degrees}} completes the proof of \textbf{Theorem~\ref{cycles}}.\hfill$\qedsymbol$
+
+\Needspace{23\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{bcc} N. Lichiardopol, An arithmetic graph, Problem BCC19.7, in P.~J. Cameron (ed.), \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/bccp19.pdf}{Problems from the Nineteenth British Combinatorial Conference}, p.~5.
+\bibitem{russell} P.~A. Russell, \href{https://www.dpmms.cam.ac.uk/~par31/preprints/hamilton.pdf}{Hamilton paths in certain arithmetic graphs}, \emph{Ars Combin.} \textbf{77} (2005), 305--309.
+\end{thebibliography}
+
+\end{document}

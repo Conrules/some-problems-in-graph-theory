@@ -1,0 +1,242 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\begin{document}
+
+\paperheading{The Largest Minimum Local Average Degree of a Tree}{The Largest Minimum Local Average Degree of a Tree}
+
+\paperabstract{For a tree $T$, let $q(T)$ be the minimum, over all vertices $v$, of the average degree of the neighbors of $v$. We determine $\max q(T)$ over all trees of order $n$. Except at $n=8$, a tree of radius at most two attains this maximum. Every extremal tree has radius at most two for $n\geq38$, and this threshold is best possible. We also determine the unique smallest tree with $q(T)\geq q$ for each $q>2$. As a consequence, the maximum ratio $F(n)$ of $q(T)$ to the average degree satisfies $\limsup_{n\to\infty}(F(n)-\frac{1}{2}n^{1/3})=\frac{1}{6}$.}{tree, local average degree, extremal graph, radius}
+
+\section{Introduction}
+For a tree $T$ of order $n\ge2$ write $d(v)$ for its degree function and put
+\[
+ a(v)=\frac{\sum_{w\sim v}d(w)}{d(v)},\quad
+ q(T)=\min_{v\in V(T)}a(v),\quad Q(n)=\max_{|V(T)|=n}q(T).
+\]
+The ratio to the global average degree has maximum $F(n)=nQ(n)/(2(n-1))$. Following work of Poljak, Szab\'o and Tuza \cite{pst}, Tuza \cite[pp.~8--9]{tuza} recorded an additive gap in the bounds for trees and raised the question of extremal constructions. These remarks follow his Problem 17 on bipartite graphs. Hou and Zhao \cite{hz} give the asymptotic answer for that larger class. Our subject is the tree extremum, for which the leading term of $F(n)$ is $\frac12 n^{1/3}$.
+
+For integers $1\le D\le n-1$ put $R=n-1-D$. For $1\le k\le\min(D,R)$ define
+\[
+ B_n(D,k)=\min\left\{
+ \frac{n-1}{D},\ 1+\floor{R/k},\
+ 1+\frac{D-1}{1+\ceil{R/k}},\ L
+ \right\},\qquad
+ L=\begin{cases} D& k<D,\\+\infty& k=D.\end{cases}
+\]
+Let $B(n)$ be the maximum of 1 and these numbers.
+\begin{theorem}\label{main}
+For $n\ge2$, $Q(n)=B(n)$ except for $Q(8)=2>B(8)=7/4$. For $n\geq38$ every maximizing tree has radius at most two, whereas some maximizing tree of order $37$ has radius three. Moreover,
+\[
+ \limsup_{n\to\infty}\left(F(n)-\frac12 n^{1/3}\right)=\frac16 .
+\]
+\end{theorem}
+The evaluation of $B(n)$ takes $O(n^2)$ rational comparisons. To see its meaning, root a tree of radius at most two at a center of degree $D$. Of its neighbors, $k$ are nonleaves, called supports. If their degrees are $t_i$, then $\sum_i(t_i-1)=R$. The local averages at the root, the leaves below supports, the supports themselves and any leaves adjacent to the root are respectively
+\[
+ (n-1)/D,\qquad t_i,\qquad 1+(D-1)/t_i,\qquad D.
+\]
+For fixed $D,k$, distributing $R$ as evenly as possible simultaneously maximizes the least $t_i$ and minimizes the largest. The case $k=0$ gives a star. Thus $B(n)$ is exactly the best value within radius two.
+
+We shall compare these trees with trees of larger radius. In the latter case, two leaves of the tree obtained by deleting the original leaves have different parents. The balls of radius two about these parents give a lower bound on the order which will allow us to redistribute the vertices within distance two of a single root.
+
+\section{The Minimum Order for a Prescribed Threshold}
+For $q>2$ set
+\[
+ s=\ceil q,\qquad D_0=1+\ceil{(q-1)s},\qquad
+ k_0=\ceil{\frac{(q-1)D_0}{s-1}} .
+\]
+\begin{lemma}\label{threshold}
+The smallest order of a tree with $q(T)\ge q$ is
+\[
+ M(q)=1+D_0+(s-1)k_0 .
+\]
+At that order the tree is unique up to isomorphism. It has root degree $D_0$ and $k_0$ supports all of degree $s$.
+\end{lemma}
+\begin{proof}
+The stated construction works by the local averages above, since $k_0\le D_0$. For the converse let $C$ be the tree remaining after deleting all original leaves. The cases of a single edge or a star are excluded. A leaf $x$ of $C$ has original leaf neighbors, so $d(x)\ge s$. Its unique neighbor $u$ in $C$ has degree $D$ satisfying
+\[
+ q\le a(x)=1+(D-1)/d(x),\qquad D\ge D_0 .
+\]
+In a tree a closed ball of radius two at $v$ has exactly $1+\sum_{w\sim v}d(w)$ vertices, and hence at least $1+qd(v)$. By the definition of $k_0$, $(q-1)D_0\leq(s-1)k_0<(q-1)D_0+s-1$, so $M(q)<1+qD_0+s-1$. If $D>D_0$ the ball at $u$ already exceeds $M(q)$ since $q>s-1$. If $D=D_0$ and some vertex is farther than two from $u$, a farthest vertex of $C$ from $u$ is a core leaf at distance at least two. Its at least $s-1$ original leaves are outside the ball, again giving more than $M(q)$ vertices.
+
+In the remaining radius-two tree, every support has degree between $s$ and $(D_0-1)/(q-1)<s+1$. The root average requires at least $k_0$ supports. Equality therefore forces the stated shape.
+\end{proof}
+
+\begin{corollary}
+We have $\limsup_{n\to\infty}(F(n)-\frac{1}{2}n^{1/3})=\frac{1}{6}$.
+\end{corollary}
+\begin{proof}
+As $q$ grows, $M(q)=q^3+(s-q-1)q^2+O(q)\ge q^3-q^2-O(q)$, directly from the two ceilings. Taking cube roots at $q=Q(n)$ yields $Q(n)\le n^{1/3}+1/3+O(n^{-1/3})$. Equivalently one can compare the cubic lower bound at $q=n^{1/3}+1/3+C n^{-1/3}$ for a sufficiently large constant $C$. For each integer $m\ge3$ the exact order is $M(m)=m^3-m^2+m+1$. Its unique witnessing tree has value $m$ and \textbf{Lemma~\ref{threshold}} excludes a larger value at this order. Since $M(m)^{1/3}=m-1/3+O(1/m)$, these orders attain the claimed upper limit.
+\end{proof}
+
+\section{Trees of Radius Two}
+\begin{lemma}\label{fill}
+For $q>2$ put $D_1(q)=1+\ceil{(q-1)(\ceil q+1)}$. Every $n\ge1+\ceil{qD_1(q)}$ admits a radius-two tree with $q(T)\ge q$.
+\end{lemma}
+\begin{proof}
+Set $s=\ceil q$. For each $D\ge D_1(q)$ let $b=\floor{(D-1)/(q-1)}\ge s+1$. We can take any $N=n-1$ in $[\ceil{qD},Db]$. Indeed put $R=N-D$ and $k=\min(D,\floor{R/(s-1)})$. Then $k(s-1)\le R\le k(b-1)$. For the upper inequality the case $k=D$ follows from $N\le Db$. Otherwise $R\le k(s-1)+s-2$ and $k\ge s-2$ by $R\ge(q-1)D$ and $D\ge s$. Split $R$ into $k$ integers in $[s-1,b-1]$ and use them as the numbers of leaves below the supports. The four local-average tests all hold. Consecutive intervals for $N$ leave no gap because $Db\ge D(s+1)\ge q(D+1)$.
+\end{proof}
+
+\begin{lemma}\label{balls}
+Let $T$ be a tree with $q(T)=q>2$ and radius greater than two. With $D_0$ as in \textbf{Lemma~\ref{threshold}} and $N=|V(T)|-1$, we have
+\[
+ N\geq 1+2\bigl(\ceil{qD_0}-D_0\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let $C$ be obtained by deleting all leaves of $T$. Since $T$ has radius greater than two, $C$ is not a star. The ends of a longest path in $C$ have distinct neighbors $u,v$ on this path. As in \textbf{Lemma~\ref{threshold}}, $U=d(u)$ and $V=d(v)$ are at least $D_0$.
+
+Write $B_x$ for the closed ball of radius two about $x$ in $T$. We have $|B_x|\geq1+\ceil{qd(x)}$ and $d(x)\leq N/q$. If $N\geq2\ceil{qD_0}$, we are done. Otherwise, if $N=2\ceil{qD_0}-1$, the conclusion also holds. Hence we may assume $N\leq2\ceil{qD_0}-2<2qD_0$, so every degree is at most $2D_0-1$.
+
+We claim that $|B_u\cap B_v|\leq U+V$. If $u,v$ are adjacent, the intersection is the union of their closed neighborhoods, of size $U+V$. At distance two it is the closed neighborhood of the midpoint, of size at most $2D_0$. At distance at least three it contains at most the two middle vertices of the $u$--$v$ path. Thus
+\[
+ N+1\geq |B_u\cup B_v|
+ \geq 2+\ceil{qU}-U+\ceil{qV}-V
+ \geq 2+2\bigl(\ceil{qD_0}-D_0\bigr),
+\]
+since $\ceil{qx}-x=\ceil{(q-1)x}$ is nondecreasing on the integers.
+\end{proof}
+
+\begin{lemma}\label{strict}
+If $q(T)=q>2$ and $T$ has radius greater than two, there exists a tree $T'$ of the same order and radius at most two with $q(T')\geq q$. If $q>3$, we may require $q(T')>q$.
+\end{lemma}
+\begin{proof}
+Put $N=|V(T)|-1$. By \textbf{Lemma~\ref{fill}} it suffices for the first assertion to prove $N\geq qD_1(q)$ or to give the required tree directly. For any integer $e$, \textbf{Lemma~\ref{balls}} gives
+\begin{equation}\label{surplus}
+ N-q(D_0+e)\geq 1+(q-2)D_0-qe.
+\end{equation}
+Suppose $q>3$. Put $s=\ceil q$, $D'=\lim_{\epsilon\downarrow0}D_1(q+\epsilon)$ and $e=D'-D_0$. If $N>qD'$, then for sufficiently small $\epsilon>0$ we have $D_1(q+\epsilon)=D'$ and $N\geq\ceil{(q+\epsilon)D'}$. Hence \textbf{Lemma~\ref{fill}} gives the required strict improvement.
+
+For nonintegral $q$ we have $e\leq s-1$, since for sufficiently small $\epsilon>0$ the quantities inside the two ceilings differ by $q-1+\epsilon(s+1)<s-1$. Using $D_0\geq1+(q-1)s$, the right side of~\eqref{surplus} is at least
+\[
+ 2q-1+(q^2-4q+2)s.
+\]
+For $3<q<4$ this is positive since $s=4$ and $q^2-4q+2>-1$. For $q>4$ both terms are positive. If $q$ is an integer at least five, then $s=q$ and $e=2q-1$, so the right side of~\eqref{surplus} is at least $2q-1+(q^2-5q+2)s>0$.
+
+For $q=4$, we have $D_0=13$ and $D'=20$. By \textbf{Lemma~\ref{balls}}, $N\geq79$. For $N\geq81$ we have $N>qD'$. For $N=79$ take $D=19$ with fifteen supports of degree five and four leaves at the root. This gives $80$ vertices and minimum local average $\min\{79/19,5,1+18/5,19\}>4$.
+
+We show that $N=80$ is impossible. Let $u,v,U,V$ be as in the proof of \textbf{Lemma~\ref{balls}}. Both balls contain at least $1+4\cdot13=53$ vertices. If $u,v$ are nonadjacent, their intersection has size at most $1+N/4=21$, giving at least $85$ vertices in the union. Thus $u,v$ are adjacent and the union has at least $2+3(U+V)$ vertices. Since $U,V\geq13$ and the tree has order $81$, we have $U=V=13$ and at most one vertex outside the union.
+
+Delete $uv$ and root the two components at $u$ and $v$, respectively. If a component has height at least three, take the parent of a deepest leaf. Its children are all leaves, and it has degree at least four by the threshold at these leaves. Its at least three children all lie outside the union of the balls, a contradiction. Hence each nonleaf child of either root has only leaf children. Its degree $d$ satisfies $d\geq4$ and $1+12/d\geq4$, so $d=4$. The order of the tree is therefore $2+2\cdot12+3k$ for some integer $k$, which cannot equal $81$.
+
+It remains to consider $2<q\leq3$, so $s=3$ and $D_0\in\{5,6,7\}$.
+
+If $D_0=5$, then $q\leq7/3$, $D_1(q)\leq7$ and $N\geq13$ by \textbf{Lemma~\ref{balls}}. Hence $N\geq qD_1(q)$ for $N\geq17$. For $N=13,14,15,16$, take $(D,k)=(5,4),(6,4),(5,5),(6,5)$, respectively, and give every support degree three. The root average is $N/D\geq7/3$ and each support has average $1+(D-1)/3\geq7/3$. Every leaf has a neighbor of degree at least three.
+
+If $D_0=6$, then $7/3<q\leq8/3$, $D_1(q)\leq8$ and $N\geq19$. Thus $N\geq qD_1(q)$ for $N\geq22$. For $N\leq20$, \textbf{Lemma~\ref{balls}} gives $\ceil{6q}\leq15$, so $q\leq5/2$ and $D_1(q)\leq7$. For $N=21$, take $D=k=7$ with all supports of degree three. This gives $q(T')=3$.
+
+If $D_0=7$, then $8/3<q\leq3$, $D_1(q)\leq9$ and $N\geq25$. For $N\geq27$ we are done. Otherwise $\ceil{7q}\leq19$ by \textbf{Lemma~\ref{balls}}, so $q\leq19/7$ and $D_1(q)\leq8$. Again $N\geq qD_1(q)$.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+By \textbf{Lemma~\ref{strict}}, $Q(n)=B(n)$ whenever $Q(n)>2$. For $q=3+\frac{1}{100}$ we have $D_1(q)=12$ and $1+\ceil{qD_1(q)}=38$. By \textbf{Lemma~\ref{fill}}, $Q(n)>3$ for every $n\geq38$. The strict assertion of \textbf{Lemma~\ref{strict}} then forces every extremal tree to have radius at most two.
+
+To see that the threshold is sharp, take adjacent vertices $u,v$, attach one leaf to each, and give $u$ five further neighbors and $v$ six further neighbors, each with two leaf children. This tree has order $37$, radius three and minimum local average three. Indeed, the averages at $u,v$ are $24/7,26/8$, respectively, and those at their nonleaf children are $3,10/3$. If $Q(37)>3$, some extremal tree has radius two by \textbf{Lemma~\ref{strict}}. Each support has degree at least four, so the average at a support forces the root degree $D$ to be at least ten. The root average $36/D>3$ gives $D\leq11$. Thus each support has degree exactly four, since $1+(D-1)/5\leq3$. It follows that $36-D$ is divisible by three, which is impossible for $D\in\{10,11\}$. Hence $Q(37)=3$.
+
+For odd orders $n=2D+1\geq7$ take $D$ supports of degree two. For even orders $n=2D+2\geq10$ take $D$ supports, one of degree three and the others of degree two. In both cases the four local averages are at least two, so $B(n)\geq2$. Every tree of order at most five has radius at most two. At order six the only tree of larger radius is the path, whose value $3/2$ is smaller than $B_6(3,2)=5/3$.
+
+Finally, $B(8)=7/4$. Indeed, $D\geq4$ gives a root average at most $7/4$, attained by $D=4,k=3$. If $D=3$, one support has degree at least three and its average is at most $5/3$. For $D\leq2$ the support bound is at most $3/2$. A four-vertex path with a new leaf at each vertex has value two, and \textbf{Lemma~\ref{threshold}} excludes any larger value at order eight. The limit assertion was proved after \textbf{Lemma~\ref{threshold}}.
+\end{proof}
+
+\section{Generating the Extremal Trees}
+
+For $n\geq38$ we need only choose the degree parameters from the introduction and allow any support degrees summing to $R+k$ for which all four local averages are at least $B(n)$. We give a recurrence valid at every order.
+
+We describe the exact recurrence used in the accompanying \texttt{check.py}. Fix a proposed threshold $q$ and ambient order $n$. Let $A(a,d,p)$ mean that a branch of size $a$ with root of full degree $d$ and an external parent of degree $p$ satisfies the threshold at every branch vertex. Define $H(b,j,p)$ to be the largest possible sum of the root degrees of $j$ such branches of total size $b$ attached to a vertex of degree $p$. An empty maximum is $-\infty$ and $H(b,0,p)$ is zero for $b=0$ and $-\infty$ otherwise. Then
+\begin{align*}
+ H(b,j,p)&=\max_{\substack{1\le a\le b-j+1,\ 1\le d\le a\\ A(a,d,p)}}\big\{d+H(b-a,j-1,p)\big\}\quad(j>0),\\
+ A(a,d,p)&\iff p+H(a-1,d-1,d)\ge qd .
+\end{align*}
+The whole tree exists exactly when $H(n-1,d,d)\ge qd$ for some $1\le d<n$. Deleting the root separates the branches and their only shared datum is its degree. Conversely attaching feasible branches with sufficient degree sum meets the condition at the root as well. This proves both directions by induction on size. At $q=Q(n)$, retaining every admissible list of children whose degree sum meets the inequality at each vertex generates all extremizers, with possible repetitions.
+
+By the ball count, every candidate value of $Q(n)$ belongs to $\{p/d:1\leq d\leq p\leq n-1\}$. The accompanying program \texttt{check.py} uses binary search on these fractions with exact integer comparisons. The values for $2\leq n\leq81$ in \texttt{replay.txt} also follow from \textbf{Theorem~\ref{main}}.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{3}
+\bibitem{pst} S. Poljak, T. Szab\'o and Zs. Tuza, Extremum and convergence of local average degrees in graphs, Congressus Numerantium \textbf{112} (1995), 191--198, cited in \cite[reference 26]{tuza}.
+\bibitem{tuza} Zs. Tuza, \href{https://www.brics.dk/LS/01/1/BRICS-LS-01-1.pdf\#page=19}{Unsolved Combinatorial Problems, Part I}, BRICS Lecture Series LS-01-1 (2001), Section 5.
+\bibitem{hz} J. Hou and H. Zhao, \href{https://arxiv.org/abs/2607.14038}{Local and global average degree in bipartite graphs}, arXiv:2607.14038 (2026).
+\end{thebibliography}
+
+\end{document}

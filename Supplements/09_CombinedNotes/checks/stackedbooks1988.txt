@@ -1,0 +1,1 @@
+Verified n=1,...,1002; the general proof is by interval tiling.

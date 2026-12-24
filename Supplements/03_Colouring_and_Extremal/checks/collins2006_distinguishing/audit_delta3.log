@@ -1,0 +1,2 @@
+all labelled n<=6 {'cycle': 13, 'triangle': 4698, 'K4': 1, 'girth': 360, 'square1': 180}
+PASS total 10924 {'cycle': 13, 'triangle': 8509, 'K4': 1, 'girth': 593, 'square1': 1691, 'contract': 17, 'square3b': 40, 'square2': 59, 'square3a': 1}

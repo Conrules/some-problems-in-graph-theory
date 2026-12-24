@@ -1,0 +1,1 @@
+120 vertices; exact spectrum 420 (1), -60 (7), 0 (112); matching number 56.

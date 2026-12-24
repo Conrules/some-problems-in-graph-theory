@@ -1,0 +1,4 @@
+{ d: 5, n: 202, edges: 505, pm: 101, edgeConnectivity: 3 }
+{ d: 7, n: 614, edges: 2149, pm: 307, edgeConnectivity: 3 }
+{ d: 9, n: 1362, edges: 6129, pm: 681, edgeConnectivity: 3 }
+{ d: 11, n: 2542, edges: 13981, pm: 1271, edgeConnectivity: 3 }

@@ -1,0 +1,63 @@
+{
+  d: 7,
+  m: 15,
+  r: 11,
+  verts: 30,
+  paths: 15,
+  edges: 105,
+  nonRainbow: [ 1, 3 ]
+}
+{
+  d: 7,
+  m: 37,
+  r: 2,
+  verts: 74,
+  paths: 37,
+  edges: 259,
+  nonRainbow: [ 1, 3 ]
+}
+{
+  d: 9,
+  m: 47,
+  r: 1,
+  verts: 94,
+  paths: 47,
+  edges: 423,
+  nonRainbow: [ 1, 3 ]
+}
+{
+  d: 11,
+  m: 59,
+  r: 1,
+  verts: 118,
+  paths: 59,
+  edges: 649,
+  nonRainbow: [ 1, 3 ]
+}
+{
+  d: 13,
+  m: 67,
+  r: 1,
+  verts: 134,
+  paths: 67,
+  edges: 871,
+  nonRainbow: [ 1, 3 ]
+}
+{
+  d: 31,
+  m: 157,
+  r: 2,
+  verts: 314,
+  paths: 157,
+  edges: 4867,
+  nonRainbow: [ 1, 3 ]
+}
+{
+  d: 127,
+  m: 641,
+  r: 2,
+  verts: 1282,
+  paths: 641,
+  edges: 81407,
+  nonRainbow: [ 1, 3 ]
+}

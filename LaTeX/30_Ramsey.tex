@@ -1,0 +1,163 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{The Chromatic Ramsey Spectrum of Four-Chromatic Graphs}{The Chromatic Ramsey Spectrum of Four-Chromatic Graphs}
+
+\paperabstract{We prove that every integer from $10$ to $18$ is the chromatic Ramsey number of a four-chromatic graph. For the five remaining values $12,13,15,16$ and $17$, we give graphs of orders $13,29,13,28$ and $17$, respectively. For each graph the lower bound follows from a homomorphism search into two complementary graphs. For the upper bound we give explicit homomorphisms for all targets in McKay's catalogue of $(4,4)$-Ramsey graphs.}{chromatic Ramsey number, graph homomorphism, graph coloring}
+
+\section{Introduction}
+The chromatic Ramsey number $R_\chi(G)$ is the minimum chromatic number of a graph $H$ for which every red--blue edge coloring contains a monochromatic copy of $G$. We consider the interpolation question for chromatic number four \cite{pt,agl}.
+
+\begin{theorem}[Computer-assisted]\label{main}
+For finite simple graphs,
+\[
+ \{R_\chi(G):\chi(G)=4\}=\{10,11,12,13,14,15,16,17,18\}.
+\]
+\end{theorem}
+
+We use the homomorphism formulation of Burr, Erd\H os and Lov\'asz \cite{bel,agl}. The number $R_\chi(G)$ is the least $r$ such that for every graph $F$ on $r$ vertices either $G\to F$ or $G\to\overline F$. The arrow here means a vertex map carrying each edge to an edge. The general bounds at chromatic number four are $10\le R_\chi(G)\le R(4,4)=18$, and the values $10,11,14,18$ have been realized \cite{agl}.
+
+A graph $F$ is a \emph{$(4,4)$-Ramsey graph} if neither $F$ nor $\overline F$ contains $K_4$. We use McKay's catalogue~\cite{cat} of these graphs. The following observation gives the same test for all five remaining values.
+
+\begin{lemma}\label{test}
+Let $X$ be a four-colorable graph and let $D$ be a graph of order $r-1$ containing a triangle. Suppose that $X$ admits a homomorphism to neither $D$ nor $\overline D$, and that, for every $(4,4)$-Ramsey graph $F$ of order $r$, either $X\to F$ or $X\to\overline F$. Then $\chi(X)=4$ and $R_\chi(X)=r$.
+\end{lemma}
+\begin{proof}
+A three-coloring of $X$ would give a homomorphism to the triangle in $D$. Hence $\chi(X)=4$. The pair $D,\overline D$ gives $R_\chi(X)\geq r$. For any graph $F$ of order $r$ outside the specified class, $F$ or $\overline F$ contains $K_4$. Composing the four-coloring with this inclusion gives the required homomorphism. The hypothesis covers the remaining targets, proving the upper bound.
+\end{proof}
+
+\section{Five Witnesses}
+For each $r$, the table specifies the graph $X_r$ and the graph $D$ in \textbf{Lemma~\ref{test}}. The fourth column counts the isomorphism classes of $(4,4)$-Ramsey graphs of order $r$. Each graph is specified by its graph6 string or the name of the corresponding file. Files are in \texttt{checks/chromramsey1976}.
+\begin{center}\small
+\begin{tabular}{rrrrll}
+\toprule
+$r$ & $|V(X_r)|$ & $|E(X_r)|$ & Classes & $X_r$ & $D$\\\midrule
+12&13&24&1,449,166&\verb|L?w_bLIOCMTGa_|&\texttt{f11.g6}\\
+13&29&72&1,184,231&\texttt{g13.g6}&\texttt{f12.g6}\\
+15&13&32&640&\verb|L?y_bLyQcMTGmc|&\texttt{f14.g6}\\
+16&28&94&2&\texttt{small16.g6}&\texttt{f15.g6}\\
+17&17&52&1&\texttt{small17.g6}&first of \texttt{r44\_16.g6}\\\bottomrule
+\end{tabular}
+\end{center}
+The supplied color vectors in vertex order are checked on every source edge. For $r=12,13,15$ they are embedded in \texttt{audit\_lower.py}. For $r=16,17$ the first vector following the source heading in \texttt{smaller\_replay.log} gives a four-coloring. In each case the lower target contains a triangle. It remains to verify the two homomorphism conditions in \textbf{Lemma~\ref{test}}.
+
+\section{Lower Bounds}
+For $T\in\{D,\overline D\}$, let $D_u$ be the set of possible images of $u\in V(X_r)$. Initially $D_u=V(T)$. For every ordered source edge $uv$ update
+\[
+ D_v\ \longleftarrow\ D_v\cap\bigcup_{a\in D_u}N_T(a)
+\]
+until no domain shrinks. Indeed, if $f$ is a homomorphism and $f(u)\in D_u$, then $f(v)\in N_T(f(u))$ for each edge $uv$. Thus no update removes an image of a homomorphism consistent with the choices already made. An empty domain rules out the branch. If every domain is a singleton the assignments give a homomorphism, by the same edge tests. Otherwise select a smallest nonsingleton domain, breaking ties by decreasing source degree and then by index. Branch over every member of that domain. Each step fixes at least one new vertex, so all possible maps are covered by a finite search.
+
+The search finds no homomorphism to either target in any row. The numbers of recursive calls including the root in the accompanying set-based implementation are
+\[
+\begin{array}{c|rrrrr}
+ r&12&13&15&16&17\\\hline
+ D&94&4501&246&9127&2905\\
+ \overline D&101&685&277&6866&2905
+\end{array}
+\]
+This proves $R_\chi(X_r)>r-1$ and completes the check of the chromatic numbers.
+
+\section{Upper Bounds}
+For orders 12 and 13, each catalogue is stored in two parts together with a matching binary data stream. A record consists of a bit stored as a byte, followed by one byte per source vertex, using target indices from zero. The bit selects the graph or its complement. For order 15 the tabular records also contain the catalogue index. For order 16 the two maps following the coloring give maps to the two graphs in catalogue order. For order 17 the unique class is represented by the Paley graph on $\mathbb Z_{17}$, where nonzero square differences are edges. The map following the coloring sends $X_{17}$ into this graph.
+
+For each record with bit $b$, check the image bounds and for every edge $uv$ check
+\[
+ f(u)\ne f(v),\qquad
+ \mathbf{1}_{\{f(u),f(v)\}\in E(F)}=1-b .
+\]
+In graph6 order the zero-based position of the edge bit $ij$ for $i<j$ is $\binom j2+i$. This permits a direct scan independent of the search that found the maps. The checks hold for every record. Since isomorphic targets give the same answer by composition with an isomorphism, the completeness of the catalogue and \textbf{Lemma~\ref{test}} give $R_\chi(X_r)=r$ in all five cases. Together with the four known values this proves \textbf{Theorem~\ref{main}}.
+
+The program \texttt{full.py} in \texttt{checks/chromramsey1976} checks the digests of the concatenated catalogues of orders $12$ and $13$, verifies the maps and repeats the lower-bound searches. The output is recorded in \texttt{replay.txt}.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{4}
+\bibitem{bel} S. A. Burr, P. Erd\H os and L. Lov\'asz, On graphs of Ramsey type, Ars Combin. \textbf{1} (1976), 167--190.
+\bibitem{pt} Paul and Tardif, \href{https://doi.org/10.1002/jgt.20575}{The chromatic Ramsey number of odd wheels}, J. Graph Theory (2012).
+\bibitem{agl} Axenovich, Gaa and Liu, \href{https://doi.org/10.1002/jgt.70086}{Chromatic Ramsey numbers and two-color Tur\'an densities}, J. Graph Theory (2026). See also \href{https://arxiv.org/abs/2409.07535}{arXiv:2409.07535}.
+\bibitem{cat} B. D. McKay, \href{https://users.cecs.anu.edu.au/~bdm/data/ramsey.html}{Ramsey graphs}, $R(4,4)$ catalogues.
+\end{thebibliography}
+
+\end{document}

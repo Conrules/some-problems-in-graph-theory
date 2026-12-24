@@ -1,0 +1,454 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Near-Interval and Cyclic Interval Edge Colorings of Outerplanar Graphs}{Near-Interval and Cyclic Interval Edge Colorings of Outerplanar Graphs}
+
+\paperabstract{We prove that every outerplanar graph has a proper edge coloring with integers such that at most one integer is missing between the smallest and largest colors at each vertex. Moreover, we can require the colors at both ends of any prescribed edge to form intervals. This proves a conjecture of Casselgren, Ma{\l}afiejski, Pastuszak and Petrosyan. We disprove the conjecture of Asratian, Casselgren and Petrosyan on cyclic interval edge colorings of outerplanar graphs and determine the sharp degree bound. Every connected outerplanar graph of maximum degree at most six has a cyclic interval edge coloring, whereas for each $D\ge7$ there is a cactus of maximum degree $D$ admitting none. For maximum degree six, exactly seven colors are needed if all degrees are even and the number of edges is odd, and six colors suffice otherwise. The proofs for cyclic interval colorings of graphs of maximum degree five and six are computer-assisted.}{outerplanar graph, near-interval edge coloring, cyclic interval edge coloring, local deficiency}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. Let $S(v)$ denote the set of colors on the edges incident with $v$ in a proper edge coloring of a graph $G$. We call $S(v)$ the \emph{spectrum} of $v$. In an interval edge coloring the colors are integers and the spectrum of each nonisolated vertex consists of consecutive integers. An odd cycle has no such coloring, since consecutive edges would have to receive colors of opposite parity. We consider two relaxations of this condition for outerplanar graphs.
+
+For a nonisolated vertex $v$ put $h(v)=\max S(v)-\min S(v)+1-d(v)$, and put $h(v)=0$ if $v$ is isolated. Thus $h(v)$ counts the missing integers at $v$ and is the local deficiency of $v$ in the terminology of Casselgren and Petrosyan~\cite{CP}. A coloring is \emph{interval at $v$} if $h(v)=0$. It is a \emph{near-interval edge coloring} if $h(v)\le1$ for all $v$. We may use arbitrary integers, since replacing the colors by their ranks in increasing order preserves properness and cannot increase any $h(v)$.
+
+Casselgren, Ma{\l}afiejski, Pastuszak and Petrosyan~\cite[p.~26]{C} conjectured that every outerplanar graph has a near-interval edge coloring and proved this for graphs of maximum degree at most six. We prove the following stronger result.
+
+\begin{theorem}\label{main}
+Every outerplanar graph has a near-interval edge coloring. Given any edge $xy$, the coloring can be chosen interval at both $x$ and $y$.
+\end{theorem}
+
+In a \emph{cyclic interval $t$-coloring} the colors are the elements of $\mathbb Z/t\mathbb Z$, every color is used and each nonempty spectrum consists of consecutive residues. Asratian, Casselgren and Petrosyan~\cite[Section~3]{ACP} conjectured that every connected outerplanar graph with at least one edge has a cyclic interval $t$-coloring for some $t$. They proved this for graphs of maximum degree at most four. We show that the conjecture holds up to maximum degree six and fails for every larger maximum degree.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a connected outerplanar graph with at least one edge.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\Delta(G)=5$, then $G$ admits a cyclic interval $5$-coloring.
+\item If $\Delta(G)=6$, then the minimum number of colors in a cyclic interval coloring of $G$ is seven if every degree is even and $|E(G)|$ is odd, and six otherwise.
+\item For each $D\ge7$, there is a cactus of order $D+7$ and maximum degree $D$ with no cyclic interval coloring.
+\end{enumerate}
+\end{theorem}
+
+Both proofs use the same decomposition. A face of a $2$-connected block, with one edge removed, gives a path whose edges are the bases of smaller outerplanar graphs. To combine colorings of these graphs it suffices to know the spectra at the ends of their bases. For near-interval colorings we prescribe just three forms of these spectra, up to reflection. One of them allows us to fill the gap between two base colors differing by two. For cyclic interval colorings we keep the possible spectra for each of two fixed palettes when the maximum degree is six. The possibilities at a single vertex, together with a parity argument, determine which palette is needed.
+
+\section{The Decomposition and the Spectra at the Terminals}\label{decomp}
+
+A \emph{piece} is a polygon dissected by noncrossing diagonals, with an ordered boundary edge as its \emph{base}, or a single edge taken as its base. We call the ends of the base the \emph{terminals}.
+
+\begin{lemma}\label{decomp:lem}
+Each block of a connected outerplane graph with at least one edge is a piece for any choice of an ordered boundary edge. If the block is a polygon with base $xy$, then deleting $xy$ gives a sequence of pieces with bases $v_{i-1}v_i$, $1\le i\le k$, where $v_0=x$, $v_k=y$ and $k\ge2$. Consecutive pieces have just the indicated common terminal and all other pairs are disjoint.
+\end{lemma}
+\begin{proof}
+A bridge is a single edge. In a $2$-connected block, the outer facial walk is a cycle and contains every vertex. All remaining edges are noncrossing chords of this cycle. Let $xy$ be a boundary edge. The other edges of the bounded face incident with $xy$ form a path $v_0v_1\ldots v_k$. Each chord on this path cuts off a smaller polygon on the side opposite the face, and each boundary edge gives a single-edge piece. The arcs cut off from the outer cycle have disjoint interiors and occur in path order. Since the chords do not cross, this gives the required intersections.
+\end{proof}
+
+For a set of colors $\mathcal C$, let $\mathcal I$ be a family of permitted spectra. For a graph with one or two ordered terminals, record all tuples of terminal spectra of proper colorings with colors in $\mathcal C$ in which every nonterminal has spectrum in $\mathcal I$. Call this set of tuples the \emph{signature} of the graph. At this point colors may be unused.
+
+\begin{lemma}\label{glue}
+The following rules give the signatures after identifying terminals, adding an edge and removing a terminal designation.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item To identify terminals of two disjoint graphs, combine tuples whose corresponding spectra $A,B$ are disjoint. The new spectrum is $A\cup B$. If the identified vertex becomes a nonterminal, require $A\cup B\in\mathcal I$ and omit this coordinate.
+\item To add an edge between nonadjacent terminals with spectra $U,W$, replace this pair by $(U\cup\{c\},W\cup\{c\})$ for each $c\in\mathcal C\setminus(U\cup W)$.
+\item To make a terminal a nonterminal, retain only tuples with the corresponding spectrum in $\mathcal I$ and omit this coordinate.
+\end{enumerate}
+In each rule all other coordinates are unchanged. Replacing the input signatures by subsets gives a subset of the output signature.
+\end{lemma}
+\begin{proof}
+At an identification the colorings can conflict only at the common vertex, and properness there is equivalent to disjointness of the two spectra. A new edge must avoid exactly the colors already used at its ends. A vertex that becomes a nonterminal must now satisfy the prescribed condition on its spectrum. Conversely, restricting a coloring of the resulting graph to the original edges gives precisely the tuples used in these rules. The last assertion follows since every choice available in a subset remains available in the full signature.
+\end{proof}
+
+\section{Near-interval Edge Colorings}\label{near}
+
+We now take $\mathcal C=\mathbb Z$ and allow at most one missing integer at each nonterminal. Fix the color $i$ of a base edge. At a terminal of degree $k+1$ we prescribe $S(v)$ by giving the set $\{c-i:c\in S(v)\setminus\{i\}\}$. We use the following three sets, where $[a,b]$ denotes the set of integers between $a$ and $b$ and is empty if $a>b$.
+\[
+ \mathsf A_k=[1,k],\qquad \mathsf B_k=[2,k+1],\qquad
+ \mathsf C_k=\{-1\}\cup[1,k-1]\quad(k\ge1\text{ for }\mathsf C_k).
+\]
+Write $\mathsf a,\mathsf b,\mathsf c$ for their negatives and omit the subscript whenever the degree is understood. The sets for $\mathsf A$ and $\mathsf B$ are both empty when $k=0$. In each case the spectrum, including the base color, has at most one gap.
+
+Suppose two pieces have just one terminal in common. Write their base colors in increasing order as $i<j$. By \textbf{Lemma~\ref{glue}}\textup{(i)}, the following pairs of prescriptions, in the same order, suffice to color the common vertex.
+\begin{equation}\label{joins}
+\begin{array}{c|c}
+ j-i & \text{pairs at the common vertex}\\ \hline
+ 1 & \mathsf{aA},\ \mathsf{bA},\ \mathsf{aB}\\
+ 2 & \mathsf{aA},\ \mathsf{aC},\ \mathsf{bC},\ \mathsf{cA},\ \mathsf{cB}
+\end{array}
+\end{equation}
+Indeed, when $j=i+1$ the two sets extend in opposite directions and at most one skips a color. When $j=i+2$, the pair $\mathsf{aA}$ leaves just $i+1$ missing. In each of the other four pairs exactly one of the two sets contains $i+1$, and at most one color is missing outside $[i,j]$. This also proves that the two spectra are disjoint.
+
+A piece \emph{supports} a pair $\mathsf{XY}$ if for any base color it has a proper coloring with the two specified spectra in base order and at most one gap at each other vertex. Consider the following lists, each closed under reversal and simultaneous change of case.
+\begin{equation}\label{types}
+ P:\quad\mathsf{AB},\ \mathsf{AC},\ \mathsf{Aa},\ \mathsf{Cb},
+ \qquad
+ Q:\quad\mathsf{AA},\ \mathsf{AB},\ \mathsf{Aa},\ \mathsf{Ab}.
+\end{equation}
+
+\begin{lemma}\label{disk}
+A single edge supports every pair in $Q$. A polygon supports every pair in $P$ if the face incident with its base has odd length, and every pair in $Q$ if that face has even length.
+\end{lemma}
+
+\begin{proof}
+We use induction on the number of edges. The assertion for a single edge follows from the empty sets for $\mathsf A$ and $\mathsf B$ and their negatives. For a polygon we may take the base color to be zero, since translation preserves all differences. By \textbf{Lemma~\ref{decomp:lem}} the other sides of its incident face form a path of $k\ge2$ bases. To each side assign the list $P$ or $Q$ guaranteed for its piece by induction.
+
+Write $\mathsf X\langle i\rangle\mathsf Y$ for a side of color $i$ with prescriptions $\mathsf{XY}$ in path order. It suffices to use a pair from the list of each side, to satisfy~\eqref{joins} at every intermediate vertex and to obtain the two required spectra on adding the base edge. This follows from \textbf{Lemma~\ref{glue}}. At either end of the path the following choices of the first incident side color and the prescription there give the indicated spectrum after adding the base.
+\begin{equation}\label{ends}
+ (1,\mathsf A)\longrightarrow\mathsf A,\qquad
+ (2,\mathsf A)\longrightarrow\mathsf B,\qquad
+ (-1,\mathsf B)\longrightarrow\mathsf C.
+\end{equation}
+For example, in the last case the side itself supplies $-1$ and its other colors at the terminal start at $-1+2=1$ if there are any. Negation gives the lower-case rules. Reflecting all colors about zero changes the case of every letter. Reading the path in reverse order interchanges its ends and reverses each ordered pair. Thus it suffices to prove the assertions for the representatives in~\eqref{types} for every ordered sequence of lists.
+
+Suppose $k=2$. The face is a triangle, so we need the pairs in $P$. The pairs $\mathsf{AB}$ and $\mathsf{Cb}$ are obtained, respectively, from
+\[
+ \mathsf A\langle1\rangle\mathsf a\quad\mathsf B\langle2\rangle\mathsf A,
+ \qquad
+ \mathsf B\langle-1\rangle\mathsf A\quad\mathsf b\langle-2\rangle\mathsf a.
+\]
+All four side pairs belong to both lists. In order of increasing color the joins are $\mathsf{aB}$ and $\mathsf{bA}$. For $\mathsf{AC}$ and $\mathsf{Aa}$ put $\mathsf Z=\mathsf B$ and $\mathsf Z=\mathsf a$, respectively, and use
+\[
+\begin{array}{cl}
+\text{Lists in path order}&\text{Two sides in path order}\\ \hline
+ *P&\mathsf A\langle1\rangle\mathsf B\quad\mathsf c\langle-1\rangle\mathsf Z\\
+ PQ&\mathsf A\langle1\rangle\mathsf C\quad\mathsf a\langle-1\rangle\mathsf Z\\
+ QQ&\mathsf A\langle1\rangle\mathsf A\quad\mathsf a\langle-1\rangle\mathsf Z
+\end{array}
+\]
+where $*$ denotes either list. Indeed, $\mathsf{cB},\mathsf{ca}$ belong to $P$ and $\mathsf{aB},\mathsf{aa}$ belong to $Q$. The joins are $\mathsf{cB},\mathsf{aC},\mathsf{aA}$, respectively. The terminal prescriptions follow from~\eqref{ends}.
+
+Suppose $k=3$. The face has length four, so we need the pairs in $Q$. For $\mathsf{AA}$ and $\mathsf{AB}$ put $j=1$ and $j=2$, respectively, and use
+\[
+ \mathsf A\langle1\rangle\mathsf a\quad
+ \mathsf A\langle j+1\rangle\mathsf B\quad
+ \mathsf a\langle j\rangle\mathsf A.
+\]
+The joins are $\mathsf{aA}$ with difference $j$ and $\mathsf{aB}$ with difference one. For $\mathsf{Aa}$ and $\mathsf{Ab}$ use, respectively,
+\[
+\begin{array}{lll}
+ \mathsf A\langle1\rangle\mathsf B&
+ \mathsf a\langle0\rangle\mathsf A&
+ \mathsf b\langle-1\rangle\mathsf a,\\
+ \mathsf A\langle1\rangle\mathsf B&
+ \mathsf a\langle0\rangle\mathsf A&
+ \mathsf X\langle-2\rangle\mathsf a,
+\end{array}
+\]
+where $\mathsf X=\mathsf c$ if the last side has list $P$ and $\mathsf X=\mathsf a$ otherwise. All other side pairs belong to both lists. The first join is $\mathsf{aB}$. The second is $\mathsf{bA}$ with difference one in the first row, and $\mathsf{cA}$ or $\mathsf{aA}$ with difference two in the second. Again~\eqref{ends} gives the required spectra.
+
+Finally, any three consecutive sides can replace a single side with list $Q$ while retaining its two terminal prescriptions. By translation and the symmetries above, it suffices to replace $\mathsf A\langle0\rangle\mathsf Y$ for $\mathsf Y\in\{\mathsf A,\mathsf B,\mathsf a,\mathsf b\}$. Use
+\[
+\begin{array}{ll}
+ \mathsf A\langle0\rangle\mathsf a\quad
+ \mathsf A\langle1\rangle\mathsf B\quad
+ \mathsf a\langle0\rangle\mathsf Y
+     &(\mathsf Y\in\{\mathsf A,\mathsf b\}),\\
+ \mathsf A\langle0\rangle\mathsf B\quad
+ \mathsf a\langle-1\rangle\mathsf b\quad
+ \mathsf A\langle0\rangle\mathsf Y
+     &(\mathsf Y\in\{\mathsf B,\mathsf a\}).
+\end{array}
+\]
+All side pairs occur in both lists. The two joins are $\mathsf{aA},\mathsf{aB}$ in the first row and $\mathsf{aB},\mathsf{bA}$ in the second. Both outside colors are zero, as required. For $k\ge4$, temporarily replace three consecutive sides by a single side with list $Q$ until two or three sides remain. Each replacement reduces the length by two, so the parity is unchanged. Apply the corresponding construction and expand the replacements in reverse order. All joins remain valid since~\eqref{joins} depends only on the colors and prescriptions at the ends, regardless of the sizes of the spectra.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+Take an outerplane embedding of $G$. We first color the block containing $xy$. If $xy$ is a bridge or a boundary edge of the block, take $xy$ as the base, give it color zero and use $\mathsf{Aa}$, which belongs to both lists in \textbf{Lemma~\ref{disk}}. The two spectra are intervals extending in opposite directions from zero.
+
+If $xy$ is a chord, split the block along $xy$ into two pieces and order their bases as $xy$ and $yx$, respectively. Use $\mathsf{Aa}$ and base color zero in both pieces. They agree on their only common edge. At either terminal the two spectra intersect just in zero and together form an interval. Hence the coloring of the block is proper and interval at $x$ and $y$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.88]
+\coordinate (x) at (-2.9,0);\coordinate (y) at (2.9,0);
+\draw[ink,thick,fill=accent!8] (x)--(-1.7,1.3)--(.4,1.7)--(1.8,1.3)--(y)--cycle;
+\draw[ink,thick,fill=orange!14] (x)--(-1.2,-1.4)--(1.3,-1.4)--(y)--cycle;
+\draw[thick,ink] (x)--(.4,1.7)--(y) (y)--(-1.2,-1.4);
+\draw[ink,very thick] (x)--(y);
+\foreach \p in {(x),(y),(-1.7,1.3),(.4,1.7),(1.8,1.3),(-1.2,-1.4),(1.3,-1.4)}\node[circle,fill=ink,inner sep=2pt] at \p {};
+\node[font=\small,left] at (x) {$x$};\node[font=\small,right] at (y) {$y$};
+\node[font=\small,fill=white,inner sep=2pt] at (0,0){$0$};
+\node[font=\small\bfseries,text=accent] at (-3.35,1.04){$\mathsf A$ \ $1,2$};
+\node[font=\small\bfseries,text=accent] at (3.54,1.04){$\mathsf a$ \ $-1,-2$};
+\node[font=\small\bfseries,text=orange!65!black] at (-3.35,-1.04){$\mathsf a$ \ $-1$};
+\node[font=\small\bfseries,text=orange!65!black] at (3.54,-1.04){$\mathsf A$ \ $1,2$};
+\end{tikzpicture}
+\caption{The two copies of the chord have opposite orders. The resulting spectra at $x$ and $y$ are $[-1,2]$ and $[-2,2]$.}
+\end{figure}
+
+Root the block-cut tree at this block. Each subsequent block meets the colored graph in a single vertex $v$. Choose any edge $vw$ of the block and repeat the construction above within the block, obtaining an interval at $v$ and at $w$. Translate its colors so that the smallest new color at $v$ is one more than the largest old color there. The new colors extend the old spectrum at its upper end without introducing a gap. Thus $h(v)$ is unchanged, and no other previously colored vertex is affected.
+
+In any other nontrivial component start with an arbitrary block and edge. Isolated vertices require no coloring. Finally replace all colors by their ranks.
+\end{proof}
+
+The proof allows one to prescribe an edge in the root block and one edge incident with the parent cut vertex in each subsequent block. The coloring is interval at both ends of every prescribed edge, since attaching a further block preserves the deficiency at the common vertex.
+
+Given the blocks and the cyclic orders of their faces, the construction takes linear time. Each reduction of three sides to one shortens the path by two, and each expansion and each choice in the proof of \textbf{Lemma~\ref{disk}} takes constant time. When coloring a face, pass the chosen base colors and prescriptions to the smaller pieces before coloring their edges. This way each edge receives its color once within its block. All changes of base colors in a single rule have magnitude at most three. The range of colors in a block is therefore linear in its size. Each block is translated just once at its parent cut vertex, increasing the total range by at most the length of its own range plus one. Consequently the final ranks can be computed by counting in linear time.
+
+\section{An Obstruction on Three Triangles}
+
+Start with a triangle $uvw$. Attach a triangle at $u$ and another at
+$v$, each meeting the previous graph only at its attachment vertex.
+Join $w$ to a new vertex $z$ and give $z$ exactly $D-1$ pendant
+neighbors. The resulting cactus has $D+7$ vertices and $D+9$ edges.
+It has an outerplane drawing since each successive block can be
+placed in the outer face at a single vertex.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.91,every node/.style={font=\small},dot/.style={circle,fill=ink,inner sep=2.3pt}]
+\coordinate(u) at (0,1.05);\coordinate(v) at (0,-1.05);
+\coordinate(w) at (1.85,0);\coordinate(z) at (3.8,0);
+\draw[ink,thick](u)--(-1.65,1.48)--(-1.32,.25)--cycle
+(v)--(-1.65,-1.48)--(-1.32,-.25)--cycle (w)--(z);
+\draw[accent,very thick](u)--node[left]{$b$}(v)--node[below right]{$b+2$}(w)--node[above right]{$b-2$}cycle;
+\foreach \angle in {-95,-57,-19,19,57,95}{
+\draw[ink,thick](z)--++(\angle:1.5)node[dot]{};}
+\foreach \p in {u,v,w,z,{-1.65,1.48},{-1.32,.25},{-1.65,-1.48},{-1.32,-.25}} \node[dot] at (\p){};
+\node[above]at(u){$u$};\node[below]at(v){$v$};\node[above right]at(w){$w$};\node[above left]at(z){$z$};
+\end{tikzpicture}
+\caption{The case $D=7$. The labels show the forced colors up to
+reflection. At $w$ they cannot lie in three consecutive residues.}
+\end{figure}
+
+\begin{lemma}\label{lem:triangle}
+Let $uvw$ be a triangle in a graph $G$ with $d(u)=d(v)=4$ and $d(w)=3$. If each of $u,v$ belongs to another triangle whose two other vertices have degree two, then $G$ admits no cyclic interval $t$-coloring for $t\geq7$.
+\end{lemma}
+
+\begin{proof}
+Suppose that such a coloring exists. In the triangle attached at $u$, let $c$ be the
+color on the edge opposite $u$. The two degree-two vertices require
+the two remaining colors to be neighbors of $c$ on the color circle.
+Properness at $u$ makes these colors distinct, so they are $c-1,c+1$.
+In a run of four consecutive residues containing both, they occupy
+positions one and three or two and four. Indeed, their alternative
+separation along the circle is $t-2>3$. In either case the other
+two positions are at distance two. Thus the colors on $uv$ and
+$uw$ have cyclic distance two. The same argument applies at $v$.
+
+Write $b$ for the color of $uv$. Since $uw$ and $vw$ meet,
+their colors must be $b-2$ and $b+2$ in some order. Their cyclic
+distance is $\min\{4,t-4\}\ge3$, whereas the spectrum at $w$
+has size three and diameter at most two. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{thm:main}}\textup{(iii)}]
+In the cactus constructed above, the edges incident with $z$ need $D$ distinct colors. Thus the assertion follows from \textbf{Lemma~\ref{lem:triangle}}. In fact, one may replace the star at $z$ by any connected outerplanar graph, provided that the resulting graph still has maximum degree $D$ and the edge $wz$ is the only edge joining the two graphs.
+\end{proof}
+
+\section{Cyclic Interval Colorings with Five, Six or Seven Colors}
+
+Fix $D\in\{5,6\}$. We describe how to apply Lemmas~\ref{decomp:lem} and~\ref{glue} with a degree bound. At each stage we keep a graph with one or two ordered terminals. There are three types. Type $V$ has one terminal, called the root. Type $R$ has two adjacent terminals. Type $P$ has two nonadjacent terminals and consists of a chain to which we will add a closing edge. We call these graphs \emph{fragments}. All operations start with disjoint copies, keep degrees at most $D$ and add edges only at terminals. Record the ordered terminal degrees and a bit $h$ indicating whether any vertex has attained degree $D$. This bit remains set in every subsequent fragment containing that vertex.
+
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \emph{Bases.} The isolated root has type $V$. One edge, with
+both ends designated, has type $R$.
+\item \emph{Series.} Identify the last terminal of an $R$ or $P$ with
+the first of an $R$, and make the identified vertex internal. The two
+outside terminals must have degree less than $D$. The output has type
+$P$. The lower bound of two factors in a chain will prevent parallel
+edges.
+\item \emph{Close.} Add the edge between the terminals of a $P$ to
+obtain an $R$. The terminals were nonadjacent.
+\item \emph{Attach.} Identify the root of a $V$ with either terminal
+of an $R$, retaining the terminals of the $R$.
+\item \emph{Forget.} Keep either terminal of an $R$ as the root of a
+$V$ and make the other internal.
+\end{enumerate}
+
+\begin{lemma}\label{lem:gen}
+Every connected simple outerplanar graph of maximum degree at most
+$D$, with any choice of root, is a fragment of type $V$.
+\end{lemma}
+\begin{proof}
+For a block with a base edge, apply \textbf{Lemma~\ref{decomp:lem}} recursively. The single-edge pieces are the bases of type $R$. For each face join its smaller pieces in series and then close the resulting chain. This constructs the block with the ends of the chosen base edge as its terminals.
+
+Root the block decomposition at the prescribed vertex. In each block choose a boundary edge incident with the vertex at which the block is entered, and forget the other end when the block has been constructed. To include the other blocks incident with a vertex $v$, construct each such descendant separately with root $v$ and attach it at a single occurrence of $v$ as a terminal of a base edge before $v$ becomes a nonterminal. If several blocks meet at the root, choose one of them first and attach the others there in the same way. The isolated root is already a base.
+
+All degrees during these operations are at most their final values. The outside terminals of a partial chain still require an edge in the next factor or the closing edge. Hence their degrees are less than $D$ whenever the series operation requires it.
+\end{proof}
+
+For $t\ge D$, let $\mathcal I_t$ be the family of nonempty sets of consecutive residues in $\mathbb Z/t\mathbb Z$ of size at most $D$. Use the signature $\sigma_t(F)$ of a fragment $F$ from \textbf{Lemma~\ref{glue}} with this palette and family. The two base signatures are $\{\varnothing\}$ and $\{(\{c\},\{c\}):c\in\mathbb Z/t\mathbb Z\}$. For example, the series operation combines $(U,A)$ and $(B,W)$ into $(U,W)$ exactly when $A\cap B=\varnothing$ and $A\cup B\in\mathcal I_t$. Closing, attaching and forgetting use parts \textup{(ii)}, \textup{(i)} and \textup{(iii)} of \textbf{Lemma~\ref{glue}}, respectively.
+
+Put $T=\{5\}$ for $D=5$ and $T=\{6,7\}$ for $D=6$. Work throughout
+with the tuple $\sigma(F)=(\sigma_t(F))_{t\in T}$ for the same
+fragment. Order tuples by componentwise inclusion, denoted by
+$\preceq$. The signature operations act coordinatewise and preserve
+this order. For each fragment we use a key $k$ consisting of the fragment type, the ordered
+terminal degrees and $h$.
+
+\begin{lemma}\label{lem:cert}
+Suppose a finite family $\mathcal B_k$ of tuples is supplied for
+each key, with missing families taken to be empty. Assume the
+following checks succeed.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For each base, some tuple at its key lies below its signature.
+\item Apply every allowed operation to every compatible choice of
+input tuples. Some tuple at the output key lies below the result.
+\item In every $V$ tuple with $h=1$, some coordinate contains a
+root spectrum in $\mathcal I_t$.
+\end{enumerate}
+Then every connected simple outerplanar graph of maximum degree
+exactly $D$ admits a cyclic interval coloring with a number of
+colors in $T$.
+\end{lemma}
+\begin{proof}
+We show by induction that each fragment $F$ with key $k$ satisfies $\tau\preceq\sigma(F)$ for some $\tau\in\mathcal B_k$. This holds for the two bases by \textup{(a)}. For any operation, apply it to the tuples supplied by the induction hypothesis. By monotonicity the result lies below the signature of the new fragment, and \textup{(b)} gives the required tuple. In particular the same tuple works for all palettes of the fragment.
+
+Apply this assertion to the construction in \textbf{Lemma~\ref{lem:gen}}. At the root, \textup{(c)} supplies a valid coloring. A
+degree-$D$ vertex forces at least $D$ colors. If only six are used
+from a circle of seven, delete the unused color and renumber in
+cyclic order. Every spectrum remains consecutive.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{thm:main}}\textup{(i)} and \textup{(ii)}]
+We use the families in the files \texttt{OC2\_t5\_D5.json} and \texttt{OC6\_D6\_t67.json}, respectively. The following table gives the numbers of tuples and checks over all compatible inputs, including both choices of terminal where applicable.
+\begin{center}
+\small
+\begin{tabular}{crrrrrr}
+\toprule
+$D$ & Tuples & Bases & Series & Close & Attach & Forget\\
+\midrule
+5 & 121 & 2 & 2,903 & 57 & 584 & 108\\
+6 & 1,439 & 2 & 268,265 & 897 & 12,314 & 1,030\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both families satisfy \textup{(a)}--\textup{(c)} of \textbf{Lemma~\ref{lem:cert}}. This proves \textup{(i)} and gives a cyclic interval coloring with six or seven colors when $\Delta(G)=6$.
+
+To distinguish the two possibilities, first suppose every vertex has even degree. In a cyclic interval $6$-coloring each vertex sees equally many even and odd residues. Counting the two ends of every edge shows that equally many edges receive even and odd colors. Thus if $|E(G)|$ is odd, six colors are impossible and seven are necessary.
+
+For the converse, consider just the six-color coordinate of the $V$ tuples with $h=1$. For the root degrees needed below, the following are all the corresponding bit sets in the second file, in hexadecimal. The bit of index $\sum_{c\in U}2^c$ indicates the presence of $U$, with indices starting at zero.
+\begin{center}
+\small
+\begin{tabular}{cl}
+\toprule
+Root degree & Six-color coordinates\\
+\midrule
+1 & \texttt{100010116}\\
+2 & \texttt{10400120420}, \texttt{1001201041248}, \texttt{1010601121468}\\
+3 & \texttt{116126816486880}\\
+5 & \texttt{6880800080000000}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For odd $d\in\{1,3,5\}$ the entry in row $d$ contains the spectrum $\{0,\ldots,d-1\}$, as seen by reading bit $2^d-1$. If $G$ has a vertex of odd degree, choose it as the root in \textbf{Lemma~\ref{lem:gen}}. The tuple supplied by the induction in \textbf{Lemma~\ref{lem:cert}} then gives a cyclic interval $6$-coloring, since a vertex of degree six forces all six colors to occur.
+
+It remains to consider the case in which all degrees are even and $|E(G)|$ is even. There is a vertex $v$ of degree two. Indeed, take an end block, or the graph itself if it has a single block. No edge is a bridge, since the sum of the degrees on one side of a bridge would be odd. In a polygon with no chords we can use any vertex other than the possible cut vertex. Otherwise a chord cutting off a face with no further chords on its side gives a vertex of degree two on that side. There are at least two such faces, since the graph of bounded faces joined across chords is a tree with at least two vertices. To see this, start with the undissected polygon and observe that each chord splits one face into two adjacent faces. Thus we can avoid the cut vertex.
+
+Choose $v$ as the root. The last two entries in the row for degree two contain $\{0,1\}$, corresponding to bit $3$. The first entry contains $\{0,2\}$, corresponding to bit $5$. If the latter tuple were supplied at $v$, we could color $G$ so that every vertex other than $v$ has a cyclic interval spectrum and $S(v)=\{0,2\}$. Every other vertex would see equally many even and odd colors. Counting incidences again, the number of edges with even colors would exceed the number with odd colors by one. This contradicts the parity of $|E(G)|$. Thus a consecutive root spectrum is available, proving \textup{(ii)}.
+\end{proof}
+
+The two alternatives in \textup{(ii)} both occur. A star of maximum degree six needs six colors, whereas three triangles sharing exactly one common vertex have all degrees even and nine edges. Together with~\cite[Theorem~3.1]{ACP} and \textbf{Theorem~\ref{thm:main}}\textup{(iii)}, the positive results show that six is the largest degree bound valid for all connected outerplanar graphs.
+
+\paragraph{Verification of the certificates.}
+Encode a spectrum $U$ by $x=\sum_{c\in U}2^c$. The bit indexed by
+$x$ records a root spectrum, and bit $2^t x+y$ records a pair.
+The hexadecimal bit sets in each tuple are compared by intersection.
+The checker computes series by collecting possible outside spectra
+for each compatible pair of middle spectra and taking their Cartesian
+product. It verifies all keys and dimensions, each inclusion, and
+root acceptance. An auxiliary check allows the empty root mask only
+at degree zero, which cannot occur for a connected nontrivial output.
+The two verifiers in the supplement read the certificates directly. With assertions enabled, the following commands reproduce the checks in Python 3.10 or later.
+\begin{verbatim}
+python -B OC7_verify_product.py OC2_t5_D5.json OC6_D6_t67.json
+python -B OC3_verify.py OC2_t5_D5.json
+\end{verbatim}
+The second command checks degree five using explicit sets. The
+certificates are finite because the palette sizes and degrees are
+fixed. No bound on the order of the input graph enters the induction.
+
+Given the blocks and facial orders, a coloring for either positive case can also be found in linear time. Compute the exact signatures by \textbf{Lemma~\ref{glue}} and store one choice of input spectra for each output tuple of spectra. Each operation takes bounded time since there are at most two terminals and seven colors. Choose the root as in the proof and trace a permitted spectrum back to the base edges. The number of operations is linear in the total lengths of the facial boundaries and the number of blocks.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{ACP} A. S. Asratian, C. J. Casselgren and P. A. Petrosyan,
+Some results on cyclic interval edge colorings of graphs,
+\emph{J. Graph Theory} \textbf{87} (2018), 239--252.
+\href{https://doi.org/10.1002/jgt.22154}{doi:10.1002/jgt.22154}.
+\href{https://arxiv.org/pdf/1606.09389}{Preprint, Section 3}.
+\bibitem{C} C.~J. Casselgren, M. Ma{\l}afiejski, K. Pastuszak and P.~A. Petrosyan, Near-interval edge colorings of graphs, \emph{Discrete Applied Mathematics} \textbf{372} (2025), 23--36. \href{https://doi.org/10.1016/j.dam.2025.03.011}{Journal version}. See the conjecture preceding Theorem~3.5.
+\bibitem{CP} C.~J. Casselgren and P.~A. Petrosyan, Local measures of interval edge-uncolorability, \href{https://arxiv.org/abs/2609.15873}{arXiv:2609.15873} (2026).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,167 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Distance Antimagic Labelings of Linear\\Forests and Subdivided Complete Graphs}{Distance Antimagic Labelings of Linear Forests and Subdivided Complete Graphs}
+
+\paperabstract{We prove that a graph of maximum degree at most two admits a distance antimagic labeling if and only if its open neighborhoods are pairwise distinct. This settles the problem for disjoint unions of paths of arbitrary orders. In general, the condition is insufficient. We show that subdividing every edge of $K_k$ once gives a counterexample for each $k\geq31$. The proof uses a bound on the short differences of a weak Sidon set.}{distance antimagic labeling, linear forest, subdivision, Sidon set}
+
+\section{Distance Antimagic Labelings of Paths and Cycles}
+For a simple graph of order $n$, a distance antimagic labeling is a bijection $f:V\to\{1,\ldots,n\}$ with pairwise distinct weights
+$w(v)=\sum_{u\in N(v)}f(u)$.
+Distinct open neighborhoods are necessary. The proposed converse appears in \cite[Conjecture 3.1]{SW} and \cite[Conjectures 1.2--1.3]{W}. A related problem asks for labelings of arbitrary disjoint unions of paths \cite{S,W}. We first settle this restricted problem. Throughout, subscripts on paths and cycles denote orders.
+
+\begin{theorem}\label{paths}
+A disjoint union of paths admits a distance antimagic labeling exactly when it has no $P_3$ component and at most one isolated vertex.
+\end{theorem}
+\begin{proof}
+The endpoints of a $P_3$ have equal neighborhoods, as do two isolated vertices. For sufficiency reserve the largest label for an isolated vertex if present. Its weight is zero.
+
+The following observation allows us to treat all components at once. On each remaining path $v_1,\ldots,v_n$, join vertices at distance two to obtain two auxiliary chains, one on each parity of indices. Mark $v_2$ and $v_{n-1}$. Each internal vertex $v_i$ has weight equal to the sum of the labels on the auxiliary edge $v_{i-1}v_{i+1}$. The two endpoint weights are precisely the marked labels. This description holds also when $n=2$, in which case the chains are singletons.
+
+We first label the paths of even order. Let $E$ be the total number of vertices in even components. In $P_{2r}$ each auxiliary chain has $r$ vertices and one marked end. Starting there, number its levels $0,\ldots,r-1$. Use $1,\ldots,E$ in order of increasing level. Within each level visit components in a fixed order, skipping exhausted components and giving consecutive labels to their two chains in a fixed order.
+
+The marked labels occupy the first level, so every auxiliary edge sum exceeds all of them. Among edges joining two given levels, the endpoints at each level occur in the same order. Thus the sums strictly increase. Edges joining later levels have both endpoint labels larger than the corresponding earlier labels. Moreover every level has even size and every pair of chains has fixed order, so each chain uses labels of one parity only. All these edge sums are even.
+
+We next label the paths of odd order. For the $p$ components $P_{2r+1}$ with $r\geq2$, put $M=\sum r$ and $N=2M+p$. Temporarily use relative labels from $1$ to $N$. In each component the even-index chain has $r$ vertices with both ends marked. Give these chains consecutive portions of the list
+$1,3,\ldots,2M-1$, traversing each chain in order. The marked labels are distinct low odd numbers and all edge sums on these chains are distinct multiples of four below $4M$, since consecutive odd labels $2i-1,2i+1$ have sum $4i$.
+
+Traverse the remaining chains, one after another, using the list
+\[
+ 2,4,\ldots,2\lfloor N/2\rfloor,\quad 2M+1,2M+3,\ldots
+ \quad\text{up to }N.
+\]
+Within the even part, the edge sums are distinct and congruent to two modulo four. Within the high odd part they are distinct multiples of four exceeding $4M$. As the chains receive successive segments of this single list, at most one edge crosses the transition. Its sum is odd and exceeds every marked label.
+
+To combine these labelings, add $E$ to each odd-component label. This shifts its marked labels by $E$ and edge sums by $2E$. The marked labels remain odd and exceed $E$, whereas the even components have only even sums and marked labels at most $E$. The shifted edge sums exceed $2E$, whereas the even components only use labels at most $E$ and hence have weights at most $2E$. Within the odd components the one possible odd sum remains larger than every odd marked label. This proves the assertion.
+\end{proof}
+
+\begin{corollary}
+For maximum degree at most two the only obstructions are a $P_3$ component, a $C_4$ component or two isolated vertices.
+\end{corollary}
+\begin{proof}
+Opposite vertices of $C_4$ have equal neighborhoods. Label the paths first. Each cycle other than $C_4$ has a distance antimagic labeling \cite[Theorem 4.1]{W}. If $s$ vertices have been labeled, increase the next cycle's local labels by $s$. Its new weights exceed $2s$, above all previous weights. Iterate.
+\end{proof}
+
+\section{A Weak Sidon Obstruction}
+\begin{theorem}
+Let $G_k$ be obtained by subdividing every edge of $K_k$ once. For $k\geq31$, this connected bipartite graph has distinct open neighborhoods and admits no distance antimagic labeling.
+\end{theorem}
+\begin{proof}
+Each subdivision vertex has its own pair of original neighbors. Two original vertices are distinguished by an edge from one to a third vertex. Neighborhoods on opposite sides are nonempty and disjoint.
+
+Write $n=k+\binom{k}{2}=\frac{k(k+1)}{2}$. In a proposed labeling let the original labels be
+$1\leq a_1<\cdots<a_k\leq n$. At a subdivision vertex the weight equals the sum of the two original endpoint labels. Thus all sums $a_i+a_j$ for $i<j$ must be distinct. We apply the short-difference approach for weak Sidon sets \cite{B}, keeping a correction from both ends of the sequence.
+
+Equal positive differences $a_j-a_i=a_\ell-a_h$ from different pairs force $j=h$ or $i=\ell$, since otherwise the rearranged equality gives two distinct representations as sums of distinct elements. Hence any difference occurs at most twice, with repeated occurrences forming a three-term arithmetic progression. Each inner term can be the midpoint of at most one such progression by uniqueness of the endpoint sum. The number of repetitions is therefore at most $k-2$, also with $k$ replaced by the size of any subsequence of size at least two.
+
+Let $S$ be the sum of differences with index gap at most nine. For gap $i$ there are $k-i$ such differences, giving $D=9k-45$ terms in all. If $b$ are repetitions, the first occurrences and the repetitions separately are lists of distinct positive integers. Since $b\leq k-2\leq D/2$,
+\[
+ S\geq\binom{D-b+1}{2}+\binom{b+1}{2}
+ \geq\binom{8k-42}{2}+\binom{k-1}{2}.
+\]
+The second inequality holds because the first bound decreases with $b$ up to $D/2$. For a fixed gap $i$, cancellation gives $\sum_{\ell=1}^{k-i}(a_{\ell+i}-a_\ell)=\sum_{j=1}^{i}(a_{k+1-j}-a_j)$. Summing over the nine gaps and subtracting the two endpoint corrections gives
+\[
+ S=45(a_k-a_1)-\sum_{j=1}^{9}(10-j)
+ \big[(a_j-a_1)+(a_k-a_{k+1-j})\big].
+\]
+For $2\leq j\leq9$ the first and last $j$ labels each realize at least
+$D_j=\binom j2-j+2$ distinct positive differences. These two sets of differences are disjoint, since a repeated difference must have its two representations sharing a midpoint, and the two sets of labels are disjoint. Thus the smaller span is at least $D_j$ and the larger at least $2D_j$. Consequently
+\[
+ S\leq45(n-1)-3\sum_{j=2}^9(10-j)D_j=45(n-1)-738.
+\]
+The lower bound minus this upper bound equals $10k^2-364k+1687$, which is $13$ at $31$ and strictly increasing thereafter. This is impossible.
+\end{proof}
+
+For $k=31$ the resulting graph has order $496$. Taking the distance set $\{1\}$ also refutes the universal distance-set formulation of \cite[Conjecture 3.2]{SW}.
+
+\Needspace{23\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{SW} R. Simanjuntak and K. Wijaya, \href{https://arxiv.org/abs/1312.7405}{On distance antimagic graphs}, arXiv:1312.7405 (2013).
+\bibitem{S} R. Simanjuntak et al., \href{https://doi.org/10.3390/sym13112071}{Another antimagic conjecture}, Symmetry 13 (2021), 2071.
+\bibitem{W} Wulandari et al., \href{https://ejgta.org/index.php/ejgta/article/download/2146/pdf_330}{$D$-antimagic labelings arising from completely separating systems}, Electron. J. Graph Theory Appl. (2025), Problem 4.1.
+\bibitem{B} J. Balogh, Z. F\"uredi and S. Roy, \href{https://arxiv.org/abs/2103.15850}{An upper bound on the size of Sidon sets}, arXiv:2103.15850, Section 5.
+\end{thebibliography}
+
+\end{document}

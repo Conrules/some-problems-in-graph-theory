@@ -1,0 +1,3 @@
+9 vertices: gamma=3, rho=2; only induced cycle lengths 3,6
+12 vertices: gamma=5, rho=4, unique induced cycle C6; square 4-coloring exact
+All 4094 nonempty proper vertex subsets: gamma=rho and every product inequality holds

@@ -1,0 +1,8 @@
+r=0: 19 templates; 43 breakpoint samples; max X=2; complete.
+r=1: 17 templates; 39 breakpoint samples; max X=2; complete.
+r=2: 19 templates; 37 breakpoint samples; max X=2; complete.
+r=3: 17 templates; 38 breakpoint samples; max X=2; complete.
+r=4: 17 templates; 38 breakpoint samples; max X=2; complete.
+r=5: 18 templates; 36 breakpoint samples; max X=2; complete.
+All 231 samples certify coverage at arbitrary order.
+Independently replayed 5770 actual labeled graphs.

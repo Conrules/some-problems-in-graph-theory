@@ -1,0 +1,273 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Interpolation and Unique List Colorings}{Interpolation and Unique List Colorings}
+
+\paperabstract{Let $G$ be a graph with a unique proper coloring from lists of sizes $k_v$. We prove that $|E(G)|>\sum_{v\in V(G)}(k_v-1)$ whenever the list sizes have a common divisor greater than one. This proves a conjecture of Abdolmaleki et al. on graphs of average degree $2k-2$. For each $d\geq2$, we show that the maximum $m$-number of a $d$-regular graph is $\lceil\frac{d}{2}\rceil+1$ and construct infinitely many connected examples attaining this bound. We also prove a local form of a conjecture of Akbari, Mirrokni and Sadjad on uniqueness of list edge colorings. Finally, we show that the vertex variables of each nonconstant irreducible factor of a nonzero stipulation polynomial induce a connected subgraph.}{list coloring, unique coloring, regular graph, list edge coloring, stipulation polynomial}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and nonempty. Unless otherwise stated, they are simple. A \emph{list assignment} $L$ of a graph $G$ assigns a nonempty finite set $L_v$ of colors to each vertex $v$. An \emph{$L$-coloring} is a proper coloring $c$ of $G$ such that $c(v)\in L_v$ for each $v$. Let $k_v=|L_v|$. If $G$ has exactly one $L$-coloring, then
+\begin{equation}\label{bound}
+ |E(G)|\geq\sum_{v\in V(G)}(k_v-1).
+\end{equation}
+See Akbari, Mirrokni and Sadjad~\cite{ams} and Abdolmaleki et al.~\cite[Theorem~6]{A}. When equality holds, Akbari et al.~\cite{ams} proved that $G$ is colorable from every assignment with the same list sizes. We give a necessary condition for equality.
+
+\begin{theorem}\label{degree}
+Suppose that $G$ has a unique $L$-coloring. If equality holds in~\eqref{bound}, then for every component $C$ of order at least two and every $j\in V(C)$,
+\[
+ \gcd\{k_v:v\in V(C)\setminus\{j\}\}\ \mid\ k_j-1.
+\]
+In particular, if the list sizes in some component have a common divisor greater than one, then the inequality in~\eqref{bound} is strict.
+\end{theorem}
+
+A graph has \emph{property $M(k)$} if it has no unique $L$-coloring for any assignment of lists of size $k$. Deleting unused colors from lists preserves uniqueness. Thus $M(k)$ implies $M(k+1)$. The \emph{$m$-number} $m(G)$ is the least $k$ for which $G$ has $M(k)$. Such a $k$ exists by~\eqref{bound}.
+
+Abdolmaleki, Hutchinson, Ilchi, Mahmoodian and Shabani~\cite[Conjecture~1]{A} conjectured that every graph of average degree $2k-2$ has $M(k)$ for $k\geq2$. Indeed, by \textbf{Theorem~\ref{degree}}, a unique coloring from lists of size $k\geq2$ requires more than $(k-1)|V(G)|$ edges. Abdolmaleki et al. also asked for the best upper bound on $m(G)$ for regular graphs, both with and without finitely many exceptions, and raised two questions for degree four~\cite[Questions~1--4]{A}. We prove the following result.
+
+\begin{theorem}\label{main}
+For $d\geq2$ the maximum of $m(G)$ over all $d$-regular graphs is $\lceil\frac{d}{2}\rceil+1$. Infinitely many connected graphs attain this bound for each $d$. For $d=0,1$ every $d$-regular graph has $m(G)=2$.
+
+For $d\geq3$, a $d$-regular graph has $m(G)=2$ if and only if it has a component isomorphic to $K_{d+1}$ or $K_{d,d}$. In particular, a $4$-regular graph has $m(G)=3$ precisely when it has no $K_5$ or $K_{4,4}$ component.
+\end{theorem}
+
+Akbari, Mirrokni and Sadjad~\cite{bcc} conjectured that a graph of maximum degree $\Delta\geq2$ cannot have a unique proper edge coloring from lists of size $\Delta$. They also considered lists of size $\max\{d(u),d(v)\}$ on each edge $uv$ and proved the result for connected nonregular multigraphs~\cite{ams}. We prove a local bound that takes the multiplicities into account.
+
+\begin{theorem}\label{edges}
+Let $G$ be a loopless multigraph of maximum degree at least two. For each edge $e=uv$, let $\mu(uv)$ be the number of edges between $u$ and $v$. If
+\[
+ |L_e|\geq \left\lceil\frac{d(u)+d(v)-\mu(uv)+1}{2}\right\rceil
+ \qquad\text{for every }e=uv,
+\]
+then the number of proper list edge colorings of $G$ is either zero or at least two.
+\end{theorem}
+
+In particular, lists of size at least $\lceil\frac{d(u)+d(v)}{2}\rceil$ suffice on every edge $uv$. The degree assumption is necessary, since a matching with singleton lists is uniquely colorable.
+
+We use interpolation to show that equality in~\eqref{bound} forces a coefficient of the graph polynomial to be $1$ or $-1$. Translating all variables by the same amount gives the divisibility in \textbf{Theorem~\ref{degree}}. Reversing orientations gives a parity condition on the same coefficient and proves \textbf{Theorem~\ref{edges}}. Finally, we use the uniqueness of the interpolating polynomial to answer a question of Dinitz and Martin~\cite{dm} on its irreducible factors.
+
+\section{Interpolation on a Product of Lists}
+
+Let $L_i$ be nonempty finite subsets of a field $K$ for $i\in I$, where $I$ is finite. Put $a_i=|L_i|-1$ and $L=\prod_{i\in I}L_i$. 
+
+\begin{lemma}\label{grid}
+For each polynomial $P$ over $K$ there is a unique polynomial $R$ agreeing with $P$ on $L$ and satisfying $\deg_{x_i}R\leq a_i$ for all $i$. If $\deg P\leq\sum_{i\in I}a_i$, then
+\[
+ [\textstyle\prod_i x_i^{a_i}]P
+ =\sum_{c\in L}\frac{P(c)}{\displaystyle\prod_{i\in I}\prod_{z\in L_i\setminus\{c_i\}}(c_i-z)}.
+\]
+\end{lemma}
+\begin{proof}
+Applying univariate Lagrange interpolation successively in the variables gives the unique representative
+\[
+ R(x)=\sum_{c\in L}P(c)\prod_{i\in I}\prod_{z\in L_i\setminus\{c_i\}}\frac{x_i-z}{c_i-z}.
+\]
+The sum in the assertion is the coefficient of $\prod_i x_i^{a_i}$ in $R$. We may also obtain $R$ by taking remainders modulo the monic polynomials $\prod_{z\in L_i}(x_i-z)$ in the respective variables. Reducing a monomial exceeding any individual degree bound strictly decreases its total degree. Thus when $\deg P\leq\sum_i a_i$, the indicated coefficient is unchanged.
+\end{proof}
+
+For a graph $G$, fix an orientation of its edges and form the graph polynomial $P_G(x)=\prod_{uv\in E(G)}(x_u-x_v)$, where the tail of each edge comes first. For an integer vector $a=(a_i:i\in I)$ with nonnegative entries, write $x^a=\prod_{i\in I}x_i^{a_i}$.
+
+\begin{lemma}\label{unit}
+Suppose $G$ has a unique $L$-coloring. Put $a_v=k_v-1$. Then $|E(G)|\geq\sum_v a_v$, and in the case of equality $[x^a]P_G=\pm1$.
+\end{lemma}
+\begin{proof}
+Regard distinct colors as algebraically independent indeterminates over $\mathbb Q$ and take $K$ to be their rational function field. Suppose $|E(G)|\leq\sum_v a_v$. The polynomial $P_G$ is nonzero at exactly one point $c$ of the product of the lists, namely the unique $L$-coloring. By \textbf{Lemma~\ref{grid}},
+\[
+ [x^a]P_G=\frac{\prod_{uv\in E(G)}(c(u)-c(v))}
+ {\prod_{v\in V(G)}\prod_{z\in L_v\setminus\{c(v)\}}(c(v)-z)}\neq0.
+\]
+Since $P_G$ is homogeneous of degree $|E(G)|$, equality follows. The coefficient on the left is an integer. The numerator and denominator on the right are products of differences of distinct indeterminates. By unique factorization, the factors agree up to order and signs, since two such differences are associates only when they agree up to sign. This proves the lemma.
+\end{proof}
+
+\subsection{Translation and divisibility}
+
+\begin{lemma}\label{translation}
+Let $P\in\mathbb Z[x_i:i\in I]$ be invariant under simultaneous translation of its variables, where $|I|\geq2$. For every nonnegative integer vector $a$ and every $j\in I$,
+\[
+ \gcd\{a_i+1:i\neq j\}\ \mid\ a_j[x^a]P .
+\]
+\end{lemma}
+\begin{proof}
+We may assume that $a_j>0$, since the right hand side is zero otherwise. Let $e_i$ be the unit vector at $i$ and let $t$ be an indeterminate. Comparing the coefficients of $t x^{a-e_j}$ in $P((x_i+t)_{i\in I})=P(x)$ gives
+\[
+ a_j[x^a]P+\sum_{i\neq j}(a_i+1)[x^{a-e_j+e_i}]P=0.
+\]
+Indeed, the factor $t$ must be selected from exactly one variable. If it is selected from $x_j+t$, the original monomial is $x^a$ and there are $a_j$ choices. Otherwise it is selected from $x_i+t$ for some $i\neq j$, and the original monomial has exponent $a_i+1$ at $i$. The right hand side of the polynomial identity is independent of $t$. Since the gcd divides every term in the sum, it divides the first term as well.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{degree}}]
+The number of $L$-colorings is the product of the numbers on the components. Hence every component has a unique coloring, and by \textbf{Lemma~\ref{unit}}, equality in~\eqref{bound} forces equality on each component. For a component $C$ of order at least two, $P_C$ is invariant under simultaneous translation, since it is a product of differences. Apply \textbf{Lemma~\ref{translation}} with $a_v=k_v-1$. The coefficient is $\pm1$ by \textbf{Lemma~\ref{unit}}, giving the stated divisibility.
+
+A common divisor of the list sizes in $C$ would then divide both $k_j$ and $k_j-1$. On an isolated vertex a unique coloring requires a singleton list. This proves the last assertion.
+\end{proof}
+
+\subsection{Reversing orientations}
+
+Expanding $P_G$ amounts to choosing one endpoint of each edge. Orient each edge away from the chosen endpoint, so the exponent at a vertex is its outdegree. Each orientation contributes $1$ or $-1$. Reversing all edges replaces $a_v$ by $d(v)-a_v$ and multiplies the sign by $(-1)^{|E(G)|}$. Thus in the equality case of \textbf{Lemma~\ref{unit}}, $0\leq a_v\leq d(v)$ and both exponent vectors have coefficients of absolute value one. Applying \textbf{Lemma~\ref{translation}} to the complementary exponents on each component shows that the divisibility in \textbf{Theorem~\ref{degree}} also holds with $k_v$ replaced throughout by $d(v)+2-k_v$.
+
+\begin{corollary}\label{local}
+Suppose that a graph $H$ has at least one edge and that $|L_v|\geq1+\frac{d_H(v)}{2}$ for all $v\in V(H)$. Then $H$ cannot have a unique $L$-coloring.
+\end{corollary}
+\begin{proof}
+Put $a_v=|L_v|-1$. If the coloring were unique, \textbf{Lemma~\ref{unit}} would give
+$|E(H)|\geq\sum_v a_v\geq\sum_v\frac{d_H(v)}{2}=|E(H)|$.
+Thus $a_v=\frac{d_H(v)}{2}$ for every $v$. Reversal pairs the orientations contributing to $[x^a]P_H$, and none is fixed since $H$ has an edge. The coefficient is therefore even, contrary to \textbf{Lemma~\ref{unit}}.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{edges}}]
+Let $H$ be the simple line graph of $G$. Its vertices are the individual edges of $G$, and two vertices are adjacent if the corresponding edges share an endpoint. It has at least one edge since $\Delta(G)\geq2$. For $e=uv$, the two sets of other edges incident with $u$ and $v$ have $\mu(uv)-1$ edges in common. Hence
+\[
+ d_H(e)=(d(u)-1)+(d(v)-1)-(\mu(uv)-1)=d(u)+d(v)-\mu(uv)-1.
+\]
+The hypothesis gives $|L_e|\geq1+\frac{d_H(e)}{2}$. As proper list edge colorings of $G$ are precisely the list colorings of $H$, \textbf{Corollary~\ref{local}} completes the proof.
+\end{proof}
+
+\section{Regular Graphs}
+
+For $d\geq1$, a $d$-regular graph has $M(\lceil\frac{d}{2}\rceil+1)$ by \textbf{Corollary~\ref{local}}. Singleton lists can always prescribe a proper coloring. This settles $d=1,2$, with cycles witnessing sharpness at unbounded orders for $d=2$. An edgeless graph has $m(G)=2$, since each vertex can be colored independently. To prove sharpness in higher degrees we construct graphs of degrees $2k-1$ and $2k$ admitting a unique coloring from lists of size $k$.
+
+\subsection{The construction}
+
+\begin{lemma}\label{layers}
+For every $k\geq2$ there are infinitely many connected graphs of maximum degree $2k-1$ and minimum degree $2k-2$ that admit a unique coloring from lists of size $k$.
+\end{lemma}
+\begin{proof}
+Fix $t\geq2k-1$. Take $k+1$ layers indexed by the elements of $\mathbb Z/(k+1)\mathbb Z$, which we also use as colors. Layer $i$ consists of the vertices $(i,b,r)$ with $0\leq b<t$ and $0\leq r<k$. Give each vertex in this layer the list of all colors except $i$. Arrange its vertices cyclically by their positions $kb+r$ and join two vertices if their cyclic distance is between $1$ and $k-1$. Each vertex now has degree $2k-2$, since $kt>2(k-1)$.
+
+Any $k$ consecutive vertices form a clique and hence use all $k$ available colors. Two successive such cliques have $k-1$ vertices in common, so the incoming and outgoing vertices have the same color. Thus the color of $(i,b,r)$ depends only on $i$ and $r$.
+
+For each $i$ add the edges
+\[
+ (i,r,j)(i+j,k+j-1,r)
+ \qquad(1\leq j<k,\quad 0\leq r<k).
+\]
+Only layer indices and colors are taken modulo $k+1$. The new edges form a matching. Indeed, the middle coordinate is less than $k$ at the first endpoint and at least $k$ at the second, and either endpoint determines $i,j,r$ uniquely. The graph is connected by the edges with $j=1$, while $(i,0,0)$ is unmatched.
+
+Fix $i,j$ and vary $r$. The first endpoints have a common color, whereas the second endpoints run through a clique of size $k$ in layer $i+j$. The first endpoints must therefore have color $i+j$, the only color missing on that clique. This determines the colors for every nonzero last coordinate in layer $i$, leaving color $i+k$ for the last coordinate zero. This prescription is proper since every added edge starts with a color excluded at its other endpoint. Varying $t$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the extremal bound in \textbf{Theorem~\ref{main}}]
+Take two copies of a graph constructed in \textbf{Lemma~\ref{layers}}, adding one modulo $k+1$ to every list color in the second copy. Join corresponding vertices of degree $2k-2$ in the two copies. Their colors in the two unique colorings differ by one, so these colorings together give a proper coloring. Every coloring restricts to the unique one on each copy. The resulting graph is connected and $(2k-1)$-regular.
+
+Repeat the construction with two copies of this regular graph, again shifting the second palette by one and now joining every corresponding pair. The result is connected and $2k$-regular. Both graphs have $m(G)\geq k+1$, which attains the upper bound in their respective degrees. The orders are unbounded as $t$ increases.
+\end{proof}
+
+\subsection{Regular graphs with property \texorpdfstring{$M(2)$}{M(2)}}
+
+\begin{proof}[Proof of the last assertion of \textbf{Theorem~\ref{main}}]
+By a theorem of Mahdian and Mahmoodian~\cite{M}, a connected graph has $M(2)$ precisely when each block is complete, complete bipartite or a cycle. Let $G$ be connected and $d$-regular with $d\geq3$ and $M(2)$. Choose an end block, or the whole graph if there is just one block. All but at most one vertex have degree $d$ within this block. Hence the block is neither a cycle nor a star. A complete block must be $K_{d+1}$. In a complete bipartite block with both parts of size at least two, each part has a noncut vertex, forcing the opposite part to have size $d$. Thus the block is $K_{d,d}$. In either case all its vertices already have degree $d$, so it is the whole graph.
+
+Conversely, both graphs have $M(2)$ by the same characterization. For any list assignment the number of colorings is the product of the corresponding numbers over the components. Thus a unique coloring from lists of size two can be prescribed exactly when each component admits such a prescription. This proves the characterization for arbitrary $d$-regular graphs. In degree four the upper bound is three, proving the last assertion.
+\end{proof}
+
+\section{Irreducible Factors of the Stipulation Polynomial}
+
+Let $K$ be the rational function field over $\mathbb Q$ in the colors, as in the proof of \textbf{Lemma~\ref{unit}}. The \emph{stipulation polynomial} of $G$ with respect to $L$ is the reduced representative $R$ of $P_G$ on the product of the lists~\cite{dm}. By \textbf{Lemma~\ref{grid}}, $R\neq0$ precisely when $G$ has an $L$-coloring. Dinitz and Martin~\cite[p.~114]{dm} asked whether the vertices whose variables occur in an irreducible factor of $R$ induce a connected subgraph. We prove a more general statement.
+
+\begin{theorem}\label{factor}
+Let $P$ be a product of polynomials over a field $K$ in the variables $x_v$, $v\in V(G)$. Suppose that for each factor in this product the vertices whose variables occur in it form a clique of $G$. Let $R$ be the reduced representative of $P$ on a product of nonempty finite lists in $K$. If $R\neq0$ and $F$ is a nonconstant irreducible factor of $R$ over $K$, then $S=\{v:\deg_{x_v}F>0\}$ induces a connected subgraph of $G$.
+\end{theorem}
+\begin{proof}
+By \textbf{Lemma~\ref{grid}}, some point of the product of the lists has $R$ nonzero. Fix all variables outside $S$ at their coordinates in this point. The specialized $R$ is nonzero and still has $F$ as a factor, since none of the variables of $F$ was fixed.
+
+Each factor in the given product for $P$ is now constant or depends only on variables of one component of $G[S]$, since its remaining vertices form a clique. Thus the specialized $P$ is a nonzero scalar times a product of polynomials $P_C$, one for each component $C$ of $G[S]$.
+
+Reduce each $P_C$ on its own product of lists. The product of the reduced polynomials, multiplied by the same scalar, has the required individual degree bounds because the variable sets are disjoint. It agrees with the specialized $R$ at every point of the remaining product of lists and is therefore equal to it by \textbf{Lemma~\ref{grid}}. By unique factorization, $F$ divides one of the reduced polynomials. The degrees in each variable are additive on products of nonzero polynomials, so $F$ involves only variables of that component. Hence $G[S]$ is connected.
+\end{proof}
+
+For $P_G$ the two vertices of each factor are adjacent. Thus \textbf{Theorem~\ref{factor}} answers the question of Dinitz and Martin. Factors involving only colors are units in $K$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{bcc} S. Akbari, V.~S. Mirrokni and B.~S. Sadjad, Two list colouring conjectures, \href{https://maths.qmul.ac.uk/~pjc/bcc/allprobs.pdf#page=53}{BCC18.13(1)}, 2001.
+\bibitem{dm} J.~H. Dinitz and W.~J. Martin, \href{https://ajc.maths.uq.edu.au/pdf/11/ocr-ajc-v11-p105.pdf}{The stipulation polynomial of a uniquely list-colorable graph}, \emph{Australas. J. Combin.} \textbf{11} (1995), 105--115.
+\bibitem{ams} S. Akbari, V.~S. Mirrokni and B.~S. Sadjad, \href{https://doi.org/10.1016/j.jctb.2005.12.001}{A relation between choosability and uniquely list colorability}, \emph{J. Combin. Theory Ser. B} \textbf{96} (2006), 577--583.
+\bibitem{A} M. Abdolmaleki, J.~P. Hutchinson, S.~Gh. Ilchi, E.~S. Mahmoodian and M.~A. Shabani,
+\href{https://arxiv.org/abs/1705.07434}{On uniquely $k$-list colorable planar graphs, graphs on surfaces, and regular graphs}, arXiv:1705.07434 (2017).
+\bibitem{M} M. Mahdian and E. S. Mahmoodian,
+\href{https://combinatorialpress.com/ars-articles/volume-051-ars-articles/a-characterization-of-uniquely-2-list-colorable-graphs/}{A characterization of uniquely 2-list colorable graphs}, \emph{Ars Combin.} \textbf{51} (1999), 295--305.
+\end{thebibliography}
+
+\end{document}

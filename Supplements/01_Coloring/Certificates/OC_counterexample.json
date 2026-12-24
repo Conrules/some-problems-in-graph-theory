@@ -1,0 +1,9 @@
+{
+  "name": "Three-triangle cactus with a degree-seven branch",
+  "vertices": ["u","v","w","a","ap","b","bp","z","l1","l2","l3","l4","l5","l6"],
+  "edges": [["u","v"],["v","w"],["w","u"],["u","a"],["a","ap"],["ap","u"],["v","b"],["b","bp"],["bp","v"],["w","z"],["z","l1"],["z","l2"],["z","l3"],["z","l4"],["z","l5"],["z","l6"]],
+  "outerplane_circular_order": ["u","a","ap","v","b","bp","w","z","l1","l2","l3","l4","l5","l6"],
+  "maximum_degree": 7,
+  "vertices_count": 14,
+  "edges_count": 16
+}

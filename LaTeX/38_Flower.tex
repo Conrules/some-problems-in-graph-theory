@@ -1,0 +1,199 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{K\'aszonyi Numbers of the Flower Snarks}{Kaszonyi Numbers of the Flower Snarks}
+
+\paperabstract{We determine the K\'aszonyi number at every edge of Isaacs' flower snark $J_n$, answering Problem 5 of Bradley. The nontrivial components of the graph of transitions between successive columns are triangles and hexagons. We show that, on each relevant set of three states, suppressing a spoke selects one state and suppressing a rim edge selects the other two. This gives the four formulas and a common recurrence.}{snark, cubic graph, edge coloring, transfer matrix}
+
+\section{Introduction}
+Let $n\ge5$ be odd. With subscripts in $\mathbb Z_n$, take a claw in each column $i$ with center $w_i$ and leaves $t_i,u_i,v_i$. Add the three edges
+\[
+ t_it_{i+1},\qquad u_iv_{i+1},\qquad v_iu_{i+1}
+\]
+at every column. This is the flower snark $J_n$ of Isaacs, in the notation of Bradley \cite[Remark 2.14]{B}. The $t$-vertices form a short rim and the $u,v$-vertices together form a long rim. Call a spoke short or long according to the rim it meets.
+
+For an edge $e$, delete it and suppress its two endpoints. Suppressing a degree-two vertex replaces the two edges through it by one edge between its remaining neighbors. Write $(J_n)_e$ for the resulting cubic graph. The K\'aszonyi number $\psi(J_n,e)$ equals the number of proper edge colorings of $(J_n)_e$ with three named colors divided by 18, by \cite[Definition 3.4]{B}. We always count named colors before this division.
+
+\begin{theorem}\label{thm:flower}
+For every odd $n\ge5$, the values of $\psi(J_n,e)$ are as follows.
+\[
+\begin{array}{lcc}
+\toprule
+\text{Location}&\text{Representative }e&\psi(J_n,e)\\
+\midrule
+\text{Short spoke}&w_0t_0&(2^{n-1}+2)/3\\
+\text{Short rim}&t_0t_1&(2^{n-2}-2)/3\\
+\text{Long spoke}&w_0u_0&(2^{n-1}-1)/3\\
+\text{Long rim}&u_0v_1&(2^{n-2}+1)/3\\
+\bottomrule
+\end{array}
+\]
+Each sequence $f$ satisfies $f(n+4)=5f(n+2)-4f(n)$.
+\end{theorem}
+Rotating the columns and interchanging all $u$ and $v$ together give the indicated representatives. We shall use a single exceptional join to encode the twisted long rim.
+
+\section{The Ordinary Transfer Matrix}
+Interchange the names $u,v$ in each odd column. Since $n$ is odd the three lanes now run straight except at the join from $n-1$ to zero, where lanes 1 and 2 are interchanged. Use lane zero for $t$ throughout. A state $a\in X=\{0,1,2\}^3$ records the colors on the three edges crossing a join. For incoming and outgoing states $a,b$, a leaf with different incident rim colors forces the spoke color
+\[
+ h_i(a,b)=3-a_i-b_i.
+\]
+Define $T[a,b]=1$ if $a_i\ne b_i$ for every $i$ and the three $h_i$ are distinct, and zero otherwise. Thus $T$ counts precisely the local extensions.
+
+\begin{lemma}\label{powers}
+The symmetric matrix $T$ is the adjacency matrix of three isolated vertices, two triangles and three hexagons. Let $A$ be diagonal with a one at each nonisolated vertex and zero elsewhere, and put $B=T^2-A$. Then
+\[
+ B^2=3B,\qquad T^{2r}=A+\frac{4^r-1}{3}B\quad(r\ge1).
+\]
+\end{lemma}
+\begin{proof}
+A constant triple leaves only two available spoke colors. An input permutation of all three colors requires a pointwise different permutation on the spokes. These two choices are its cyclic shifts, leaving the other shift as output. This gives two triangles.
+
+For a state with repeated $x$ and singleton $y$, let $z$ be the missing color. At the repeated entries the spokes must take $y,z$ in either order. The remaining spoke takes $x$. The output repeats $z$ and has singleton $y$ in either other position. For each fixed $y$ this gives $K_{3,3}$ minus its diagonal matching, a hexagon.
+
+On a triangle, $T^2$ has diagonal two and off-diagonal one. The same holds separately on each bipartition class of a hexagon, with no other two-step connections. Consequently $B$ consists of eight all-ones blocks of size three and zero elsewhere, so $B^2=3B$. Since $A^2=A$ and $AB=BA=B$, the power formula follows by induction.
+\end{proof}
+
+\section{Counting Colorings after Suppression}
+For $k=0,1$ define a matrix $S_k$ for suppressing a spoke endpoint and the center in one column. If $i,j$ are the other lanes then $S_k[a,b]$ equals one precisely when
+\[
+ a_k=b_k,\quad a_i\ne b_i,\quad a_j\ne b_j,\quad h_i(a,b)=h_j(a,b).
+\]
+Indeed the rim edges in lane $k$ become one edge, and the other spokes become one edge between the remaining leaves. In all other cases the entry is zero.
+
+For a deleted rim edge in lane $k$ use the two affected columns together. Define $E_k[a,b]$ by counting the nine candidate pairs $(p_i,p_j)$ of colors on the two remaining edges at their common join. For $\ell=i,j$ require $p_\ell\notin\{a_\ell,b_\ell\}$. Require each triple
+\[
+ (a_k,3-a_i-p_i,3-a_j-p_j),\qquad
+ (b_k,3-b_i-p_i,3-b_j-p_j)
+\]
+to have distinct entries. These are exactly the center conditions because each deleted leaf merges its spoke into the adjacent exterior rim edge. Each admissible pair extends uniquely within the two columns.
+
+Write $\pi(a)=(a_0,a_2,a_1)$ and $\tau(M)=\sum_{a\in X}M[a,\pi(a)]$. Closing the last twisted join gives the respective counts
+\[
+ \tau(S_kT^{n-1}),\qquad \tau(E_kT^{n-2}).
+\]
+Matrix multiplication counts each coloring once, since the join states and remaining internal colors determine one another subject to the local tests.
+
+\begin{lemma}\label{three}
+For a nonconstant state $a$, let $Y_a$ consist of the three cyclic shifts of $\pi(a)$, including $\pi(a)$ itself. For $b\in Y_a$ and $\{i,j,k\}=\{0,1,2\}$ we have
+\[
+ S_k[a,b]+(E_kT)[a,b]=\mathbf 1_{\{a_i\ne a_j\}}.
+\]
+If $a_i\ne a_j$, the only $b\in Y_a$ with $S_k[a,b]=1$ is obtained by interchanging entries $i,j$ of $a$.
+\end{lemma}
+\begin{proof}
+The conditions for $S_k$ give $b_k=a_k$ and $a_i+b_i=a_j+b_j$. The entries of $a$ and $b$ have the same multiset. Thus the two other entries must be interchanged and must differ. This interchange always gives a member of $Y_a$, since the product of two transpositions of three positions is a cyclic shift.
+
+For $E_k$, write the entries in the order $k,i,j$. We may rename the colors and interchange $i,j$. The following table lists the possible intermediate states $c$ with $E_k[a,c]>0$. Each occurs once.
+\[
+\begin{array}{c|c|c}
+ a &(p_i,p_j)& c\\ \hline
+ 100&\varnothing&\varnothing\\
+ 012&(0,0)&012,\ 021\\
+ 010&(0,2)&010,\ 111,\ 221
+\end{array}
+\]
+Indeed, the two spokes at the first center must use the two colors other than $a_k$, and each must differ from the corresponding entry of $a$. This rules out $100$ and forces the indicated pair in the other two rows. At the second center choose the two spoke colors to be distinct and to differ from $p_i,p_j$, respectively. They determine $c_k$ and the two remaining entries of $c$, giving the table.
+
+For $a=012$, the set $Y_a$ consists of the shifts of $021$. Only $021$ in the table has neighbors in this triangle, and they are the other two states. For $a=010$, the set $Y_a$ consists of the shifts of $001$. The state $111$ is isolated and $010$ has no neighbor in $Y_a$. The neighbors of $221$ in $Y_a$ have singleton $1$ in the first or second position. Thus in each case $E_kT$ counts exactly the two states other than the one counted by $S_k$.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{thm:flower}}]
+Write the product as $DT^{2r}$ with $(D,r)=(S_k,(n-1)/2)$ for a spoke and $(D,r)=(E_kT,(n-3)/2)$ for a rim edge. By \textbf{Lemma~\ref{powers}}, $B[b,\pi(a)]=1$ precisely when $a$ is nonconstant and $b\in Y_a$. There are $3\cdot2\cdot3=18$ choices of $a$ with $a_i\ne a_j$. Hence \textbf{Lemma~\ref{three}} gives $\tau(S_kB)=18$ and $\tau(E_kTB)=36$.
+
+For $k=0$ the interchange of $i,j$ is $\pi$, so $\tau(S_0A)=18$ and $\tau(E_0TA)=0$. For $k=1$ the interchange differs from $\pi$ on every nonconstant triple, since a nontrivial cyclic shift fixes only constant triples. Thus $\tau(S_1A)=0$ and $\tau(E_1TA)=18$. Substituting these values into
+\[
+ \psi(J_n,e)=\frac{1}{18}\left(\tau(DA)+\frac{4^r-1}{3}\tau(DB)\right)
+\]
+gives the four formulas. Increasing $n$ by two multiplies the exponential term by four and fixes the constant term. Since $(x-4)(x-1)=x^2-5x+4$, all four sequences satisfy the asserted recurrence.
+\end{proof}
+
+For example, the values for $n=5,7$ in the order of the theorem are $(6,2,5,3)$ and $(22,10,21,11)$, respectively. The programs \texttt{checks/check.mjs} and \texttt{checks/check.py} also evaluate the matrix products directly.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{1}
+\bibitem{B} R.~C. Bradley, \href{https://doi.org/10.1016/j.dam.2015.03.006}{Snarks from a K\'aszonyi perspective: A survey}, Discrete Applied Mathematics \textbf{189} (2015), 8--29. See \href{https://arxiv.org/pdf/1302.2655\#page=35}{Section 7.1, Problem 5}.
+\end{thebibliography}
+
+\end{document}

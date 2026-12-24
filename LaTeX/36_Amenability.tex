@@ -1,0 +1,431 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+
+\tikzset{group/.style={circle,draw=teal,fill=water,inner sep=3pt}}
+
+\begin{document}
+\paperheading{Four-Amenable Graphs That Fail Strong Criticality}{Four-Amenable Graphs That Fail Strong Criticality}
+
+\paperabstract{Brown, Kelly, Sch\"onheim and Woodrow conjectured that there exists a $4$-amenable graph which is not strongly $4$-critical. We prove this conjecture by constructing infinitely many such $4$-critical graphs, one of which has $37$ vertices and $79$ edges. For a construction of R\"odl, Stiebitz and Toft, we characterize both amenability of the graph and freeness of all vertices in its core in terms of the sizes of five independent sets. We also give an example in which a restraint forces a single color at an endpoint of a deleted edge, and construct a $4$-critical graph of order $33$ which is not $4$-amenable.}{graph coloring, restraint, amenable graph, critical graph, Haj\'os sum}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. Let $K=\{1,2,3,4\}$. A \emph{restraint} on a graph $G$ is a function $f:V(G)\to K$. A proper $4$-coloring $c$ of $G$ \emph{satisfies} $f$ if $c(v)\neq f(v)$ for every $v\in V(G)$. A $4$-chromatic graph is \emph{$4$-amenable} if every nonconstant restraint on it is satisfied by a proper $4$-coloring. Brown, Kelly, Sch\"onheim and Woodrow~\cite{B} also allow vertices with no forbidden color. This gives the same definition of amenability, since any such partial restraint can be extended to a nonconstant restraint by forbidding one color at each unrestricted vertex.
+
+A graph $G$ is \emph{$4$-critical} if $\chi(G)=4$ and every proper subgraph of $G$ is $3$-colorable. We use strong criticality in the sense of Brown et al.~\cite[Section~2]{B}. A vertex $x$ is \emph{$4$-free} if, for each nonconstant restraint, every color allowed at $x$ occurs at $x$ in some proper $4$-coloring satisfying the restraint. The same reduction applies to partial restraints. To prescribe color $a$ at an unrestricted vertex $x$, forbid a color other than $a$ there and complete the restraint so that it is nonconstant. If all other vertices already forbid the same color $b$, choose the forbidden color at $x$ outside $\{a,b\}$. For a graph to be strongly $4$-critical, both ordered pairs $(x,y)$ and $(y,x)$ must be $4$-unconstrained in $G-xy$ for every edge $xy$. In particular, both $x$ and $y$ must be $4$-free in $G-xy$. We shall use only this necessary condition.
+
+In 1990, Brown et al.~\cite[Section~8, p.~141]{B} conjectured that there exists a $4$-amenable graph which is not strongly $4$-critical. They suggested decreasing the sizes of certain independent sets in a construction of R\"odl, Stiebitz and Toft. We prove the following result.
+
+\begin{theorem}\label{main}
+There exist infinitely many $4$-amenable $4$-critical graphs $G$ with an edge $xy$ such that $x$ is not $4$-free in $G-xy$. One such graph has $37$ vertices and $79$ edges. In an example with $45$ vertices and $101$ edges, a nonconstant restraint forces a single color at $x$ in $G-xy$. The Haj\'os sum of two copies of this graph at $xy$, with the two copies of $x$ identified, is $4$-critical and is not $4$-amenable.
+\end{theorem}
+
+Let $n_4$ be the minimum order of a $4$-critical graph which is not $4$-amenable. Jensen and Toft~\cite[Section~5.4]{JT} asked for the value of $n_4$ and recorded the bound $n_4\leq50$. We also prove the following result.
+
+\begin{theorem}\label{n4}
+There exists a $4$-critical graph of order $33$ and size $80$ which is not $4$-amenable. In particular, $n_4\leq33$.
+\end{theorem}
+
+The construction used in the proof of \textbf{Theorem~\ref{main}} consists of five independent sets and five odd cycles. Once the independent sets have been colored, each odd cycle can prevent an extension in at most one way if its neighbors receive at least two colors. We use this observation to determine exactly which choices of the five sizes give a $4$-amenable graph. To disprove strong criticality, we consider an edge joining a cycle to one of the independent sets. Deleting this edge leaves the graph on the five sets unchanged. We determine when some vertex of this subgraph is not $4$-free and combine the two criteria to obtain the example of order $37$. For \textbf{Theorem~\ref{n4}}, we allow the cycles to have common vertices and omit some edges between consecutive independent sets.
+
+\section{The Construction and Its Criticality}\label{sec:construction}
+
+We use the following construction of R\"odl, Stiebitz and Toft described in~\cite[Section~6]{B}. Let $B_0,\ldots,B_4$ be pairwise disjoint independent sets with $|B_i|=b_i\geq2$, where the subscripts are taken modulo five. Join each vertex of $B_i$ to every vertex of $B_{i+1}$ for $0\leq i\leq4$. We call the resulting graph the \emph{core}. For each $i$, add a disjoint odd cycle $A_i$ of length at least $b_i+b_{i+2}$. Join each vertex $v\in V(A_i)$ to exactly one vertex $z(v)$ of $B_i\cup B_{i+2}$ so that each vertex of this union has a neighbor on $A_i$. No other edges are added. See Figure~\ref{fig:core}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.95]
+\foreach \i in {0,...,4}{\coordinate (b\i) at (90-72*\i:1.84);}
+\foreach \i [evaluate=\i as \j using {int(mod(\i+1,5))},evaluate=\i as \k using {int(mod(\i+2,5))}] in {0,...,4}{
+ \draw[navy,line width=1.05pt] (b\i)--(b\j);
+ \draw[teal,dashed,line width=.8pt] (b\i)--(b\k);}
+\foreach \i in {0,...,4}{\node[group] at (b\i){$B_{\i}$};}
+\end{tikzpicture}
+\caption{A solid edge represents a complete bipartite graph. The dashed edge $B_iB_{i+2}$ corresponds to the cycle $A_i$ whose neighbors in the core form $B_i\cup B_{i+2}$.}
+\label{fig:core}
+\end{figure}
+
+We shall use the fact that an odd cycle with lists of size at least two is colorable from its lists unless all lists are the same pair. Indeed, if one list has size at least three, color the remaining path first. Otherwise, if two adjacent lists differ, give the first vertex a color absent from the second list and color the cycle in the opposite direction, ending at the second vertex. The converse follows since the cycle is odd.
+
+\begin{lemma}\label{extend}
+Let $c$ be a proper coloring of the core.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt,topsep=2pt]
+\item A $3$-coloring $c$ extends to a $3$-coloring of the whole graph if and only if no $B_i\cup B_{i+2}$ is monochromatic.
+\item Let $f$ be a restraint and let $c$ be a $4$-coloring satisfying $f$ on the core. If $B_i\cup B_{i+2}$ is not monochromatic, then $A_i$ can prevent extension for at most one assignment of colors to $B_i\cup B_{i+2}$. Such an assignment uses exactly two colors.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i), the list at $v\in V(A_i)$ consists of the two colors other than $c(z(v))$. These lists are equal precisely when $B_i\cup B_{i+2}$ is monochromatic.
+
+For (ii), the list at $v$ is $K\setminus\{f(v),c(z(v))\}$. Thus extension fails on $A_i$ if and only if there exist distinct colors $a,b$ such that
+\begin{equation}\label{fail}
+ \{f(v),c(z(v))\}=\{a,b\}\qquad\text{for every }v\in V(A_i).
+\end{equation}
+If the union is not monochromatic, then both colors occur among the $c(z(v))$, so both occur among the $f(v)$ as well. Thus $\{a,b\}=f(V(A_i))$, and $c(z(v))$ is the unique color of this pair different from $f(v)$. Since each vertex of the union occurs as some $z(v)$, its color is determined.
+\end{proof}
+
+\begin{lemma}\label{critical}
+Every graph obtained by the above construction is $4$-critical.
+\end{lemma}
+\begin{proof}
+Suppose that the graph has a proper $3$-coloring. If $B_i$ uses two colors, then $B_{i-1}$ and $B_{i+1}$ must both use the third color, contrary to \textbf{Lemma~\ref{extend}}(i). No $B_i$ can use all three colors, since $B_{i+1}$ is nonempty. Hence all five sets are monochromatic. Consecutive sets have distinct colors by adjacency, and nonconsecutive sets have distinct colors by \textbf{Lemma~\ref{extend}}(i), a contradiction.
+
+Suppose that an edge $xy$ with $x\in B_i$ and $y\in B_{i+1}$ is deleted. Give $x,y$ color $1$, the other vertices of $B_i,B_{i+1}$ colors $2,3$, respectively, and the sets $B_{i+2},B_{i+3},B_{i+4}$ colors $2,1,3$, respectively. As $b_i,b_{i+1}\geq2$, no union of two nonconsecutive sets is monochromatic. Thus this coloring extends to all five cycles.
+
+If we delete an edge of $A_i$ or an edge joining $A_i$ to the core, give $B_i$ and $B_{i+2}$ color $1$, use both $2,3$ on $B_{i+1}$ and give $B_{i+3},B_{i+4}$ colors $2,3$, respectively. Now $B_i\cup B_{i+2}$ is the only monochromatic union. We can color $A_i$ since either it becomes a path or one vertex has all three colors available. Thus deleting any edge gives a $3$-colorable graph. As there are no isolated vertices, every proper subgraph is $3$-colorable. Giving one endpoint of a deleted edge a fourth color proves $4$-criticality.
+\end{proof}
+
+\section{A Characterization of Amenability}\label{sec:criterion}
+
+\begin{theorem}\label{test}
+A graph obtained by the construction in \textbf{Section~\ref{sec:construction}} is $4$-amenable if and only if at least one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt,topsep=2pt]
+\item At least two of $b_0,\ldots,b_4$ are equal to two.
+\item For some $i$, $b_i=2$ and $\min\{b_{i-1},b_{i+1}\}\leq3$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Necessity}
+
+\begin{lemma}\label{two}
+In every proper $4$-coloring of the core, two of the sets $B_i$ are monochromatic in different colors.
+\end{lemma}
+\begin{proof}
+If at most one set is monochromatic, four consecutive sets each use at least two colors. Since consecutive sets use disjoint colors, these four sets alternate between two complementary pairs. Their first and last sets together leave no color for the fifth. Thus at least two sets are monochromatic. If all monochromatic sets use the same color, their indices form an independent set in the $5$-cycle and there are exactly two of them. The two consecutive sets among the other three must each avoid that color. They cannot use two disjoint pairs from the remaining three colors.
+\end{proof}
+
+Suppose that neither condition of \textbf{Theorem~\ref{test}} holds. If every $b_i\geq3$, let the forbidden colors in each $B_i$ be $1,2,3$, each occurring at least once. A monochromatic set must then have color $4$, contrary to \textbf{Lemma~\ref{two}}.
+
+Otherwise, by symmetry, $b_0=2$, $b_1,b_4\geq4$ and $b_2,b_3\geq3$. Forbid $1,2$ on the two vertices of $B_0$. Use all four forbidden colors on each of $B_1,B_4$ and exactly $1,2,3$ on each of $B_2,B_3$. By \textbf{Lemma~\ref{two}}, $B_0$ must be monochromatic in $3$ and at least one of $B_2,B_3$ must be monochromatic in $4$. On $A_0$ and $A_3$ forbid $4$ at $v$ if $z(v)\in B_0$ and forbid $3$ otherwise. On the remaining cycles choose the restraint arbitrarily. Now one of $A_0,A_3$ has the common list $\{1,2\}$, which proves necessity.
+
+\subsection{Colorings of the five independent sets}
+
+For the rest of this section suppose that (i) or (ii) holds, and fix a nonconstant restraint $f$. First suppose that $f$ is constant on the core, say with value $s$. Use the second coloring in the proof of \textbf{Lemma~\ref{critical}} with colors in $K\setminus\{s\}$, fixing the partition of $B_{i+1}$ into two nonempty color classes. Only $B_i\cup B_{i+2}$ is monochromatic.
+
+If $f$ is nonconstant on some cycle, choose this cycle as $A_i$. Then~\eqref{fail} is impossible on $A_i$, since $c(z(v))$ is constant there. Each of the other four cycles excludes at most one of the six permutations of the three colors. Indeed, by \textbf{Lemma~\ref{extend}}(ii) it excludes at most one assignment, and the images of two colors determine the permutation. Thus some coloring extends to all five cycles. Otherwise, $f$ is constant on each cycle. Choose $A_i$ with constant value $t\neq s$ and give $B_i,B_{i+2}$ color $t$. Every vertex of $A_i$ has a list of size three. On each other cycle~\eqref{fail} is impossible, since the restraint is constant there and the colors of the core neighbors are not.
+
+Suppose now that $f$ is nonconstant on the core. Call $B_i$ \emph{constant} if $f$ is constant on $B_i$, and denote its forbidden color by $h_i$ in this case. Put $L_i=K\setminus f(B_i)$. Thus $a\in L_i$ if and only if we may give all vertices of $B_i$ color $a$. We write $a$ or $ab$ for the set of colors used on $B_i$ according as this set is $\{a\}$ or $\{a,b\}$, where $a\neq b$. In the latter case both colors must occur. We call this set the \emph{palette} of $B_i$.
+
+\begin{lemma}\label{palette}
+If $B_i$ is constant, every pair avoiding $h_i$ is a possible palette and admits at least two assignments of colors to $B_i$. If $B_i$ is not constant, every pair is possible. Moreover, each pair admits at least two assignments if $|L_i|=1$ and at least four if $L_i=\emptyset$.
+\end{lemma}
+\begin{proof}
+The first assertion follows from $b_i\geq2$. For a nonconstant $B_i$, choose two vertices with distinct forbidden colors. Given a pair, one of its two orders is allowed on these vertices, and every remaining vertex can receive at least one of its colors.
+
+When $|L_i|=1$, choose representatives of the three forbidden colors. If both colors of the pair are forbidden somewhere, their representatives must receive opposite colors and the third has two choices. Otherwise one representative is forced and the other two have four joint choices, of which three use both colors together with the forced one. When $L_i=\emptyset$, choose representatives of all four colors. Two of them are forced to receive distinct colors and the other two can be colored independently. Each assignment extends to the remaining vertices.
+\end{proof}
+
+Let $D$ be the cycle formed by the dashed edges in Figure~\ref{fig:core}. Until the last part of the proof we number the five sets in their order on $D$, starting anywhere and going in either direction. Thus sets at distance two on $D$ are completely joined in the core. For each edge $ij$ of $D$, the corresponding odd cycle can exclude at most one assignment on $B_i\cup B_j$ whenever this union is not monochromatic, by \textbf{Lemma~\ref{extend}}(ii). We write $i\to j$ if the excluded assignment uses one color on $B_i$ and two on $B_j$. In particular, $i\to j$ and $j\to i$ cannot both hold.
+
+For distinct $a,b,c,d\in K$, consider the following two choices of palettes. Sets at distance two on $D$ have disjoint palettes. Every pair of consecutive sets uses at least two colors, and only the edges in the last column correspond to unions using exactly two colors.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+ & Palettes on $B_0,B_1,B_2,B_3,B_4$ & Edges of $D$ using two colors\\
+\midrule
+\textup{(I)} & $a,\ b,\ bd,\ cd,\ ac$ & $01,\ 12,\ 40$\\
+\textup{(II)} & $a,\ ab,\ b,\ cd,\ cd$ & $01,\ 12,\ 34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{choices}
+Suppose that no coloring of the core satisfying $f$ extends to the whole graph.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt,topsep=2pt]
+\item In \textup{(I)}, at most two ordered pairs $(a,b)$ allow both orders of $c,d$. If there are two such pairs, the exclusion on $01$ is monochromatic on each end, $0\to4$, $1\to2$ and $|L_4|=|L_2|=2$.
+\item In \textup{(II)}, at most four ordered pairs $(a,b)$ are possible. If the palette $ab$ on $B_1$ always admits at least two assignments, at most two unordered pairs $\{a,b\}$ are possible.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In (I), the exclusion on $01$ rules out at most one ordered pair $(a,b)$. Fix any other pair allowing both orders of $c,d$. Since the assignments on $B_2$ and $B_4$ may be chosen independently, either $12$ or $40$ must exclude every choice on its two ends for each order. Each of these exclusions specifies a pair of colors on one of $B_2,B_4$, so it applies to at most one order. Thus both are necessary and give $1\to2$ and $0\to4$. Each of the two prescribed palettes must admit only one assignment. By \textbf{Lemma~\ref{palette}}, $|L_2|=|L_4|=2$. The two exclusions also determine $a,b$, so there is at most one such ordered pair in addition to the one excluded on $01$.
+
+In (II), each exclusion on $01$ or $12$ determines $(a,b)$, since it determines the palette $ab$ and one of the singleton colors. The exclusion on $34$ determines $\{c,d\}$ and hence $\{a,b\}$. These three exclusions therefore rule out at most four ordered pairs. If $ab$ admits at least two assignments on $B_1$, both $01$ and $12$ are needed for any choice not ruled out by $34$. Together they can rule out at most one additional unordered pair.
+\end{proof}
+
+\subsection{The choice of palettes}
+
+Assume to the contrary that no coloring extends. We apply \textbf{Lemma~\ref{choices}} according to the number of constant sets.
+
+\medskip\noindent\textbf{Case 1.} \emph{No set is constant.}
+On any edge of $D$, say $01$, there is at most one choice of distinct colors $a\in L_0$, $b\in L_1$. Indeed, if there are at least two choices, both orders of the other colors are possible in (I). By \textbf{Lemma~\ref{choices}}(i), the exclusion on $01$ uses one color on each end, $1\to2$ and $|L_2|=2$. Hence we can choose distinct singleton colors on $12$. The exclusion $1\to2$ cannot rule out this choice. Applying the proof of \textbf{Lemma~\ref{choices}}(i) to $12$, we must have $1\to0$, a contradiction.
+
+In particular, no two consecutive sets on $D$ have $|L_i|=2$, since two lists of size two admit at least two ordered pairs of distinct colors. A set of size two has $|L_i|=2$. Thus under either size condition we may take $b_0=2$ and $b_2\leq3$ in the present order. Choose distinct $a\in L_0$ and $b\in L_2$ and use (II). At least one of $L_3,L_4$ has size at most one, so by \textbf{Lemma~\ref{palette}} we can avoid the exclusion on $34$. Also $|L_1|\leq1$. To exclude every assignment on $B_1$, we need both $0\to1$ and $2\to1$, and $L_1$ cannot be empty since otherwise there would be at least four assignments. Now choose distinct singleton colors on $01$ and use (I). The exclusion $0\to1$ does not apply to these singletons, so $1\to2$ is necessary, contradicting $2\to1$.
+
+\medskip\noindent\textbf{Case 2.} \emph{One or two sets are constant.}
+If only $B_0$ is constant and $L_1\neq\emptyset$, there are at least two choices for $(a,b)$ on $01$ in (I), each allowing both orders of $c,d$. Thus $|L_4|=2$ by \textbf{Lemma~\ref{choices}}(i). This gives at least four choices on $40$, a contradiction. By symmetry $L_1=L_4=\emptyset$. Both $b_1,b_4$ are therefore at least four. The size conditions give a second set of size at most three besides one of size two, so one of $L_2,L_3$ is nonempty, say $L_2$. Choose distinct $a\in L_0$, $b\in L_2$ and use (II). Each of $B_1,B_4$ admits at least four assignments for its pair, so we can avoid both exclusions at $B_1$ and the single exclusion at $B_4$.
+
+If exactly two sets are constant, take them as $B_0,B_1$ in (I) when consecutive and as $B_0,B_2$ in (II) otherwise. In each case their lists have size three and give at least six ordered pairs. Every pair on each remaining set is possible. This contradicts \textbf{Lemma~\ref{choices}}.
+
+\medskip\noindent\textbf{Case 3.} \emph{Exactly three sets are constant.}
+Suppose first that they are $B_0,B_1,B_2$. Use (II), choosing distinct $a\notin\{h_0,h_1\}$ and $b\notin\{h_1,h_2\}$. Each unordered pair in $K\setminus\{h_1\}$ has an admissible order unless $h_0=h_2\neq h_1$, since failure of both orders requires the same color to be forbidden at both ends. The middle set admits at least two assignments, so \textbf{Lemma~\ref{choices}}(ii) leaves only this exception.
+
+Put $h=h_0=h_2$. In (I) set $c=h$, choose $b\notin\{h,h_1\}$ and then $a\notin\{b,h\}$. This gives four ordered choices. The pair on $B_2$ admits at least two assignments, so we can avoid the exclusion on $12$. The exclusion on $01$ rules out at most one choice, and that on $40$ fixes $a$ and rules out at most two. Thus a choice remains.
+
+Otherwise the three constant sets may be taken as $B_0,B_1,B_3$. Use (I) with $h_3\in\{a,b\}$. Unless $h_0=h_1=h_3$, at least one of $B_0,B_1$ allows $h_3$. If just one allows it, there are three choices at the other set. If both allow it, there are at least two choices for the other color in each order. Both orders of $c,d$ are possible, contradicting \textbf{Lemma~\ref{choices}}(i). When $h_0=h_1=h_3$, the remaining two sets are consecutive in the original core order. We treat this case below.
+
+\medskip\noindent\textbf{Case 4.} \emph{Exactly four sets are constant.}
+Let them be $B_0,B_1,B_2,B_3$. If $h_0\neq h_3$, use (I) with singleton colors at $B_1,B_2$. Choose these colors respectively outside $\{h_0,h_1\}$ and $\{h_2,h_3\}$. There are at least two ordered choices of distinct colors. Of the two remaining colors, one can be assigned to $B_0$ and the other to $B_3$ avoiding $h_0,h_3$, respectively, since these forbidden colors are different. Both outside sets admit at least two assignments, so only the edge between the singletons can prevent extension. It excludes at most one choice.
+
+If $h_0=h_3=h$ and $h_1,h_2\neq h$, use (I) as displayed with $b=h$ and any $a\neq h$. Choose the order of the remaining colors so that $d\neq h_2$. Again $B_2$ can avoid the exclusion on $12$, while each of $01,40$ fixes $a$. This leaves one of the three choices. In every remaining case three sets forbid the same color $h$ and the other two positions are consecutive in the original order.
+
+\medskip\noindent\textbf{Case 5.} \emph{All five sets are constant.}
+Suppose that some $B_m$ has neighbors on $D$ with different forbidden colors and that the next two sets in one direction both allow $h_m$. Renumber so that $m=3$ and $B_4,B_0$ both allow $h_3$. Use (I) with $a=h_3$ and choose $b\notin\{a,h_1,h_2\}$. If $B_1,B_2$ both allow $h_3$, we may instead take $b=h_3$ and choose $a$ in the same way. Otherwise the first choice gives at least two values of $b$. Since $h_4\neq h_2$, we can order the remaining colors on the two outside sets as in Case 4. These sets avoid their respective exclusions, and the exclusion on $01$ cannot rule out both choices.
+
+If no color is forbidden on more than two sets, some color is forbidden on just one set. Its position can serve as $m$ unless its two neighbors forbid the same color. In that case the remaining two sets avoid both of these colors as forbidden colors. Either of their positions serves as $m$ by going toward the original position through its nearer neighbor. If a color is forbidden on exactly three sets and the other two are consecutive on $D$, either of these two positions serves as $m$ by going toward two consecutive occurrences of the repeated color. Since $f$ is nonconstant on the core, the only cases left have three sets forbidding the same color and the remaining two positions consecutive in the original core order.
+
+\subsection{Three consecutive sets with the same forbidden color}
+
+Return to the original order of the core. In all remaining cases, $B_2,B_3,B_4$ forbid the same color $h$. For each permutation $a,b,c$ of the other three colors, consider the palettes
+\[
+                         ha,\quad bc,\quad a,\quad b,\quad c.
+\]
+Only $02,13,14,24$ have unions of size two. The exclusion on $02$ fixes $a$ and each other exclusion determines the permutation, since it fixes either two singleton colors or one singleton and the pair $bc$. If $B_0$ is nonconstant and $B_1$ either is nonconstant or forbids only $h$, all six choices are possible and at most $2+1+1+1=5$ can be excluded. This also deals with four sets forbidding $h$, by taking the nonconstant set as $B_0$.
+
+In the remaining cases we may assume by reflection that $B_0$ forbids $t\neq h$. For $a\neq t$, the pair $ha$ admits at least two assignments on $B_0$, so we can avoid the exclusion on $02$. If $B_1$ is nonconstant or forbids $h$, there are four choices of the permutation and at most three exclusions.
+
+Suppose that $B_1$ forbids $u\notin\{h,t\}$. Set $a=u$. The two orders of $b,c$ are possible. For either order the pair $bc$ on $B_1$ has at least two assignments. Hence, unless $24$ rules out this order, both $13$ and $14$ must exclude an assignment using two colors on $B_1$. Together they can do so for at most one order. If neither order succeeds, $24$ must therefore exclude two singletons, and $13,14$ must both prescribe two colors on $B_1$. Reflecting the indices by interchanging $0,1$ and $2,4$ shows that $02,03$ must both prescribe two colors on $B_0$. Now take
+\[
+                          h,\quad b,\quad a,\quad c,\quad ab,
+\]
+where $a,b,c$ are distinct from $h$ and one another, and $b\neq u$. These palettes are allowed. The first two are singletons and the last is a pair, so none of the five exclusions just described applies.
+
+Finally suppose that $B_0,B_1$ both forbid $t\neq h$. For the two orders of the remaining colors $a,b$, use
+\[
+                          a,\quad hb,\quad ta,\quad b,\quad t.
+\]
+The pair on $B_1$ faces only the exclusion on $13$, which it can avoid. The exclusion on $03$ rules out at most one order. For the other order, $02$ and $24$ must together exclude all assignments on $B_2$, of which there are at least two. In particular $24$ must prescribe two colors on $B_2$ and one on $B_4$. Reflecting the indices interchanges these requirements on the same edge, a contradiction. This completes the proof of \textbf{Theorem~\ref{test}}.\hfill$\square$
+
+The smallest graph in this construction which is not $4$-amenable has order $49$. Indeed, take sizes $(2,4,3,3,4)$ and cycle lengths $(5,7,7,5,9)$. Conversely, if neither condition in \textbf{Theorem~\ref{test}} holds and $s=\sum_i b_i\leq15$, the necessity argument gives $b_i=3$ for every $i$. Each cycle then has length at least seven, giving order at least $50$. For $s\geq16$, the sum of the five odd lengths is odd and at least $\sum_i(b_i+b_{i+2})=2s$, so the order is at least $3s+1\geq49$.
+
+\section{Freeness in the Core and Strong Criticality}
+
+We return to the original cyclic order of the five sets. Write $B$ for the core. For a restraint $f$ on $B$ put $F_i=f(B_i)$ and $L_i=K\setminus F_i$. Thus $B_i$ can be colored with any one color in $L_i$. Moreover, every vertex of $B_i$ can be colored from any prescribed pair, since it has only one forbidden color. Here we do not require both colors of the pair to occur.
+
+\begin{theorem}\label{free}
+Every vertex of $B$ is $4$-free in $B$ if and only if at most one of $b_0,\ldots,b_4$ is greater than two.
+\end{theorem}
+\begin{proof}
+Suppose first that at most one set has more than two vertices. Let $x\in B_0$ and let $a\neq f(x)$ be prescribed at $x$. Reversing the order if necessary, we may assume that $b_1=b_2=2$, since at least one of the pairs $(B_1,B_2)$ and $(B_4,B_3)$ avoids the possible larger set. Each set of size two has $|L_i|\geq2$.
+
+If we can choose distinct $u\in L_1\setminus\{a\}$ and $v\in L_2\setminus\{a\}$, give $B_1,B_2$ colors $u,v$, respectively. Color $B_0,B_3$ from $K\setminus\{u,v\}$ and $B_4$ from $\{u,v\}$. This gives the required coloring, since $a\in K\setminus\{u,v\}$ and consecutive sets receive disjoint sets of colors.
+
+Otherwise the two nonempty lists obtained by removing $a$ consist of the same single color $b$, so $L_1=L_2=\{a,b\}$. If $b_4=2$, choose $t\in L_4\setminus\{a\}$. Give $B_1,B_2,B_4$ the respective colors $b,a,t$. Color $B_0$ from $K\setminus\{b,t\}$ and $B_3$ from $K\setminus\{a,t\}$. Both sets have at least two available colors before applying the restraint, and $a$ is available at $x$. If $b_4>2$, then $b_3=2$. Choose $t\in L_3\setminus\{a\}$. Give $B_2,B_3$ colors $a,t$, color $B_0$ from $\{a,t\}$ and color $B_1,B_4$ from $K\setminus\{a,t\}$. This proves sufficiency.
+
+Conversely, suppose that two sets have at least three vertices each. By symmetry they can be taken to be $B_1,B_4$ if nonconsecutive and $B_2,B_3$ if consecutive. In both cases take $F_0=\{1,2\}$, fix $x\in B_0$ with $f(x)=1$, and prescribe color $2$ at $x$. Then $B_0$ must use at least two colors, since some other vertex of $B_0$ forbids $2$.
+
+If $b_1,b_4\geq3$, take $F_1=F_4=\{1,3,4\}$ and $F_2=F_3=\{1,2\}$. Neither $B_1$ nor $B_4$ can use $2$, their only possible monochromatic color. As both are completely joined to $B_0$, each must use the same pair, namely the complement of the two colors used on $B_0$. Now $B_2,B_3$ can use only the two colors of $B_0$. They are completely joined to each other, so one must be monochromatic in $2$, a contradiction.
+
+If $b_2,b_3\geq3$, take $F_2=F_3=\{1,2,3\}$ and $F_1=F_4=\{1,3\}$. Suppose that $B_2$ is monochromatic. Its color is $4$, so $B_1$ can use only $1,3$ and must use both. Hence $B_0$ uses $2,4$, and $B_4$ in turn uses both $1,3$. Only $2$ remains for $B_3$, which is impossible. By symmetry $B_3$ is not monochromatic either.
+
+Thus $B_2,B_3$ use complementary pairs. These pairs are the available sets of colors for $B_4,B_1$, respectively, before we consider $B_0$ and the restraint. The set whose available pair contains $2$ cannot use $2$ because of $x$. Its only possible monochromatic color is therefore $4$. The other set has to use both $1,3$. This leaves only $2$ for $B_0$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{order}
+Among the graphs of \textbf{Section~\ref{sec:construction}} whose core has a vertex that is not $4$-free in the core, the minimum order is $37$. Equality holds precisely when the sizes are $(3,3,2,2,2)$ up to cyclic order and reversal, and each $A_i$ has length five. Every such graph is $4$-amenable and fails strong criticality.
+\end{corollary}
+\begin{proof}
+By \textbf{Theorem~\ref{free}} the core has at least twelve vertices. Each $A_i$ has length at least five. Equality thus requires two sets of size three and three of size two. If the two larger sets are nonconsecutive, one $A_i$ has at least six neighbors in the core and hence length at least seven. If they are consecutive, five vertices suffice for each cycle.
+
+The sizes $(3,3,2,2,2)$ satisfy \textbf{Theorem~\ref{test}}(i). Take a vertex $x$ and a restraint as in the necessity proof of \textbf{Theorem~\ref{free}}. Extend the restraint arbitrarily to the cycles and choose any neighbor $y$ of $x$ on an attached cycle. Since deleting $xy$ leaves the core intact, the prescribed color at $x$ is still impossible in $G-xy$. Thus $G$ is not strongly $4$-critical.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+The graphs of order $37$ in \textbf{Corollary~\ref{order}} have $29$ edges in the core, $25$ on the cycles and $25$ joining the cycles to the core. For example, order the vertices of each $B_i$ and join the successive vertices of $A_i$ to the vertices of $B_i$ followed by those of $B_{i+2}$, repeating the first vertex when the list has length four. \textbf{Lemma~\ref{critical}} gives $4$-criticality. Increasing any cycle length by an even number preserves all three conclusions.
+
+We next give a restraint that rules out two of the three allowed colors at $x$. Take $(b_0,b_1,b_2,b_3,b_4)=(2,3,3,3,3)$. By \textbf{Lemma~\ref{critical}} and \textbf{Theorem~\ref{test}}, the resulting graph $G$ is $4$-critical and $4$-amenable. Let $x\in B_0$ and choose an edge $xy$ with $y$ on one of the attached cycles. Forbid $1$ at $x$ and $2$ at the other vertex of $B_0$. In each of $B_1,\ldots,B_4$ forbid $1,2,3$ once each. The forbidden colors on the cycles may be chosen arbitrarily.
+
+In $G-xy$ the core is unchanged. Each monochromatic set among $B_1,\ldots,B_4$ must have color $4$. By \textbf{Lemma~\ref{two}}, $B_0$ must be monochromatic in a color different from $4$, which can only be $3$. Since $G$ is $4$-amenable, there is a coloring satisfying this restraint. However, the allowed color $4$ cannot occur at $x$ in any such coloring of $G-xy$. Thus $x$ is not $4$-free in $G-xy$.
+
+Choose cycle lengths $(5,7,7,5,7)$. The core has $14$ vertices and $39$ edges. The cycles add $31$ vertices and $62$ edges, giving $45$ vertices and $101$ edges.
+
+Take two copies of $G$, delete the two copies of $xy$, identify the two copies of $x$ and join the two copies of $y$. Interchange $3$ and $4$ in the restraint on the second copy. Both restraints forbid $1$ at the identified vertex, but the first forces $3$ there and the second forces $4$. Thus the Haj\'os sum is not $4$-amenable.
+
+In any $3$-coloring of $G-xy$ the ends of $xy$ have the same color, so the sum is not $3$-colorable. If the joining edge is deleted, permute the colors in the two copies of $G-xy$ to agree at $x$. If an old edge $e$ is deleted in one copy, use a $3$-coloring of $G-e$ on that side, where $x,y$ have different colors. On the other side use a $3$-coloring of $G-xy$ agreeing at $x$. The joining edge is now proper. Hence this graph of order $89$ is $4$-critical.
+\end{proof}
+
+\section{A Nonamenable Critical Graph of Order 33}
+
+We construct a graph $H$ on $\{0,\ldots,32\}$ and a restraint $f$. Partition the first fifteen vertices into five independent sets in the cyclic order of the rows below. The first three numerical columns give the vertices forbidden to use colors $1,2,3$, respectively. Between each row and the next, including the last and the first, join all vertices in different columns. In addition, join the two vertices in each column indicated in the last column of the table.
+\begin{center}
+\begin{tabular}{@{}c rrr c@{}}
+\toprule
+Row & $f=1$ & $f=2$ & $f=3$ & Columns joined to the next row\\
+\midrule
+0 & 0 & 1 & 2 & $1,2$\\
+1 & 5 & 3 & 4 & $1,2,3$\\
+2 & 6 & 8 & 7 & $3$\\
+3 & 11 & 9 & 10 & $1,3$\\
+4 & 12 & 14 & 13 & $1,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Forbid $4$ at each vertex from $15$ to $32$. The respective neighbors of these vertices in the core are
+\[
+                     0,1,0,2,4,5,3,6,7,8,11,10,9,13,12,9,7,14.
+\]
+Add edges between consecutive entries of each of the following rows and no others.
+\[
+\begin{array}{llllllll}
+15 &16&17&18&22&23&24&15\\
+15 &27&26&25&18\\
+27 &19&20&21&30&25\\
+19 &32&28&24\\
+22 &31&29&32
+\end{array}
+\]
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{n4}}]
+There are $40$ edges within the core, $18$ edges joining it to the remaining vertices and $22$ edges among those vertices. We first show that no proper coloring of the core satisfies $f$. Write the three colors of a row as a word $w_1w_2w_3$. Then $w_i\neq i$, and consecutive words $w,w'$ satisfy $w_i\neq w'_j$ for $i\neq j$. Also $w\neq w'$, since at least one pair in the same column is joined.
+
+Put a word in class $\mathcal A$ if it avoids $4$, or if it uses $4$ once and the other two entries exchange their column numbers. Put all remaining words in class $\mathcal B$. We claim that consecutive words lie in different classes.
+
+Up to a simultaneous permutation of the columns and the colors $1,2,3$, a word in $\mathcal A$ is $231$, $211$ or $214$. After $231$ each entry must either remain unchanged or become $4$. At least one changes, and changing just one leaves no exchange of the other two column numbers. After $211$ the third entry must be $4$ and the second must be $3$ or $4$, again excluding $\mathcal A$. After $214$ the first two entries belong to $\{2,3\}$ and $\{1,3\}$, respectively, and the third is $4$. The only possibility in $\mathcal A$ would be $214$ itself.
+
+If two consecutive words belong to $\mathcal B$, each contains $4$, necessarily just once and in the same position. Put this position last. The two prefixes then belong to $\{23,31,33\}$. Any two distinct prefixes have a common $3$ in different positions, and equal prefixes give identical words. Both are impossible. Thus the two classes must alternate on a cycle of length five, a contradiction.
+
+To prove criticality, we use the exhaustive count in \texttt{count33.py}. We count all assignments of three colors with at most one monochromatic edge. For a partial assignment $c$ let $F(c)$ be the set of monochromatic edges with both ends already colored. For an uncolored vertex $v$ put $F_i(v)=\{uv:u\in N_H(v),\,c(u)=i\}$, where only colored neighbors are considered. Assigning color $i$ to $v$ replaces $F(c)$ by $F(c)\cup F_i(v)$. We retain the assignment if this union has size at most one.
+
+Start with vertex $0$ colored $1$. At each stage take an uncolored vertex seeing the largest number of distinct colors, breaking ties by larger degree and then by smaller index. Try each of the three colors according to the preceding rule. Every extension with at most one monochromatic edge is counted exactly once, since the next vertex is determined and the set of monochromatic edges can only increase. Multiply the counts by three to allow all colors at vertex $0$.
+
+There are no assignments with $F(c)=\emptyset$ at the end. For $e\in E(H)$ let $N_e$ be the number with $F(c)=\{e\}$. The following table gives the minimum, maximum and sum of $N_e$ over each of the three sets of edges.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Edges & Number & Minimum & Maximum & Sum\\
+\midrule
+Within the core & 40 & 6 & 144 & 924\\
+Between the two parts & 18 & 72 & 414 & $3\,774$\\
+Outside the core & 22 & 78 & 312 & $3\,756$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $H$ is not $3$-colorable and $H-e$ is $3$-colorable for every edge $e$. Giving one end of $e$ a fourth color gives a proper $4$-coloring of $H$. Since $H$ has no isolated vertices, $H$ is $4$-critical.
+\end{proof}
+
+\section{Two Further Checks of Amenability}
+
+\subsection{The two size conditions}
+
+We also verified the sufficiency of the two size conditions for restraints nonconstant on the core by the following finite enumeration. In each $B_i$ retain one vertex of each forbidden color, or two vertices if $B_i$ is constant. Each omitted vertex can copy the color of a representative with the same forbidden color. Thus an assignment on the representatives determines one on the entire core. By \textbf{Lemma~\ref{extend}}(ii), each diagonal excludes at most one restriction of these assignments to its two ends whenever their union uses at least two colors.
+
+There are $15$ types of sets of representatives, namely four constant pairs and the subsets of $K$ of sizes two, three and four. We may require the two forbidden colors on $B_0$ to be $(1,1)$ or $(1,2)$. Up to symmetry, the two ranges in the table cover both size conditions. For example, in the first range $B_1$ has $14$ possible types, so there are $2\cdot14\cdot15^3=94\,500$ choices.
+
+There are $660$ choices of five palettes of size one or two in which adjacent palettes are disjoint and every diagonal union has size at least two. For each choice of types we enumerate the allowed assignments with these palettes. For each assignment record its restriction to the ends of each diagonal using exactly two colors, together with the index of the diagonal. If we find six assignments whose sets of records are pairwise disjoint, the five diagonals cannot exclude all six. Otherwise, take a remaining assignment. To exclude it we must choose one of its records on an unused diagonal. For each such choice, remove this diagonal and all assignments having the chosen record and repeat. Each branch has length at most five. The last column counts the cases in which every assignment could be excluded.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Range & Types & Constant & Six assignments & By recursion & All excluded\\
+\midrule
+$b_0=2,\ b_1\leq3$ & $94\,500$ & 1 & $94\,479$ & 20 & 0\\
+$b_0=b_2=2$ & $67\,500$ & 1 & $67\,471$ & 28 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The graph of order 37}
+
+For the explicit graph of order $37$ in the proof of \textbf{Theorem~\ref{main}}, the program \texttt{verify\_restraints.py} gives a second check of amenability. Here we use all proper colorings of the core, including those in which some $B_i\cup B_{i+2}$ is monochromatic. The proof of \textbf{Corollary~\ref{order}} is independent of both checks.
+
+Number the core vertices consecutively from zero in the order of the five sets and use colors $0,1,2,3$ in place of $1,2,3,4$. For a core coloring $c$, an index $i$ and a pair $P$ of colors, \eqref{fail} can hold on $A_i$ with excluded pair $P$ only if $c(z(v))\in P$ for each $v\in V(A_i)$. It then determines the restraint at each $v$, namely the other color of $P$. For each of the resulting restraints on $A_i$ record the set of all core colorings it excludes. Any other restraint on $A_i$ excludes nothing.
+
+Fix the restraint on the core and let $M$ be the set of proper core colorings satisfying it. An obstruction occurs precisely when one can cover $M$ by choosing at most one recorded set per cycle, with a nonconstant restraint on the whole graph. We may sort the forbidden colors within each $B_i$. Indeed, a restraint taking different values at two vertices attached to the same core vertex excludes nothing, by \eqref{fail}. Otherwise a restraint that excludes some coloring is a function on the distinct core neighbors of the cycle. Apply the same permutation to this function and repeat the entry at the required vertex. This preserves all exclusions. A cycle excluding nothing can always be assigned three distinct forbidden colors, ensuring nonconstancy. Permuting the four colors also preserves the tests. We therefore need only consider sorted core restraints in which new colors occur first in the order $0,1,2,3$. A lexicographically least representative has this property, since a larger new color could otherwise be interchanged with a smaller unused one and the sets sorted again.
+
+If $M$ is nonempty, choose a coloring with the fewest possible covering sets on the unused cycles. For each such choice, remove the covered colorings from $M$ and mark the chosen cycle as used. Every cover must make one of these choices. If $M$ is empty, the cover can be nonconstant exactly when some cycle remains unused or some forbidden color other than zero has already occurred. The first forbidden color on the core is zero. The enumeration gives the following counts.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Proper core colorings & $18\,600$\\
+Sorted core restraints tested & $50\,663$\\
+Recursive calls & $600\,730$\\
+Constant covers & $1$\\
+Nonconstant covers & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible inconsistencies or gaps.
+
+\begin{thebibliography}{2}
+\bibitem{B} J.~I. Brown, D. Kelly, J. Sch\"onheim and R.~E. Woodrow, \Doi{10.1016/0012-365X(90)90113-V}{Graph coloring satisfying restraints}, \emph{Discrete Math.} \textbf{80} (1990), 123--143.
+\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch5}{Chapter~5, Section~5.4}.
+\end{thebibliography}
+\end{document}

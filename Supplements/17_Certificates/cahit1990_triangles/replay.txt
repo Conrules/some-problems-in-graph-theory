@@ -1,0 +1,1 @@
+PASS [ 2, 2, 3, 1, 2, 3 ] 338 closure checks; even root 0 feasible

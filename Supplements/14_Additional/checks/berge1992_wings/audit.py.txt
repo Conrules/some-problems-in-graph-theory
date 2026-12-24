@@ -1,0 +1,1 @@
+PASS: alpha2=7 theta2=8; unique all-winged odd cycle has crossing chords

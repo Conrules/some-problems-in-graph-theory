@@ -1,0 +1,365 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Private Neighbors, Irredundance and Domination in Graphs}{Private Neighbors, Irredundance and Domination in Graphs}
+
+\paperabstract{We study the effect of adding or deleting a vertex of a set on its private neighbors and on the vertices it leaves undominated. We give a sharp bound on the number of vertices that occur in minimum dominating sets after single-vertex deletions, answering a question of Brigham, Chinn and Dutton. We prove NP-completeness of lower total irredundance on planar graphs and upper total irredundance on bipartite graphs, both of maximum degree at most four. It is also NP-complete to decide whether a maximal irredundant set can leave at least $k$ vertices undominated in a bipartite graph. On split graphs the external redundancy number equals the domination number. Finally, recognizing a minimal externally redundant set is coNP-complete even when the given set is an externally redundant clique.}{private neighbor, domination, irredundance, external redundancy, split graph}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. For $v\in V(G)$ let $N[v]$ be its closed neighborhood. For $S\subseteq V(G)$ put
+\[
+ N[S]=\bigcup_{v\in S}N[v],\qquad U_S=V(G)\setminus N[S],\qquad
+ P_S(v)=N[v]\setminus N[S\setminus\{v\}].
+\]
+Thus $U_S$ is the set of vertices left undominated by $S$. For $v\in S$, the vertices in $P_S(v)$ are its private neighbors with respect to $S$. Write $p(S)=|\{v\in S:P_S(v)\ne\varnothing\}|$.
+
+A set $S$ is \emph{dominating} if $U_S=\varnothing$, and \emph{irredundant} if $p(S)=|S|$. Following Hedetniemi, Hedetniemi and Jacobs~\cite{HHJ}, we call $S$ \emph{total irredundant} if $P_S(v)\ne\varnothing$ for every $v\in V(G)$. This fixes the convention for the two quantifiers in Problems 11 and 12 of~\cite{list}. Both irredundance properties are hereditary under taking subsets, since deleting a vertex from $S$ can only enlarge each $P_S(v)$. Thus maximality can be tested by single-vertex additions. Maximality and minimality refer to inclusion.
+
+A set $S$ is \emph{externally redundant} if $p(S\cup\{x\})\leq p(S)$ for every $x\notin S$~\cite{H}. Write $\operatorname{er}(G)$ for the minimum size of such a set. For $v\in S$ and $x\notin S$, we say that $v$ \emph{blocks} $x$ if $\varnothing\ne P_S(v)\subseteq N[x]$. The next lemma relates the definition in~\cite{H} to the blocking condition in McRae's question~\cite[Problem~14]{list}.
+
+\begin{lemma}\label{maximal}
+For $S\subseteq V(G)$ put $B_S(x)=\{v\in S:\varnothing\ne P_S(v)\subseteq N[x]\}$. Then for $v\in S$ and $x\notin S$,
+\[
+ U_{S\setminus\{v\}}=U_S\cup P_S(v),\qquad
+ p(S\cup\{x\})-p(S)=\mathbf 1_{\{x\in N[U_S]\}}-|B_S(x)|.
+\]
+Consequently $S$ is externally redundant if and only if every $x\in N[U_S]$ is blocked. An irredundant set is maximal if and only if it is externally redundant, and is total irredundant if and only if $N[U_S]=V(G)\setminus S$.
+\end{lemma}
+\begin{proof}
+Removing $v$ leaves exactly its private neighbors newly undominated. Adding $x$ gives
+\[
+ P_{S\cup\{x\}}(x)=N[x]\cap U_S,\qquad
+ P_{S\cup\{x\}}(v)=P_S(v)\setminus N[x]\quad(v\in S).
+\]
+Thus $x$ gains a private neighbor exactly when $x\in N[U_S]$, and an old member loses its last private neighbor exactly when it belongs to $B_S(x)$. This proves the identities and the blocking criterion, since $N[U_S]\cap S=\varnothing$.
+
+If $S$ is irredundant, adding $x$ preserves irredundance precisely when $p(S\cup\{x\})=p(S)+1$. This proves the maximality assertion. Finally, for $x\notin S$ we have $P_S(x)=N[x]\cap U_S$, giving the last equivalence.
+\end{proof}
+
+We first use the deletion identity to answer a question on minimum dominating sets. The addition identity and the two characterizations give reductions for Problems 12, 14 and 15 of~\cite{list} and NP-problem 10 of~\cite{H}.
+
+\section{Minimum Dominating Sets after Vertex Deletion}
+
+Let $\gamma(G)$ be the domination number of $G$. A graph $G$ is \emph{vertex-domination-critical} if $\gamma(G-u)<\gamma(G)$ for every $u$. For such a graph let $P$ be the set of vertices belonging to a minimum dominating set of $G-u$ for at least one $u\in V(G)$. Brigham, Chinn and Dutton asked whether $P=V(G)$, as recorded by Smithdorf~\cite[Section 3.11, Question 4]{S}.
+
+\begin{theorem}\label{deletion}
+If $G$ is vertex-domination-critical and $|P|=m$, then
+\[
+ |V(G)|\leq\binom{m}{\gamma(G)-1}.
+\]
+For every $m\geq5$, equality holds for some connected graph with $\gamma(G)=3$.
+\end{theorem}
+\begin{proof}
+For every $u$ choose a minimum dominating set $S_u$ of $G-u$. Since $S_u\cup\{u\}$ dominates $G$, criticality gives $|S_u|=\gamma(G)-1$. In particular $S_u$ does not dominate $G$, so $U_{S_u}=\{u\}$. Equivalently, by \textbf{Lemma~\ref{maximal}}, $u$ has just itself as a private neighbor in $S_u\cup\{u\}$. Thus distinct vertices $u$ give distinct $(\gamma(G)-1)$-subsets $S_u$ of $P$, proving the bound.
+
+For equality with $\gamma(G)=3$, the pairs of $P$ must leave exactly one vertex each undominated, with different vertices missed by different pairs. In the complement these undominated vertices are precisely the common neighbors of the two vertices of the pair.
+
+We construct $H=\overline G$ as follows. On $P$ take a cycle of order $m$. For every pair $a,b$ in $P$ with no common neighbor on the cycle, add a vertex $q_{ab}$ adjacent to exactly $a,b$ in $P$. Make the set $Q$ of new vertices a clique. The pairs formed by the two cycle neighbors of each vertex are distinct since $m\geq5$. Hence exactly $m$ pairs have a common cycle neighbor, so $|Q|=\binom m2-m$. The graph $G=\overline H$ is connected since the complement of a cycle of order at least five is connected and each new vertex meets $m-2$ old vertices in $G$.
+
+Every pair in $P$ has exactly one common neighbor in $H$, either on the cycle or its own added vertex. Every vertex of $H$ occurs as such a unique common neighbor, since the two cycle neighbors of each cycle vertex witness it and the pair $\{a,b\}$ witnesses $q_{ab}$. Each pair in $Q$ has at least $|Q|-2\ge3$ common neighbors. Each cycle vertex has $m-3$ neighbors in $Q$, so a mixed pair has at least $m-4$ common neighbors there. For $m=5$ a mixed pair can have only one such neighbor if it is $a,q_{ab}$. Then $ab$ is a cycle edge, giving the additional common neighbor $b$.
+
+Hence no pair dominates $G$, whereas for each $u$ some pair in $P$ misses just $u$. Adding $u$ shows $\gamma(G)=3$, and $\gamma(G-u)=2$ since any smaller set could likewise be enlarged by $u$. Only pairs in $P$ can miss just one vertex, and every pair in $P$ does so. Hence the set of vertices that occur in the required minimum dominating sets is exactly $P$.
+\end{proof}
+For $m=5$ any of the five added vertices gives a negative answer. More generally the proportion of vertices occurring in such sets is $m/\binom{m}{2}=2/(m-1)$, which tends to zero. Adjoining $v$ to a minimum dominating set of $G-v$ always puts $v$ in a minimum dominating set of the original critical graph.
+
+\section{Total Irredundance on Coronas}
+
+Let $\operatorname{ir}_t,\operatorname{IR}_t$ be the minimum and
+maximum cardinalities of maximal total irredundant sets.
+Let $\gamma,\Gamma$ be the corresponding parameters of minimal
+dominating sets.
+
+\begin{theorem}
+For a graph $H$ of order $n$, form $G$ by adjoining a separate
+leaf $\ell_v$ to each $v\in V(H)$. The map $D\mapsto\{\ell_v:v\notin D\}$ is an inclusion-reversing bijection between the dominating sets of $H$ and the total irredundant sets of $G$. In particular,
+\[
+ \operatorname{ir}_t(G)=n-\Gamma(H),\qquad
+ \operatorname{IR}_t(G)=n-\gamma(H).
+\]
+\end{theorem}
+\begin{proof}
+If $v\in S$ is an original vertex then $P_S(\ell_v)$ is empty,
+since $v$ covers the entire closed neighborhood of $\ell_v$.
+Thus a total irredundant set must be of the form
+$S=\{\ell_v:v\in X\}$. Each selected leaf witnesses itself.
+For $v\notin X$, both $v$ and its leaf witness themselves.
+By \textbf{Lemma~\ref{maximal}}, for each $v\in X$ we still need $v\in N[U_S]$. Since $U_S$ consists of the original vertices outside $X$ and their leaves, this means precisely that $v$ has a neighbor in $V(H)\setminus X$.
+Hence total irredundant sets correspond to dominating sets of
+$H$ by an inclusion-reversing bijection. Taking extremes proves
+the identities.
+\end{proof}
+
+Deciding $\operatorname{ir}_t(G)\le k$ is NP-complete for planar
+graphs of maximum degree at most four, by the hardness of upper
+domination on planar cubic graphs \cite{UD}. Deciding
+$\operatorname{IR}_t(G)\ge k$ is NP-complete for bipartite graphs
+of maximum degree at most four, by the hardness of domination on
+cubic bipartite graphs \cite{DS}. In each reduction replace the
+original threshold $h$ by $n-h$. Adding leaves preserves the
+relevant graph class. Membership follows from the maximality test.
+These are the complexity branches of Problem 12 in \cite{list}.
+The same definitions give linear-time algorithms on trees. Indeed, the private-neighbor condition for all vertices and its failure after each single-vertex addition form a fixed monadic second-order formula with one free set variable. Minimizing or maximizing the cardinality of that set on a tree takes linear time by~\cite{ALS}.
+
+\section{Maximal Irredundant Sets Leaving Vertices Uncovered}
+
+For Problem 15 of \cite{list} put
+\[
+ W(G)=\max_{S\ \mathrm{maximal\ irredundant}}|U_S|.
+\]
+Since $|N[S]|$ is an integer, the existence of a maximal irredundant set dominating fewer than $h$ vertices is equivalent to $W(G)\geq|V(G)|-h+1$.
+
+\begin{theorem}
+Deciding $W(G)\ge k$ is NP-complete on bipartite graphs.
+\end{theorem}
+\begin{proof}
+Membership follows as before. Reduce from upper irredundance
+\cite{IR}, writing $\operatorname{IR}(H)$ for the maximum size
+of an irredundant set of $H$. For each vertex $i$ of an $n$-vertex
+graph $H$ introduce $a_i,b_i,p_i,q_i$ and a set $L_i$ of
+$M=4n+1$ leaves. Join $a_i$ to $b_i,p_i$, and $p_i$ to each
+leaf of $L_i$. Add $b_iq_j$ for every $j\in N_H[i]$.
+This defines $G$, with one part consisting of all $b_i,p_i$.
+
+If $D$ is irredundant in $H$, then $S_D=\{a_i,b_i:i\in D\}$
+is irredundant in $G$. Each $a_i$ has sole private neighbor
+$p_i$, and each $b_i$ can use $q_j$ for a private neighbor $j$
+of $i$ in $H$. No irredundant extension can include $p_i$ or
+any leaf of $L_i$ for $i\in D$, as this would destroy the only
+witness of $a_i$. Extend to a maximal set. All those leaves
+remain uncovered.
+
+Conversely let $S$ be maximal irredundant and take
+$D=\{i:L_i\not\subseteq N[S]\}$. For $i\in D$ choose an uncovered
+leaf $h\in L_i$. Neither $h$ nor $p_i$ belongs to $S$. By \textbf{Lemma~\ref{maximal}}, a member of $S$ blocks $h$. As $N[h]=\{h,p_i\}$ and $h\notin N[S]$, the private neighborhood of this member is exactly $\{p_i\}$. Its owner cannot be another leaf of $L_i$,
+which would witness itself since $p_i\notin S$. Thus the owner
+is $a_i$. Privacy of $p_i$ precludes any selected leaf of $L_i$,
+so all of $L_i$ is uncovered. Also $a_i$ cannot witness itself,
+forcing $b_i\in S$. A private neighbor of $b_i$ must then be a
+$q_j$. Because $b_{i'}\in S$ for every $i'\in D$, we have
+$N_H[j]\cap D=\{i\}$. Thus $D$ is irredundant in $H$.
+
+There are only $4n$ vertices outside the designated leaf
+groups. Consequently
+\[
+ M\operatorname{IR}(H)\le W(G)\le M\operatorname{IR}(H)+4n.
+\]
+As $4n<M$, comparing $W(G)$ with $Mk$ decides whether
+$\operatorname{IR}(H)\ge k$.
+\end{proof}
+
+\section{External Redundancy on Split Graphs}
+
+By \textbf{Lemma~\ref{maximal}}, every dominating set is externally redundant. We characterize the remaining externally redundant sets in split graphs and use this characterization to answer NP-problem 10 of~\cite{H}.
+
+\begin{theorem}
+Let $V(G)=C\sqcup I$ with $C$ a clique and $I$ independent. The nondominating externally redundant sets are precisely $\{c\}\cup J$ with $c\in C$, $J\subsetneq I$ and
+\[
+ N(c)\cap I\subseteq J,\qquad
+ C_0=C\setminus\bigcup_{j\in J}N(j)\ne\varnothing,\qquad
+ C_0\subseteq N(x)\quad(x\in I\setminus J).
+\]
+Consequently $\operatorname{er}(G)=\gamma(G)$.
+\end{theorem}
+\begin{proof}
+Let $S$ be externally redundant with $U_S\ne\varnothing$. By \textbf{Lemma~\ref{maximal}}, every vertex of $U_S$ must be blocked. With at least two clique vertices selected, no clique vertex is private to anyone. An undominated independent vertex could be added, acquiring itself without destroying any private neighbor. With no clique vertex selected, every selected vertex is its own private neighbor. An unselected independent vertex, or an undominated clique vertex if all of $I$ is selected, can again be added without losing these witnesses.
+
+Thus select just one clique vertex $c$ and put $J=S\cap I$. Any selected independent vertex either witnesses itself or, when adjacent to $c$, has no private neighbor. An undominated $x\in I$ cannot remove a self-witness in $J$, so it must destroy all private neighbors of $c$, which must be nonempty. These consist of $C_0$ and the unselected independent neighbors of $c$. The latter cannot be destroyed by adding $x$, so there are none. Now every vertex of $I\setminus J$ is undominated, giving the stated conditions.
+
+Conversely each such addition covers $C_0$, as does adding any clique vertex. Hence whenever a new private neighbor is acquired, $c$ loses all of its own. This proves sufficiency. Finally replace $c$ by any vertex of $C_0$ to obtain a dominating set of the same size. The reverse inequality follows from domination implying external redundancy.
+\end{proof}
+
+\begin{corollary}
+Testing $\operatorname{er}(G)\le k$ is NP-complete even for split graphs.
+\end{corollary}
+\begin{proof}
+Bertossi \cite{B} proved NP-completeness of domination on split graphs. Since $\operatorname{er}(G)=\gamma(G)$ on this class, the same graph and the same threshold give an equivalent instance of external redundancy. A proposed set can be checked in polynomial time by computing $p$ before and after each addition.
+\end{proof}
+\section{Recognizing Minimal External Redundancy}
+
+The preceding result concerns the minimum cardinality. We now consider inclusion-minimality, as asked in~\cite[Problem~14]{list}. By \textbf{Lemma~\ref{maximal}}, external redundancy can be checked in polynomial time by computing the private neighborhoods. External redundancy need not be preserved by adding vertices. For example, take a clique $\{c,d,e\}$ and two independent vertices $j,x$ with neighborhoods $\{c,e\}$ and $\{d\}$, respectively. In $\{c,j\}$ the only private neighbor of $c$ is $d$, so $c$ blocks both $d$ and $x$. Adding $e$ leaves $x$ undominated and destroys this private neighbor, leaving $x$ unblocked. In testing minimality one must exclude every proper externally redundant subset.
+
+\begin{theorem}
+Deciding whether a supplied set $S$ is minimal externally redundant
+is coNP-complete, even when $S$ is promised to be an externally
+redundant clique.
+\end{theorem}
+\begin{proof}
+A negative answer is certified by direct failure of the condition
+or by a proper externally redundant subset. For hardness take a
+CNF formula with at least one variable and no empty clause. We
+construct an externally redundant clique $S$ having a proper
+externally redundant subset exactly when the formula is satisfiable.
+
+Let $S$ consist of $a,w,z$ and four vertices $x_i,y_i,r_i,s_i$
+per variable. The first two in each quadruple represent its positive
+and negative literals, the other two are anchors. Make $S$ a clique.
+The following list specifies every remaining edge.
+\begin{enumerate}[leftmargin=*]
+\item Add $q_z,q_a,p,t$ with respective neighborhoods in $S$
+equal to $\{z\},\{a\},\{a,w\},\varnothing$. Add edges
+$tq_z,tp,q_ap,q_zp$. For each $v\in S\setminus\{a,z\}$ add
+$g_v$ adjacent exactly to $z,v$.
+\item Add $P_i,R_i$ adjacent exactly to $\{x_i,y_i\}$ and
+$\{r_i,s_i\}$ respectively. For each $h\in\{r_i,s_i\}$ form
+a triangle on $U_h,H_{h,x_i},H_{h,y_i}$ with respective
+neighborhoods in $S$ equal to $\{a\},\{h,x_i\},\{h,y_i\}$.
+\item For each clause add $K_C$ adjacent exactly to its literal
+vertices.
+\end{enumerate}
+Only $t$ is undominated by $S$. The vertices $t,q_z,p$ are
+blocked by $z$ because $P_S(z)=\{q_z\}$. Thus the promise holds.
+
+Suppose $T\subsetneq S$ is externally redundant. The vertex $t$
+requires blocking, and $|T|\ge2$ since the private set of a sole
+member contains that member and $t$ has no neighbor in $S$.
+As $S$ is a clique, private neighbors of members of $T$ are exactly
+the outside vertices with a unique neighbor in $T$.
+The only candidates in $N[t]$ are $q_z,p$. If $a\in T$, the
+vertex $p$ is either shared or private to $a$, which also owns
+$q_a\notin N[t]$. Hence $z$ must block $t$. Any omitted
+$v\in S\setminus\{a,z\}$ would give $z$ another private neighbor
+$g_v\notin N[t]$, forcing $T=S$. So $a\notin T$.
+If $z\notin T$, then $q_z$ is uncovered, and $w$ cannot block
+via $p$ because it would also own $g_w$. Thus $z\in T$.
+Omitting $w$ would leave $p$ uncovered and give $z$ the private
+neighbor $g_w$. Hence $w\in T$ and $P_T(w)=\{p\}$.
+
+The vertices $P_i,R_i,K_C$ must all be dominated by $T$. Indeed, their neighborhoods are contained in $S$, whereas all private neighbors of members of $T$ lie outside $S$. Thus an uncovered vertex of this type could not be blocked.
+Consequently $T$ contains at least one literal and one anchor per
+variable and meets every clause. If an anchor $h$ and a literal
+$\ell$ of its variable are both omitted, $H_{h,\ell}$ is uncovered.
+Among its outside neighbors $U_h$ is uncovered and
+$H_{h,\ell'}$ is private to the other literal $\ell'$, which
+also owns $P_i$ outside $N[H_{h,\ell}]$. Thus no blocker exists.
+An omitted anchor would therefore force both literals into $T$.
+But for the other, selected anchor $h'$ the uncovered $U_{h'}$
+then has two outside neighbors each with two selected neighbors.
+Again blocking is impossible. Both anchors must be selected,
+and the same argument excludes selecting both literals.
+The selected literals give a satisfying assignment.
+
+Conversely, given a satisfying assignment take $w,z$, every anchor and the
+true literal of each variable. The uncovered vertices are exactly
+$t,q_a$ and the $U_h$. The private set $\{p\}$ of $w$ blocks
+$t,q_a,q_z,p$ and also the omitted clique vertex $a$. Each anchor
+$h$ has sole private neighbor $H_{h,\ell}$ for the omitted
+literal $\ell$ of that variable. It therefore blocks the entire
+corresponding triangle. Every remaining vertex outside $T$ has
+its entire closed neighborhood dominated. This verifies external
+redundancy and completes the polynomial reduction.
+\end{proof}
+
+\Needspace{23\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{list} S. T. Hedetniemi,
+\href{https://people.computing.clemson.edu/~hedet/domination.html}
+{Problems on Domination, Irredundance and Independence in Graphs},
+September 1998, Problems 12, 14 and 15.
+\bibitem{HHJ} S. M. Hedetniemi, S. T. Hedetniemi and D. P. Jacobs,
+\href{https://www.researchgate.net/publication/259715671_Total_Irredundance_in_Graphs_Theory_and_Algorithms}
+{Total irredundance in graphs: theory and algorithms},
+\emph{Ars Combin.} \textbf{35A} (1993).
+\bibitem{UD} C. Bazgan et al.,
+\href{https://www.lamsade.dauphine.fr/~bazgan/Papers/TCS18.pdf}
+{The many facets of upper domination}, \emph{Theoret. Comput. Sci.}
+(2018), Section 3.1.
+\bibitem{DS} C.-H. Liu, S.-H. Poon and J.-Y. Lin, \href{https://www.sciencedirect.com/science/article/pii/S0304397514006537}
+{Independent dominating set problem revisited},
+\emph{Theoret. Comput. Sci.} \textbf{562} (2014), 1--22, Section 2.
+\bibitem{IR} M. R. Fellows, G. H. Fricke, S. T. Hedetniemi and
+D. P. Jacobs, \href{https://doi.org/10.1137/S0895480191199026}
+{The private neighbor cube}, \emph{SIAM J. Discrete Math.}
+\textbf{7} (1994).
+\bibitem{ALS} S. Arnborg, J. Lagergren and D. Seese,
+\href{https://doi.org/10.1016/0196-6774(91)90006-K}
+{Easy problems for tree-decomposable graphs},
+\emph{J. Algorithms} \textbf{12} (1991), 308--340.
+\bibitem{S} V. Smithdorf, \href{https://researchspace.ukzn.ac.za/server/api/core/bitstreams/0e2fbaf8-ca3d-4e92-903c-2ec3d5afc4a2/content\#page=156}{On the integrity of domination in graphs}, thesis (1993), p. 127.
+\bibitem{H} S. T. Hedetniemi, \href{https://doi.org/10.1080/09728600.2006.12088803}{Unsolved algorithmic problems on trees} (2006), Section 2.3.
+\bibitem{B} A. A. Bertossi, \href{https://doi.org/10.1016/0020-0190(84)90126-1}{Dominating sets for split and bipartite graphs}, Inform. Process. Lett. 19 (1984), 37--40.
+\end{thebibliography}
+
+\end{document}

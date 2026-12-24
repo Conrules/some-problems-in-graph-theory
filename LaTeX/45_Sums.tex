@@ -1,0 +1,211 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Harmonious Double Cones and Sequential Six-Cycle Cylinders}{Harmonious Double Cones and Sequential Six-Cycle Cylinders}
+
+\paperabstract{We prove that the double cone $C_n+\overline K_2$ admits a harmonious labeling if and only if $n$ is odd or divisible by eight. The main ingredient is a criterion for lifting a cyclic sequence of residues modulo $d$ to a harmonious labeling modulo $2d$. We also give a sequential labeling of $C_6\square P_{2n+1}$ for every $n\geq2$ by modifying the last two rings of a periodic construction.}{harmonious labeling, sequential labeling, double cone, cylinder}
+
+\section{Harmonious Labelings of Double Cones}
+For the graphs considered here, with $q$ edges, a harmonious labeling assigns distinct integers in $[0,q-1]$ to the vertices so that the sums at the ends of the edges are distinct modulo $q$. It is sequential if the $q$ sums form an interval of consecutive integers. All intervals below contain their integer endpoints.
+
+\begin{theorem}\label{cone}
+The double cone $C_n+\overline K_2$, $n\ge3$, is harmonious if and only if $n$ is odd or $8\mid n$.
+\end{theorem}
+Liu and Zhang~\cite[Theorem 3.17 and the question following it]{liu} settled all cases except the multiples of eight. We first recall the short argument for the other cases. Write $q=3n$. For odd $n$ give the hubs labels $1,2$ and the rim labels $3i$ in order, $0\le i<n$. The spokes give the two nonzero residue classes modulo three, and the rim sums $3(2i+1)$ give the remaining class. For even $n$ the sum of all edge sums must be $3n/2$ modulo $3n$. If $n\equiv2\pmod4$ this is odd, although every degree is even. If $n\equiv4\pmod8$ it is two modulo four, although every degree is divisible by four. Both cases are impossible.
+
+For $n=8,16$ take hubs $0,1$. The respective rim lists are
+\[
+\begin{gathered}
+ (2,8,13,11,4,19,6,16),\\
+ (21,45,32,26,8,35,38,16,12,47,3,41,14,23,30,19).
+\end{gathered}
+\]
+Adding each list to its one-step cyclic shift gives precisely the residues missed by the list and its translate by one.
+
+\begin{lemma}\label{lift}
+Let $n$ be even, $d=3n/2$ and $S$ a set of $n$ distinct nonzero residues modulo $d$. Put $T=\mathbb Z_d\setminus S$. Suppose $s_0,\ldots,s_{n-1}$ is a cyclic ordering of $S$ in which the consecutive sums modulo $d$ cover each member of $T$ twice. Using representatives in $[0,d-1]$, put $c_i=\lfloor(s_i+s_{i+1})/d\rfloor$. With hubs labeled $0,d$, the ordering lifts to a harmonious labeling modulo $2d$ if and only if $|T|+\sum_i c_i$ is even.
+\end{lemma}
+\begin{proof}
+Give rim vertex $i$ label $s_i+dx_i$ for $x_i\in\{0,1\}$. The vertices have distinct labels, and the spokes give both lifts of every member of $S$. For each $t\in T$ assign bits $0,1$ in either order to its two occurrences as a sum. If the desired lift of $s_i+s_{i+1}$ has bit $b_i$, then
+\[
+ x_{i+1}=x_i+b_i+c_i\quad\text{in }\mathbb F_2.
+\]
+These equations have a solution precisely when the sum of the increments vanishes. Since $\sum_i b_i=|T|$ for any assignment, this is exactly the stated condition.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{cone}} for the remaining orders]
+Let $n=8k$ with $k\ge3$ and $d=12k$. First work modulo $d$. Our rim will visit the set
+\[
+ S=[k,2k-1]\cup[3k,6k-1]\cup[7k+1,8k]\cup[9k,12k-1].
+\]
+Its consecutive sums will visit every point of $T=[0,d-1]\setminus S$ twice. Concatenate, for $i=1,\ldots,k-2$, the blocks
+\[
+ (k+i,6k-2-2i,7k+i+1,12k-1-2i,9k+i,6k-1-2i,3k+i+1,12k-2-2i).
+\]
+Call this path $P$. Return by traversing the following path $Q$ in reverse, identifying common endpoints:
+\[
+\begin{aligned}
+ (&k+1,6k-1,3k,12k-1,k,6k-2,7k+1,12k-2,3k+1,\\
+ &9k,10k,4k,8k,10k+1,2k-1,4k+1,10k-1,10k+2).
+\end{aligned}
+\]
+To check the vertices, consider all blocks $0\le i<k$, replacing the second entry at $i=k-1$ by $3k$. Entries two and six then cover $[4k,6k-1]$ with $4k$ replaced by $3k$, while entry seven covers $[3k+1,4k]$. Entries four and eight cover $[10k,12k-1]$. The remaining entries give $[k,2k-1]$, $[7k+1,8k]$ and $[9k,10k-1]$. The two extra blocks consist precisely of the internal vertices of $Q$.
+
+The seven positions of internal edges in the blocks of $P$ give, in order, the intervals
+\[
+\begin{gathered}
+[6k,7k-3],\ [1,k-2],\ [6k+2,7k-1],\ [8k+1,9k-2],\\
+[2k+1,3k-2],\ [8k+2,9k-1],\ [2k+1,3k-2].
+\end{gathered}
+\]
+Edges between blocks add $[2,k-2]$, empty for $k=3$. The successive sums on $Q$ are
+\[
+\begin{aligned}
+ (&7k,9k-1,3k-1,k-1,7k-2,k-1,7k-1,3k-1,1,\\
+ &7k,2k,0,6k+1,0,6k,2k,8k+1).
+\end{aligned}
+\]
+Together these lists cover $[0,k-1]$, $[2k,3k-1]$, $[6k,7k]$ and $[8k+1,9k-1]$ twice each, counting both occurrences of $6k+1=7k-2$ when $k=3$.
+
+Here $|T|=4k$ and $\sum_{s\in S}s=54k^2-3k$ by summing the four intervals. Since the consecutive sums modulo $d$ cover $T$ twice, we obtain
+\[
+ \sum_i c_i=\frac{2\sum_{s\in S}s-2\sum_{t\in T}t}{d}
+ =\frac{4\sum_{s\in S}s}{d}-(d-1)=6k.
+\]
+Thus \textbf{Lemma~\ref{lift}} gives the required labeling.
+\end{proof}
+
+\section{Odd Cylinders of Circumference Six}
+\begin{theorem}
+The Cartesian product $C_6\square P_{2n+1}$ has a sequential labeling for every $n\ge2$.
+\end{theorem}
+This includes the range $n\geq3$ of Wallner's Problem 2~\cite{wall}.
+
+\begin{proof} We use the initial ring and repeating pair from that construction and change the terminal pair. Put $R=n-2$, $q=24R+54$ and $d=12R+15$. Index the vertices by angular coordinate $i=0,\ldots,5$ and ring $j=0,\ldots,2n$. The unshifted labels are
+\[
+\begin{array}{cl}
+ j&\text{labels in increasing angular order}\\ \midrule
+ 0 &(1,4,2,0,0,3)\\
+ 2r+1 &(12,6,10,7,1,8)+12r\\
+ 2r+2 &(13,18,12,7,14,15)+12r\\
+ 2R+3 &(32,9,25,26,26,17)+12R\\
+ 2R+4 &(21,29,10,16,20,27)+12R .
+\end{array}
+\]
+Here $0\le r\le R$ and additions to rows are componentwise. Add $d$ at vertices with $i+j$ odd.
+
+We first verify the edge sums.
+Before the shift, the first ring and its outgoing edges give $[0,7]\cup[10,13]$. For each pair $r<R$, the two rings and the two sets of forward edges out of them give, after subtracting $24r$,
+\[
+ \{8,9\}\cup[14,31]\cup[34,37].
+\]
+Thus by induction the accumulated sums before pair $R$ are $[0,24R+7]\cup[24R+10,24R+13]$. Pair $R$, omitting its final outgoing edges, adds $24R+(\{8,9\}\cup[14,25]\cup[28,31])$. The four remaining sets of six sums, in successive order from the link into the penultimate ring, are, after subtracting $24R$,
+\[
+\begin{array}{rrr rrr}
+45&27&37&33&40&32\\41&34&51&52&43&49\\
+53&38&35&42&46&44\\50&39&26&36&47&48 .
+\end{array}
+\]
+They supply precisely $\{26,27\}\cup[32,53]$. Every edge joins opposite parity classes, so the final sums are $[d,d+q-1]$.
+
+It remains to show that the vertex labels are distinct and lie in $[0,q-1]$.
+The unshifted labels split as follows.
+\[
+\begin{array}{ccll}
+ i+j&j=0&\text{pair }r\text{, less }12r&\text{last pair, less }12R\\ \midrule
+\text{even}&0,1,2&6,7,8,12,13,14&9,10,17,20,21,26\\
+\text{odd}&0,3,4&1,7,10,12,15,18&16,25,26,27,29,32
+\end{array}
+\]
+In each row the six repeating entries are distinct modulo twelve. Initial entries with a matching residue lie strictly below the repeating range. Final entries in a repeated residue exceed its last occurrence, and the displayed final and initial sets are disjoint. The maximum shifted label is $24R+47<q$. A collision across rows requires an unshifted odd entry at most $12R+26-d=11$. The possibilities $0,1,3,4,7,10$ yield shifted offsets $15,16,18,19,22,25$ above $12R$. The even entries at least $d$ have offsets $17,20,21,26$. These sets are disjoint, proving injectivity.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{liu} B. Liu and X. Zhang, \href{https://combinatorialpress.com/article/ars/Volume\%20036/volume-36-paper-34.pdf}{On harmonious labelings of graphs}, Ars Combinatoria 36 (1993), 315--326.
+\bibitem{wall} J. Wallner, \href{https://xsci.com/preprint/doi/10.66977/xsci.2611.0068}{Alpha-labelings and sequential labelings of the prisms $C_{4m+2}\times P_{2n+1}$}, preprint, 2026, Section 6.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,5 @@
+regular states 432 pairs 12672
+special mode ((0, 1, 2), (0, -1, -1)) cumulative reach 2970 cache CacheInfo(hits=1892, misses=1078, maxsize=None, currsize=1078)
+special mode ((0, 1, 2), (2, -1, -1)) cumulative reach 5940 cache CacheInfo(hits=4796, misses=1144, maxsize=None, currsize=1144)
+special mode ((0, 1, 2), (3, -1, -1)) cumulative reach 10972 cache CacheInfo(hits=8292, misses=2680, maxsize=None, currsize=2680)
+NO odd cyclic word; exact finite-state closure

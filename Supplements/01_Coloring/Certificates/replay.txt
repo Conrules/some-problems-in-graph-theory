@@ -1,0 +1,18 @@
+Checking OC_counterexample_check.py
+PASS connected simple outerplanar graph, n=14, m=16, Delta=7
+PASS local contradiction t= 7
+PASS local contradiction t= 8
+PASS local contradiction t= 9
+PASS local contradiction t= 10
+PASS local contradiction t= 11
+PASS local contradiction t= 12
+PASS local contradiction t= 13
+PASS local contradiction t= 14
+PASS local contradiction t= 15
+PASS local contradiction t= 16
+Analytic proof covers all t>=7, even without the all-colors-used convention.
+Checking OC3_verify.py OC2_t5_D5.json
+PASS independent grammar certificate OC2_t5_D5.json t 5 D 5 states 121 operations {'base': 2, 'series': 2903, 'close': 57, 'forget': 108, 'attach': 584}
+Checking OC7_verify_product.py OC2_t5_D5.json OC6_D6_t67.json
+PASS independent simultaneous grammar OC2_t5_D5.json D 5 palettes [5] states 121 operations {'base': 2, 'series': 2903, 'close': 57, 'forget': 108, 'attach': 584}
+PASS independent simultaneous grammar OC6_D6_t67.json D 6 palettes [6, 7] states 1439 operations {'base': 2, 'series': 268265, 'close': 897, 'forget': 1030, 'attach': 12314}

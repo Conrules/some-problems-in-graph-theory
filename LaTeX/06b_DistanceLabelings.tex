@@ -1,0 +1,336 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl,tabularx,multirow}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+\definecolor{peach}{RGB}{251,235,225}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\sn}[1]{\textbf{#1}}
+\newcommand{\figline}{\par\smallskip}
+\setlist{leftmargin=2em,itemsep=3pt,parsep=1pt,topsep=4pt}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ie}{\textit{i.e.}\ }
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\Ham}{\operatorname{dist}_{\rm H}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\edge}{\operatorname{e}}
+\newcommand{\bin}{\{0,1\}}
+
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\ord}[1]{\lvert V(#1)\rvert}
+\newcommand{\size}[1]{\lvert E(#1)\rvert}
+\newcommand{\JT}[2]{\bibitem{JT} T.~R. Jensen and B. Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch#1}{Chapter~#1}, #2.}
+\tikzset{vtx/.style={circle,fill=navy,inner sep=2.05pt},hot/.style={circle,fill=ember,inner sep=2.25pt},cold/.style={circle,fill=teal,inner sep=2.25pt},edge/.style={line width=.85pt,draw=navy},col/.style={line width=1.05pt,draw=teal},imp/.style={line width=1.05pt,draw=ember},lab/.style={font=\small\sffamily,text=navy},group/.style={rounded corners=2.4pt,draw=teal,fill=water,inner sep=4pt},txt/.style={font=\small\sffamily\bfseries,text=teal}}
+
+\newcommand{\U}{U_t}
+\newcommand{\labn}[1]{r_t(#1,d)}
+\newcommand{\lo}[1]{\ell(#1)}
+\newcommand{\hi}[1]{h(#1)}
+\newcommand{\toh}{\longrightarrow}
+\newcommand{\cyc}{C_{2m+1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+
+\begin{document}
+
+\paperheading{Distance Labelings by Sets of Integers}{Distance Labelings by Sets of Integers}
+
+\paperabstract{A $t$-labeling at distance $d$ assigns $t$ distinct integers to each vertex of a graph so that labels at adjacent vertices differ by at least $d$. Let $r_t(G,d)$ be the minimum length of an interval of consecutive integers admitting such a labeling of $G$. We prove a conjecture of F\"uredi, Griggs and Kleitman on the chromatic number of the corresponding universal graph. For $d\ge t$, we determine all possible values of $r_t(G,d)$ for graphs $G$ of chromatic number three. In particular, for $t=d=4$ the only possible values are $15$, $16$ and $18$, disproving their conjecture that every intermediate value is attained.}{distance labeling, Kneser graph, Borsuk--Ulam theorem, odd cycle}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. A \emph{$t$-labeling at distance $d$} of a graph $G$ assigns to each vertex a $t$-subset of an interval of $N$ consecutive integers. Each label on a vertex must differ in absolute value by at least $d$ from every label on each neighbor. Write $\labn G$ for the least such $N$. We use $t,d\ge1$ and abbreviate $r=d-1$. The span in the terminology of Jensen and Toft~\cite{JT} is $\labn G-1$.
+
+Let $\U(N,d)$ be the graph on the $t$-subsets of this interval in which $A$ and $B$ are adjacent if $|a-b|\ge d$ for all $a\in A$ and $b\in B$. Thus $\labn G\le N$ is equivalent to a graph homomorphism $G\toh \U(N,d)$. F\"uredi, Griggs and Kleitman~\cite{FGK} denote this graph by $G_t(N,d)$. We use the conjecture numbers in their 1988 manuscript~\cite{MS}.
+
+For $\chi(G)=k\ge2$ the known bounds~\cite[Theorem~5.1]{MS} are
+\begin{equation}\label{range}
+ d(k-1)+2t-1\ \le\ \labn G\ \le\ kt+(k-1)r .
+\end{equation}
+F\"uredi, Griggs and Kleitman conjectured that, for fixed $t,d,k$, every integer in~\eqref{range} occurs as $\labn G$ for some graph $G$ with $\chi(G)=k$~\cite[Conjecture~5.2]{MS}. In particular, they conjectured that the universal graph at the lower endpoint has chromatic number at least $k$~\cite[Conjecture~5.3]{MS}. We first prove the latter conjecture.
+
+\begin{theorem}\label{lower}
+For all positive integers $t,d$ and $N\ge t$,
+\[
+ \chi\bigl(\U(N,d)\bigr)=\max\left\{1,\left\lfloor\frac{N-2t+1}{d}\right\rfloor+1\right\}.
+\]
+In particular, the lower endpoint in \eqref{range} is attained for every $k\ge2$.
+\end{theorem}
+
+Our next result disproves Conjecture~5.2. It shows that, for $d\ge t$, every value attained by a graph of chromatic number three is already attained by an odd cycle.
+
+\begin{theorem}\label{spectrum}
+For $d\ge t\ge1$ we have
+\[
+ \{\labn G:\chi(G)=3\}
+    =\bigl\{2t+2r+\ceil{t/s}:s=1,2,\ldots\bigr\}.
+\]
+Consequently Conjecture~5.2 fails for every $d\ge t\ge4$ at $k=3$.
+\end{theorem}
+
+For $d=1$, the graph $\U(N,d)$ is the Kneser graph on the $t$-subsets of an $N$-set. In the proof of \textbf{Theorem~\ref{lower}}, we use disjoint open intervals on the real line to ensure the separation required for arbitrary $d$. To prove \textbf{Theorem~\ref{spectrum}}, we construct homomorphisms in both directions between the universal graph and a suitable odd cycle.
+
+\section{The Chromatic Number of the Universal Graph}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{lower}}]
+Use the labels $1,\ldots,N$. If $A,B$ are adjacent, their union consists of $2t$ distinct integers. In the increasing order on this union at least one pair of consecutive terms belongs to different sets. The corresponding difference is at least $d$, and each other difference is at least one. Thus an interval containing $A\cup B$ has at least $2t+d-1$ integers. This proves the assertion for $N<2t+d-1$.
+
+Otherwise put $k=\lfloor\frac{N-2t+1}{d}\rfloor+1$. Divide the first $(k-1)d$ labels into $k-1$ consecutive intervals of length $d$. Give each $t$-set meeting one of them the index of the first such interval as its color. Two sets of the same color have elements at distance less than $d$. The remaining interval has at most $2t+d-2$ labels, so the preceding observation allows us to use color $k$ for all sets contained in this interval.
+
+For the lower bound, restrict the labels to the first $d(k-1)+2t-1$ integers. This gives an induced subgraph of $\U(N,d)$. We may therefore assume that $N=d(k-1)+2t-1$, where $k\ge2$. We use the open-cover form of the Borsuk--Ulam theorem~\cite{BU} as in the topological approach to Kneser's theorem~\cite{B}. In this form, every cover of $S^{k-2}$ by $k-1$ open sets has a member containing an antipodal pair. Consider the set
+\[
+ S=\{x\in\R^k:\ \textstyle\sum_{j=1}^k x_j=0,\ 
+                         \sum_{j=1}^k|x_j|=2\}.
+\]
+Radial projection identifies $S$ antipodally with $S^{k-2}$. The positive coordinates sum to one, as do the absolute values of the negative coordinates. Let $L=t-\frac{1}{2}$ and define
+\[
+  a_j=(j-1)d+L\sum_{\nu<j}|x_\nu|,\qquad
+  I_j(x)=(a_j,\,a_j+1+L|x_j|).
+\]
+The left endpoint of $I_1(x)$ is $0$, and the right endpoint of $I_k(x)$ is $(k-1)d+1+2L=N+1$. The gap between consecutive intervals is $d-1$. Since their ends are excluded, integers in different intervals differ by at least $d$.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.82cm,y=1cm]
+\draw[draw=linecolor,line width=.65pt] (0,0)--(14,0);
+\foreach \j in {1,...,13} {
+ \draw[draw=muted] (\j,-.045)--(\j,.045);
+ \node[below,lab] at (\j,-.06) {\scriptsize\j};
+}
+\foreach \x/\y/\c/\lab in {0/2.5/teal/+,3.5/7/ember/-,8/11/teal/+,12/14/ember/-}{
+ \draw[line width=1.6pt,draw=\c] (\x,.56)--(\y,.56);
+ \draw[fill=white,draw=\c,line width=.85pt] (\x,.56) circle(2pt) (\y,.56) circle(2pt);
+ \node[text=\c] at ({(\x+\y)/2},.88) {\small$\lab$};
+}
+\foreach \x in {1,2,9,10}\node[cold] at (\x,0) {};
+\foreach \x in {4,5,6,13}\node[hot] at (\x,0) {};
+\end{tikzpicture}
+\caption{For $k=t=4$, $d=2$ and $x=(3,-5,4,-2)/7$, the coordinates are illustrated by open intervals. The two signs select separated sets of integers.}
+\end{figure}
+
+
+Let $P(x)$ contain all integers in $I_j(x)$ for which $x_j>0$. An open interval of length $1+y$ contains at least $\lceil y\rceil$ integers for $y\ge0$. Therefore
+\[
+        |P(x)|\ \ge\ \sum_{x_j>0}\lceil Lx_j\rceil
+                      \ \ge\ \lceil L\rceil=t.
+\]
+For each fixed $t$-set $A$, the condition $A\subseteq P(x)$ is open on $S$, since each membership is a finite union of strict inequalities. The intervals at $-x$ are the same, with signs reversed. Thus every $t$-set in $P(x)$ is adjacent to every $t$-set in $P(-x)$.
+
+If $k-1$ colors sufficed, for each color take the open set of points $x$ where $P(x)$ contains a vertex of that color. These $k-1$ open sets cover $S^{k-2}$ and none contains an antipodal pair, a contradiction. Since each vertex of $\U(N,d)$ can be labeled by the set it represents, $r_t(\U(N,d),d)\le N$. Equality follows from~\eqref{range} and $\chi(\U(N,d))=k$.
+\end{proof}
+
+\section{Distance Labelings of Odd Cycles}
+
+From now on we use the labels $0,\ldots,N-1$, and $[a,b]$ denotes the set of integers between $a$ and $b$, inclusive. Let $1\le i\le t$ and put
+\begin{equation}\label{slots}
+                 N=2t+2r+i,\qquad m=\ceil{t/i}.
+\end{equation}
+We use the following $t$-sets.
+\begin{align*}
+ P&=[0,t-1],& Q&=[N-t,N-1],\\
+ M_u&=[r+u,r+u+t-1],& & 1\le u\le t,\\
+ S_z&=[0,z-1]\cup[N-t+z,N-1],& &1\le z<t .
+\end{align*}
+Put $u_j=\min(ji,t)$ for $1\le j\le m$. We claim that the following sequence, read cyclically, gives a homomorphism $\cyc\toh \U(N,d)$.
+\begin{equation}\label{cycle}
+         P,\ Q,\ M_{u_1},\ S_{u_1},\ M_{u_2},\ \ldots,\
+                      S_{u_{m-1}},\ M_{u_m}.
+\end{equation}
+For $m=1$ the sequence is $P,Q,M_t$. Clearly $P$ and $Q$ are adjacent. The distance from $Q$ to $M_i$ and that from $M_t$ to $P$ are both $r+1$. If $z\le u\le z+i$, the distances from the two intervals of $S_z$ to $M_u$ are $r+1+u-z$ and $r+1+i+z-u$, respectively. Both are at least $d$. Since $u_j\le u_{j+1}\le u_j+i$, this proves the claim.
+
+\begin{lemma}\label{odd}
+For all integers $t,d,s\ge1$,
+\[
+             r_t(C_{2s+1},d)=2t+2r+\ceil{t/s}.
+\]
+\end{lemma}
+\begin{proof}
+Set $i=\lceil t/s\rceil$. Then $m=\lceil t/i\rceil\le s$, and $C_{2s+1}\toh \cyc$ by walking once around the shorter cycle and taking $s-m$ two-step detours. Apply \eqref{cycle}.
+
+For the lower bound, suppose that a labeling uses an interval of length $N$. By~\eqref{range}, $N\ge2t+2r+1$ since $\chi(C_{2s+1})=3$. Replace each label $a$ by the interval $[a,a+r]$, taking the union at each vertex. Adjacent vertices now have disjoint sets in $[0,N+r-1]$.
+
+Let $q=t+r$. Delete the same three intervals at every vertex,
+\[
+                       [jq,jq+r-1]\qquad (j=0,1,2),
+\]
+interpreted as empty for $r=0$. Every interval of $q$ consecutive slots loses at most $r$ positions, since the deleted positions occupy at most $r$ residue classes modulo $q$. A component of a vertex's expanded set with at least $q$ consecutive slots thus retains at least $t$. If every component is shorter, a component containing $a$ original labels has length at least $a+r$, since it extends $r$ positions beyond the last such label. It loses at most $r$ positions and thus retains at least $a$. Summing over the components shows that we can keep $t$ labels per vertex in either case. There are $N+r-3r=N-2r$ positions left, and each occurs at most $s$ times since $\alpha(C_{2s+1})=s$. Thus $s(N-2r)\ge (2s+1)t$, proving the lower bound.
+\end{proof}
+
+\section{A Homomorphism to an Odd Cycle}
+
+The sequence in~\eqref{cycle} gives a homomorphism from $\cyc$ to $\U(N,d)$. Under the following assumption we can also construct a homomorphism in the opposite direction.
+
+\begin{theorem}\label{reverse}
+Let $1\le i\le\min\{t-1,r\}$, $N=2t+2r+i$ and $m=\ceil{\frac{t}{i}}$. Then $\U(N,d)\toh \cyc$.
+\end{theorem}
+
+\begin{proof}
+Number the vertices of $\cyc$ by $0,\ldots,2m$ in cyclic order. Consider the two intervals
+\[
+ L=[0,r],\qquad R=[N-r-1,N-1].
+\]
+No two adjacent $t$-sets meet the same one of $L,R$, since each interval has diameter $r<d$. We define a map $f$ according to which of these intervals a $t$-set meets.
+
+If $A$ meets $L$ only, put $f(A)=0$. If it meets $R$ only, put $f(A)=1$. If it meets neither, put
+\[
+ f(A)=2\min\left\{m,\ceil{\frac{\min A-r}{i}}\right\}.
+\]
+Finally, suppose that $A$ meets both intervals. If there are at least $t+2r$ integers strictly between two consecutive elements of $A$, let $z$ be the number of elements of $A$ preceding this gap. There is at most one such gap since $N-t=t+2r+i<2(t+2r)$. Put
+\[
+ f(A)=2\min\left\{m-1,\ceil{\frac{z}{i}}\right\}+1.
+\]
+If no such gap exists, put $f(A)=0$.
+
+Let $AB$ be an edge of $\U(N,d)$. If both sets meet $L\cup R$, one meets $L$ only and the other meets $R$ only. Their images are $0$ and $1$. On the other hand, the two sets cannot both avoid $L\cup R$. Indeed, the middle interval has $2t+i-2$ positions, whereas two adjacent $t$-sets require at least $2t+r$ positions. By symmetry, we may therefore assume that $A$ meets $L\cup R$ and $B$ avoids it.
+
+Read the $2t$ elements of $A\cup B$ in increasing order. Each change from one set to the other requires at least $r$ unused positions between consecutive elements. If $A$ meets just one of $L,R$, the other interval is entirely unused. This leaves at most $2r+i-(r+1)<2r$ unused positions between the elements of $A\cup B$, so there is only one change. If $A$ meets $L$, it precedes $B$, and $t+r\le\min B$. Thus $f(B)=2m$, which is adjacent to $f(A)=0$. If $A$ meets $R$, then $B$ precedes $A$, and $\min B\le N-2t-r=r+i$. Since $\min B\ge r+1$, we have $f(B)=2$, which is adjacent to $f(A)=1$.
+
+Suppose that $A$ meets both $L$ and $R$. The first and last elements belong to $A$. There are at most $2r+i\le3r$ unused positions and $r>0$, so the number of changes is even and at most three. It is therefore two. All $t$ elements of $B$ lie in one gap of $A$ with at least $r$ unused positions on each side. In particular, the gap defining $z$ exists. Counting the $z$ elements of $A$ before $B$ and the $t-z$ after $B$ gives
+\[
+ z+r\le\min B\le N-t-r-(t-z)=z+r+i.
+\]
+Consequently $\ceil{\frac{\min B-r}{i}}$ equals $\ceil{\frac{z}{i}}$ or $\ceil{\frac{z}{i}}+1$. If $\ceil{\frac{z}{i}}<m$, the images differ by one. Otherwise they are $2m-1$ and $2m$. This completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{spectrum}}]
+At $k=3$ the interval in \eqref{range} gives $\labn G=2t+2r+i$ for some $1\le i\le t$. The case $i=t$ is attained by a triangle, and this also handles $t=1$. Suppose $i<t$. Since $r\ge t-1$, \textbf{Theorem~\ref{reverse}} gives
+\[
+            G\toh \U(2t+2r+i,d)\toh C_{2\lceil t/i\rceil+1}.
+\]
+Writing $m=\lceil t/i\rceil$, we may pull back a labeling of $\cyc$ to $G$. Thus $\labn G\le r_t(\cyc,d)$, which gives $i\le\lceil t/m\rceil$ by \textbf{Lemma~\ref{odd}}. The reverse inequality follows from $mi\ge t$. Thus $i=\lceil t/m\rceil$. Every value in the asserted set occurs by \textbf{Lemma~\ref{odd}}.
+
+For $t\ge4$ the term $t-1$ cannot occur as $\lceil t/s\rceil$, since $s=1$ gives $t$ and $s\ge2$ gives at most $\lceil t/2\rceil\le t-2$.
+\end{proof}
+
+\subsection{A missing value with four labels}
+
+Take $t=d=4$. If a graph has a labeling on 17 slots, \textbf{Theorem~\ref{reverse}} with $i=3$ maps it to $C_5$. The five-cycle has a labeling on 16 slots, displayed below. Composition therefore saves a slot on \emph{every} such graph.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.65cm,y=.52cm]
+\foreach \x in {0,...,15} {
+ \node[font=\scriptsize\sffamily,text=muted] at (\x,5.08) {\x};
+ \draw[draw=linecolor,line width=.35pt] (\x,-.34)--(\x,4.4);
+}
+\foreach \y/\name/\l/\h in {4/P/0/3,3/Q/12/15,2/M_2/5/8,0/M_4/7/10}{
+ \node[lab,anchor=east] at (-.8,\y) {$\name$};
+ \draw[teal,line width=2pt] (\l,\y)--(\h,\y);
+ \foreach \x in {\l,...,\h} \node[cold] at (\x,\y) {};
+}
+\node[lab,anchor=east] at (-.8,1) {$S_2$};
+\draw[ember,line width=2pt] (0,1)--(1,1) (14,1)--(15,1);
+\foreach \x in {0,1,14,15}\node[hot] at (\x,1) {};
+\end{tikzpicture}
+\caption{Consecutive rows, including the last and the first, are at distance at least four. The split row permits the cycle to close.}
+\end{figure}
+
+
+The three values $15,16,18$ occur on $C_9,C_5,C_3$, respectively. The associated spans are $14,15,17$. The supplementary program \texttt{verify\_labels.py} checks a homomorphism from $\U(17,4)$ to $C_5$ on all $\binom{17}{4}=2{,}380$ vertices and $3{,}507$ edges, including the nine edges for which the two sets alternate in four consecutive groups.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{B} I. B\'ar\'any, \Doi{10.1016/0097-3165(78)90023-7}{A short proof of Kneser's conjecture}, \emph{J. Combin. Theory Ser. A} \textbf{25} (1978), 325--326.
+\bibitem{BU} I. B\'ar\'any, R. Fabila-Monroy and B. Vogtenhuber, \href{https://arxiv.org/abs/1410.0056}{$(n,m)$-fold covers of spheres}, arXiv:1410.0056, 2014.
+\bibitem{MS} Z. F\"uredi, J.~R. Griggs and D.~J. Kleitman, \href{https://users.renyi.hu/~furedi/PUBS3/furedi_095_griggs_kleitman_pair-labellings.pdf\#page=10}{Pair labellings with given distance}, IMA Preprint Series 423, July 1988, Section~5, pp.~9--10.
+\bibitem{FGK} Z. F\"uredi, J.~R. Griggs and D.~J. Kleitman, \Doi{10.1137/0402044}{Pair labellings with given distance}, \emph{SIAM J. Discrete Math.} \textbf{2} (1989), 491--499.
+\JT{17}{Section~17.10, pp.~267--268}
+\end{thebibliography}
+\end{document}

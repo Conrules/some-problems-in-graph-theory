@@ -1,0 +1,150 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Two Obstructions for Central Edges in Regular Path Decompositions}{Two Obstructions for Central Edges in Regular Path Decompositions}
+
+\paperabstract{Favaron, Genest and Kouider asked two questions about decompositions of a $d$-regular graph into paths of length $d$, where $d$ is odd. For every odd $d\geq5$ we construct a $3$-edge-connected $d$-regular graph with a perfect matching in which no such decomposition has a perfect matching of central edges. For every odd $d\geq7$ we construct a connected bipartite $d$-regular graph with a decomposition whose central edges form a perfect matching, but whose edges next to the central edges do not form a $2$-factor. Our first construction uses two equalities on the edge types across a cut.}{path decomposition, central edge, perfect matching, rainbow path}
+
+\section{Introduction}
+
+Let $d=2t+1$. A \emph{$d$-path decomposition} of a finite simple $d$-regular graph $G$ is a partition of $E(G)$ into paths of length $d$. Number the edges of each path from $0$ to $2t$. An edge in position $j$ has \emph{type} $|j-t|$, which we denote by $\tau(e)$. The edges of type zero are the central edges. A decomposition is \emph{rainbow-making} if its central edges form a perfect matching and the edges of each positive type form a $2$-factor.
+
+Favaron, Genest and Kouider~\cite[Problems 5 and 6]{fgk} asked when a decomposition with a perfect matching of central edges exists and whether such a decomposition is necessarily rainbow-making. We shall use the following property of cuts for the first question.
+
+\begin{lemma}\label{cut}
+Suppose that the central edges of a $d$-path decomposition of $G$ form a perfect matching. Orient each half of each path away from the central edge and omit the central edges. For $S\subseteq V(G)$, let $E^+(S)$ and $E^-(S)$ be the sets of edges leaving and entering $S$, respectively. Then
+\[
+ |E^+(S)|=|E^-(S)|,\qquad
+ \sum_{e\in E^+(S)}\tau(e)=\sum_{e\in E^-(S)}\tau(e).
+\]
+In particular, if a cut contains exactly two noncentral edges, then they have the same type.
+\end{lemma}
+
+\begin{proof}
+The number of paths ending at a vertex is odd, since every path containing it internally contributes two to its degree. The decomposition has $|E(G)|/d=|V(G)|/2$ paths. Hence each vertex is an end of exactly one path.
+
+Each vertex starts one half-path, ends one and is internal on $t-1$ others. Thus it has equal indegree and outdegree. The first edge of a half-path has type $1$, the last has type $t$, and the type increases by one at each internal vertex. At every vertex the sum of the outgoing types minus the sum of the incoming types is therefore $1-t+(t-1)=0$. Summing both equalities over $S$ cancels the edges within $S$. If only two edges remain, one enters $S$ and the other leaves it, so their types agree.
+\end{proof}
+
+\section{No Perfect Matching Can Occur at the Centers}
+\begin{theorem}
+For each odd $d\ge5$ there is a $d$-regular graph of edge-connectivity three with a perfect matching but without a $d$-path decomposition whose centers form a perfect matching.
+\end{theorem}
+\begin{proof}
+Start with an edge $uv$. At each endpoint place $t$ disjoint copies of $K_d$, joining that endpoint to two special vertices of each copy. Call all other clique vertices ordinary. There are $h=(d-1)(d-2)$ ordinary vertices in total.
+
+Index the ordinary vertices by $\mathbb Z_h$. Add independent vertices $s_i$ and odd blocks $A_i,B_i$ for $i\in\mathbb Z_h$. Join $A_i$ to ordinary vertex $i$, to $s_i$ and to $s_{i+1}$. Join $B_i$ to $s_i,\ldots,s_{i+d-3}$. We realize each incidence with a block by an edge to a distinct vertex of the block, called a port. For a block with $b$ ports, $b=3$ or $d-2$, take $K_{d+2}$ and delete the edges of a path of length $b+1$ and of a perfect matching on the $d-b$ remaining vertices. Its ports are the internal path vertices. Their degrees inside the block are $d-1$, all others $d$. This gives a simple $d$-regular graph.
+
+Every perfect matching must send an edge out of each of the $2h$ odd blocks. Only the $h$ ordinary vertices and the $h$ vertices $s_i$ can receive these edges. Thus each ordinary vertex uses its unique edge to a block. The two special vertices in each clique must pair with one another since they have only one common outside option. The remaining edge $uv$ is forced. To construct a matching, use the ordinary edges to $A_i$ and the edges $s_iB_i$, then pair the special vertices and take $uv$. After removal of the selected port each block has even order $d+1$ and minimum degree at least $d-2\ge(d+1)/2$, so Dirac's theorem gives a Hamiltonian cycle and hence a matching.
+
+Suppose a decomposition has a central matching. Each clique cut has just two noncentral edges, from the special vertices to $u$ or $v$. By \textbf{Lemma~\ref{cut}}, they have equal type. The path centerd on the edge joining the special vertices has $d+1$ distinct vertices and must leave the clique. It cannot use a second central edge, and it cannot revisit either special vertex. Thus the first edge by which the path leaves the clique must be incident with the central edge. It has type one, and so does the other noncentral edge of the cut. At $u$ every edge other than $uv$ now has type one. This precludes the required path endpoint at $u$, which needs type $t\ge2$.
+
+It remains to determine the edge-connectivity. Each vertex of a clique or a block has at least $d-1$ neighbors inside it. If a cut splits one of them and the smaller side there has $k$ vertices, then at least $k(d-k)$ edges cross the cut inside it. Since $1\leq k\leq (d+1)/2$ and $d\geq5$, this is at least three. Contract these blocks for all other cuts. If the $s_i$ are split, the cycle through $s_i,A_i,s_{i+1}$ contributes at least two edges and an adjacent separated pair also has a common $B$-neighbor. Otherwise put all $s_i$ on the left. Any $B$ on the right contributes at least three edges. Each clique on the right has $d-2$ edge-disjoint paths through its different $A$-blocks to the left. We may therefore suppose that all the $B_i$ and all cliques are on the left. Each $A_i$ on the right then contributes three edges. If the right side consists only of vertices in $\{u,v\}$, each has $d-1$ edges to the cliques. The cut of one $A_i$ attains three.
+\end{proof}
+
+\section{A Central Matching without Rainbow-making}
+\begin{theorem}
+For every odd $d\ge7$ there is a connected bipartite $d$-regular graph on fewer than $20d+4$ vertices with a $d$-path decomposition whose central edges form a perfect matching and in which two vertices have degrees one and three in the subgraph of type one.
+\end{theorem}
+\begin{proof}
+Choose a prime $5d+1<m<2(5d+1)$ by Bertrand's postulate. On two copies of $\mathbb Z_m$ take the paths
+\[
+ P_r(j)=(j\bmod 2,\ r+j^2\bmod m),\qquad 0\le j\le d,\quad r\in\mathbb Z_m .
+\]
+Each is simple because $m>2d$. The differences from the even shore to the odd shore are $(-1)^j(2j+1)$ for edge position $j$. They are distinct as integers, and the difference of any two has absolute value less than $4d<m$. Each position gives a perfect matching, so the paths decompose their simple regular union, and each positive type initially has degree two everywhere.
+
+Exchange vertex $x=P_0(t-1)$ with $y=P_r(t+3)$. These positions are internal, on the same shore and away from the central edge. To keep both paths simple require $y\notin P_0$ and $x\notin P_r$, excluding at most $d+1$ shifts in total, since each path has $(d+1)/2$ vertices on this shore. In particular, the shift $0$ is excluded. Each of the four prospective edges has difference affine in $r$ with slope $\pm1$. Avoiding the $d$ old differences excludes at most another $4d$ shifts. Thus a valid $r$ exists. The four edges are mutually distinct, two at each of $x,y$ with distinct opposite neighbors. Degrees and the central matching are preserved.
+
+The incident types at the two positions are $(2,1)$ and $(2,3)$. Hence $x$ loses one incidence of type one and $y$ gains one, leaving them with degrees one and three in that subgraph. At least $d-4$ complete position matchings remain unchanged. Any two of them form a Hamiltonian cycle because their nonzero difference generates the prime cyclic group. This proves connectivity.
+\end{proof}
+
+The second construction leaves open whether the same graph admits a different decomposition that is rainbow-making.
+
+\Needspace{23\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{1}
+\bibitem{fgk} O. Favaron, F. Genest and M. Kouider, \href{https://doi.org/10.1002/jgt.20413}{Regular path decompositions of odd regular graphs}, J. Graph Theory \textbf{63} (2010), 114--128, Problems 5 and 6.
+\end{thebibliography}
+
+\end{document}

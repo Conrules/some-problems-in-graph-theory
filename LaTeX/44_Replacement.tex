@@ -1,0 +1,139 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+
+\paperheading{Cyclic Replacements in Signed Sequences over Groups of Odd Order}{Cyclic Replacements in Signed Sequences over Groups of Odd Order}
+
+\paperabstract{Let $G$ be an abelian group of order $2m+1$ and let $S\subseteq G$ have at most $m$ elements. We assign to each $x\in S$ a nonzero element $g_x$ such that $x+g_x\notin S$ and no two assigned elements agree up to sign. When $|S|=m$, all nonzero elements occur up to sign. As an application, we answer the first question of Sch\"onheim in BCC17.15.}{finite group, signed sequence, cyclic replacement, matching}
+
+\section{Introduction}
+Call a word in an additive group \emph{simple} if no nonempty contiguous subword sums to zero. Equivalently, its partial sums, including the initial zero, are distinct. Consider a signed permutation $b_1,\ldots,b_m$ of $1,\ldots,m$ in $\Z/(2m+1)\Z$. We use the hypotheses preceding the first question of \cite{bcc}: the sum is zero and every nonempty proper interval has nonzero sum.
+
+\begin{theorem}\label{main}
+There are $c_1,\ldots,c_m$ whose absolute values in the representatives $[-m,m]$ permute $1,\ldots,m$, such that for every $i$ the word
+\[
+ b_{i+1},\ldots,b_m,b_1,\ldots,b_{i-1},c_i
+\]
+is simple.
+\end{theorem}
+Each row may finish at a different point or share its endpoint with another row. The issue is to avoid the earlier partial sums within each row while using the absolute values only once across rows. This leads to a matching problem with no ordering assumptions.
+
+\section{A Matching in an Abelian Group}
+
+\begin{lemma}\label{matching}
+Let $G$ be an abelian group of order $2m+1$ and let $S\subseteq G$ have size at most $m$. There are $g_x\in G$ for $x\in S$ such that $x+g_x\notin S$ and $g_x\neq\pm g_y$ whenever $x\neq y$.
+\end{lemma}
+\begin{proof}
+Since $G$ has odd order, its nonzero elements form $m$ pairs $\{g,-g\}$. Form a bipartite graph with parts $S$ and these pairs. Join $x$ to $\{g,-g\}$ if at least one of $x+g,x-g$ lies outside $S$.
+
+Let $\emptyset\neq X\subseteq S$. Let $D$ consist of zero and the elements of the pairs outside $N(X)$. By the definition of adjacency,
+\[
+ X+D\subseteq S,\qquad 2|N(X)|=|G|-|D|.
+\]
+Let $H$ be the stabilizer of $X+D$, that is, $H=\{g\in G:X+D+g=X+D\}$. Put $h=|H|$, $|G/H|=2r+1$ and $a=|X+H|/h$. The set $X+D$ is a union of $H$-cosets and has size less than $|G|/2$. Thus $|X+D|\leq rh$. As $0\in D$, we have $X+H\subseteq X+D$ and $a\leq r$. By Kneser's addition theorem~\cite{kneser},
+\[
+ rh\geq |X+D|\geq |X+H|+|D+H|-h,
+\]
+so $|D|\leq(r-a+1)h$. It follows that
+\[
+ 2|N(X)|\geq (r+a)h\geq 2ah\geq2|X|.
+\]
+Hall's theorem~\cite{hall} gives a matching saturating $S$. For each matched pair choose the sign taking its assigned vertex outside $S$.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+Put $x_i=\sum_{j<i} b_j$. These $m$ elements are distinct by the proper-interval hypothesis. Since the total is zero, the steps $b_i$ trace a closed walk through $S=\{x_1,\ldots,x_m\}$. Deleting step $i$ leaves a path starting at $x_{i+1}$ and ending at $x_i$, with subscripts taken cyclically. It visits each point of $S$ exactly once. Append the step $c_i=g_{x_i}$ from \textbf{Lemma~\ref{matching}}. Its endpoint is outside $S$, so all $m+1$ visited positions are distinct. Translating the starting position to zero proves simplicity. There are $m$ vertices in $S$ and exactly $m$ pairs, so the matching uses each absolute value once.
+\end{proof}
+
+The interval hypothesis is necessary for this conclusion. For instance, in $(1,2,-3,4)$ the first three positions already sum to zero, independently of the replacement at the fourth. The second question in~\cite{bcc} also prescribes the signs by position.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{bcc} J. Sch\"onheim, Non-zero-sum sequences, in P. J. Cameron (ed.), \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf\#page=45}{BCC Problem List}, BCC17.15 (DM357), 1999, pp.~45--46.
+\bibitem{hall} P. Hall, On representatives of subsets, J. London Math. Soc. 10 (1935), 26--30.
+\bibitem{kneser} M. Kneser, Absch\"atzung der asymptotischen Dichte von Summenmengen, Math. Z. 58 (1953), 459--484.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,160 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Disjoint Maximum Independent Sets and Two\\Questions on Generalized Perfection}{Disjoint Maximum Independent Sets and Two Questions on Generalized Perfection}
+
+\paperabstract{We determine the complexity of deciding whether a graph contains two disjoint maximum independent sets. The problem is NP-complete on well-covered graphs and $\Theta_2^P$-complete on arbitrary graphs. Deciding whether a graph is well-covered and has such a pair is DP-complete. We also answer a question of Berge on winged cycles and give an infinite family of bipartite counterexamples to proposed criteria for star perfection.}{independent set, perfect graph, odd cycle, star perfection}
+
+\section{Disjoint Maximum Independent Sets}
+A graph $G$ is \emph{well-covered} if every maximal independent set has size $\alpha(G)$. In Conjecture 6.3 of the preprint~\cite{dlm}, Deniz, Levit and Mandrescu asked about the complexity of finding two disjoint maximum independent sets. The parenthetical restriction to well-covered graphs gives rise to three different decision problems. We determine the complexity in each case.
+
+\begin{theorem}
+For two vertex-disjoint maximum independent sets the decision problem is NP-complete on promised well-covered inputs, $\Theta_2^P$-complete on general inputs, and DP-complete when recognition of well-coveredness is required simultaneously.
+\end{theorem}
+\begin{proof}
+Under the promise, a greedy maximal set gives $\alpha$, so two candidate sets can be checked in polynomial time. Given a graph $Q$, replace each vertex $v$ by a triangle $d_v,a_v,b_v$. For each edge $uv$ add $a_ua_v,b_ub_v$. In the resulting $F(Q)$ a maximal independent set meets each triangle exactly once, since it could otherwise take the unused default vertex $d_v$. Thus the promise holds for every input. In a disjoint pair of maximum sets, at least one set meets $\{a_v,b_v\}$, since the two sets cannot both use $d_v$. Choose one such set and color $v$ by the pair consisting of its index and the letter $a$ or $b$ it uses. The added edges ensure a proper four-coloring. Conversely, from a four-coloring write the colors as $\{1,2\}\times\{a,b\}$. If $v$ has color $(i,a)$, put $a_v$ in set $i$ and $d_v$ in the other set. Use $b_v$ in place of $a_v$ for color $(i,b)$. The two sets are independent by properness and each meets every triangle. This reduces four-colorability, proving the first assertion.
+
+Without the promise, binary search for $\alpha$ followed by a query for two disjoint independent sets of that size requires $O(\log n)$ NP queries. This gives membership in $\Theta_2^P$. For hardness write $\vee$ for complete join and $\sqcup$ for disjoint union. Given $X,Y$ form
+\[
+ (X_1\vee X_2)\vee(Y\sqcup K_1),
+\]
+where $X_1,X_2$ are copies of $X$. If $\alpha(X)>\alpha(Y)$ the two copies each contain a maximum set of the entire graph. Otherwise every maximum set must use the added singleton. It remains to justify hardness of strict comparison.
+
+Fix a polynomial-time machine making logarithmically many SAT queries, padded to a fixed query count for each input length. List all possible answer strings in increasing binary order, with yes encoded by one. There are polynomially many. For string $i$ simulate its computation, conjoin the queries answered yes on separate variables, and convert to an equisatisfiable 3-CNF $\phi_i$. The true string is feasible, meaning $\phi_i$ is satisfiable. Any larger string first differs by answering yes on a genuinely unsatisfiable query. Thus the greatest feasible index equals the true index.
+
+For each $\phi_i$ take a clique on the literal occurrences of each clause and join contradictory occurrences. The resulting graph $H_i$ has independence number at most the clause count $m_i$, with equality precisely for feasible $i$. Take $L=\max(1,\max_i m_i)$ and an integer $M\ge2$ larger than all indices by at least one, of polynomial size. Form $J_i$ from $M$ disjoint copies of $H_i$ and $M(L-m_i)+i$ isolated vertices. Then $\alpha(J_i)=ML+i$ for a feasible string and $\alpha(J_i)<ML$ otherwise. Join all $J_i$ on accepting strings into $X$, and those on rejecting strings into $Y$. Include an edgeless graph of order $ML-1$ as a further join part on each side. As the independence number of a join is the larger of its two independence numbers, $\alpha(X)>\alpha(Y)$ holds precisely for acceptance. All the graphs have polynomial order, since the number of answer strings, the clause counts and $M$ are polynomially bounded.
+
+Finally, well-coveredness belongs to coNP because two maximal sets of different sizes witness failure. Intersect this condition with the NP property of having two disjoint maximal independent sets. On well-covered graphs the latter sets are maximum, giving DP membership. Given a four-colorability instance $Q$ and a well-coveredness instance $H$, form
+\[
+ F(Q)\sqcup (H_1\vee H_2).
+\]
+The join of two copies of $H$ always supplies two disjoint maximum sets and is well-covered exactly when $H$ is. Both maximality and optimality decompose over disjoint unions. The construction therefore requires precisely the conjunction of the two input conditions. Four-colorability is NP-complete and well-coveredness is coNP-complete \cite{ss}. Reducing the two factors of any DP language separately proves hardness.
+\end{proof}
+
+\section{A Perfect Graph without the Required Odd Cycle}
+Write $\alpha_2$ for the largest order of an induced bipartite subgraph and $\theta_2$ for the minimum of $\sum_C\min(2,|C|)$ over clique partitions. A graph is 2-perfect when these quantities agree in every induced subgraph. Call an edge of a cycle winged if it has a common neighbor outside the cycle. Different edges may use the same outside vertex.
+
+\begin{theorem}
+There is a perfect graph which is not 2-perfect and has no odd cycle with every edge winged and with no crossing pair of chords.
+\end{theorem}
+\begin{proof}
+For the question of Berge \cite{berge}, take the cycle $012340$ and add chords $02,13$. Add five independent vertices $w_i$ adjacent precisely to $i,i+1$ modulo five. The core has a triangle and the proper coloring $(0,1,2,0,1)$. All graphs on at most four vertices are perfect, so the core is perfect. Each added vertex is simplicial. In every induced subgraph containing such a vertex, optimally color the rest. Either a color is free on its neighborhood or the neighborhood clique together with the vertex forces the extra color. This proves preservation of perfection.
+
+The clique number is three. Each triangle uses at least two core vertices, and $01w_0,23w_2$ are disjoint triangles. Thus $\theta_2=10-2=8$. A vertex hits at most two of the five triangles $i(i+1)w_i$. At least three deletions are needed for bipartiteness, while deleting $0,2,4$ leaves a forest. Hence $\alpha_2=7$.
+
+A cycle through $w_i$ contains both its neighbors, leaving no outside common neighbor on either incident edge. In the core the only triangles are $012,123$. Each contains a chord whose only common neighbor lies inside that triangle. A core five-cycle using a chord also lacks a wing on that chord. The sole remaining five-cycle has the crossing chords $02,13$.
+\end{proof}
+
+\section{A Bipartite Obstruction to Star Perfection}
+A star partition allows singleton vertices and edges. Write $\theta_\star$ for the minimum number of its parts and $\alpha_\star$ for the maximum size of a set no two of whose vertices lie in a common star. Star perfection requires equality on every induced subgraph. We distinguish stars required to be induced from those permitted to be arbitrary subgraphs. The two conventions agree on triangle-free graphs. There $\theta_\star$ is the domination number, by choosing a center in each part or assigning every noncenter to an adjacent dominating vertex. Also $\alpha_\star$ is the maximum size of a set at pairwise distances at least three.
+
+\begin{theorem}
+For each $k\geq3$, there is a bipartite unicyclic graph $G_k$ of girth $2k$ with
+\[
+ \theta_\star(G_k)=k+\left\lceil\frac{k}{2}\right\rceil,\qquad
+ \alpha_\star(G_k)=k+\left\lfloor\frac{k}{2}\right\rfloor
+\]
+under either convention.
+\end{theorem}
+\begin{proof}
+Take the cycle $x_0y_0x_1y_1\ldots x_{k-1}y_{k-1}x_0$ and attach a path $x_ia_ib_i$ at each $x_i$. Every dominating set meets $\{a_i,b_i\}$ for each $i$. None of these vertices dominates any $y_j$, and a vertex on the cycle dominates at most two of the $y_j$. Thus at least $\lceil\frac{k}{2}\rceil$ more vertices are necessary. All $a_i$ together with the $x_i$ of even index form a dominating set of the required size.
+
+A set of vertices at pairwise distances at least three meets each $\{x_i,a_i,b_i\}$ at most once. It also contains no two cyclically consecutive $y_i$, so it contains at most $\lfloor\frac{k}{2}\rfloor$ of them. Taking all $b_i$ and the $y_{2j}$ with $0\leq j<\lfloor\frac{k}{2}\rfloor$ gives equality.
+\end{proof}
+
+For $k\equiv3\pmod6$ the two parameters differ by one, although the only cycle has length divisible by six. In particular, $G_3$ has $\theta_\star=5$ and $\alpha_\star=4$. This contradicts sufficiency of excluding triangles and cycles of lengths $1,2$ modulo three for the induced version \cite{rg,ac}. It also avoids every additional forbidden graph built on an odd clique of size at least three in the non-induced conjecture as restated in \cite[Conjecture 1.2]{ac}. 
+
+For every $k\equiv3\pmod6$, the graph $G_k$ also satisfies the hereditary product condition. In the square of $G_k$, color the cycle periodically $0,1,2$, give each $a_i$ color 3 and give $b_i$ a color from $0,1,2$ different from that of $x_i$. Deleting vertices cannot shorten distances, so each induced subgraph $D$ of maximum degree three inherits a four-coloring of its square. When $\Delta(D)=2$, each component is a path or the original $2k$-cycle. Their squares admit periodic three-colorings since $3\mid 2k$. Smaller degrees are immediate. The largest induced star has $\Delta(D)+1$ vertices, forming a clique in the square. Hence for every nonempty $D$ its square has chromatic number $\Delta(D)+1$ and $\alpha_\star(D)(\Delta(D)+1)\ge |V(D)|$. Indeed, a largest color class in the square gives at least $\lceil |V(D)|/(\Delta(D)+1)\rceil$ vertices at pairwise distances at least three in $D$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{dlm} Z. Deniz, V. E. Levit and E. Mandrescu, On graphs admitting two disjoint maximum independent sets, \href{https://arxiv.org/pdf/1807.06914v1}{v1} and \href{https://arxiv.org/pdf/1807.06914v2}{v2}, Conjecture 6.3. See also the \href{https://doi.org/10.26493/2590-9770.1563.5f6}{journal version}.
+\bibitem{ss} R. S. Sankaranarayana and L. K. Stewart, \href{https://doi.org/10.1002/net.3230220304}{Complexity results for well-covered graphs}, Networks \textbf{22} (1992).
+\bibitem{berge} C. Berge, \href{https://korandi.org/docs/misc/setsgraphsnumbers/setsgraphsnumbers03.pdf}{The $q$-perfect graphs. Part I. The case $q=2$}, Sets, Graphs and Numbers (1992), 67--75.
+\bibitem{rg} G. Ravindra et al., \href{https://doi.org/10.1080/09728600.2024.2329927}{A characterization of star-perfect graphs} (2024).
+\bibitem{ac} Alex and Caccetta, \href{https://doi.org/10.1186/s13660-026-03451-6}{On the validity of Lov\'asz's inequality for induced star-perfect graphs} (2026).
+\end{thebibliography}
+
+\end{document}

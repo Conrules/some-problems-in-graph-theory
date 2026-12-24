@@ -1,0 +1,106 @@
+
+[kempe1997/check.py]
+(2, 0, 1, 2, 1) [{3}, {3}, {0, 3}] no extension
+(2, 0, 3, 2, 3) [{1}, {1}, {0, 1}] no extension
+(2, 3, 1, 2, 1) [{0}, {0}, {0, 3}] no extension
+(2, 3, 1, 2, 3) [{0, 1}, {0}, {0, 1}] no extension
+(2, 3, 1, 3, 1) [{0}, {0, 2}, {0, 2}] no extension
+(3, 0, 1, 3, 1) [{2}, {2}, {0, 2}] no extension
+triangulated sphere verified; ordinary 4-colouring exists: {'o': 3, 'a0': 0, 'a1': 1, 'a2': 2, 'b0': 3, 'b1': 0, 'b2': 3, 'b3': 2, 'b4': 1, 'c0': 2, 'c1': 1, 'c2': 0}
+
+[youngs1991_cover/verify.py]
+n 3 MTF 1 non3 0
+n 4 MTF 2 non3 0
+n 5 MTF 3 non3 0
+n 6 MTF 4 non3 0
+n 7 MTF 6 non3 0
+n 8 MTF 10 non3 0
+n 9 MTF 16 non3 0
+n 10 MTF 31 non3 0
+n 11 MTF 61 non3 1
+J?a@N@{Euc? 20 cover? False nodes 69 cycles 337
+n 12 MTF 147 non3 5
+K?_C@F_]_rYG 20 cover? False nodes 69 cycles 337
+KCA?]@G^@f[O 22 cover? False nodes 165 cycles 529
+K?a@N?[\?uYO 22 cover? False nodes 145 cycles 640
+n13 upper witness LhEIHEPQHGaPaP orientation checked
+Upper bound arcs: [(0, 1), (0, 5), (0, 8), (0, 12), (1, 2), (1, 6), (1, 9), (2, 3), (2, 7), (2, 10), (4, 3), (8, 3), (3, 11), (4, 5), (4, 9), (4, 12), (5, 6), (5, 10), (6, 7), (6, 11), (8, 7), (12, 7), (8, 9), (9, 10), (10, 11), (12, 11)]
+
+[partitionable2000/check_min.py]
+PASS: 10-vertex counterexample, 3 deletion orbits, both automorphisms
+
+[partitionable2000/verify.py]
+PASS: all 13 deletions, induced P4, nine outside profiles
+
+[broadcast2000/verify.py]
+O6.json 1 1 2
+O6.json 2 2 4
+O6.json 3 4 8
+O6.json 4 8 16
+O6.json 5 16 32
+O6.json 6 32 64
+O6.json 7 62 126
+O6.json 8 121 247
+O6.json 9 215 462
+EXACT O6.json 462 9
+O7.json 1 1 2
+O7.json 2 2 4
+O7.json 3 4 8
+O7.json 4 8 16
+O7.json 5 16 32
+O7.json 6 32 64
+O7.json 7 64 128
+O7.json 8 126 254
+O7.json 9 248 502
+O7.json 10 484 986
+O7.json 11 730 1716
+EXACT O7.json 1716 11
+
+[jiang_kim_west2003/verify.py]
+all eligible labelled inputs 1 1 PASS
+all eligible labelled inputs 2 1 PASS
+all eligible labelled inputs 3 4 PASS
+all eligible labelled inputs 4 35 PASS
+all eligible labelled inputs 5 541 PASS
+all eligible labelled inputs 6 13362 PASS
+random eligible inputs 7 287 PASS
+random eligible inputs 8 177 PASS
+random eligible inputs 10 87 PASS
+random eligible inputs 12 47 PASS
+
+[gropp1999_pg23/verify.py]
+9 lines exact incidences verified; 286 omitted-three cases: Counter({(3, 6, 4): 234, (0, 9, 3): 52})
+
+[rowlinson1999_witt/verify.py]
+Type invariants [(30, (12, 12)), (24, (7, 7, 10)), (18, (8, 8, 8)), (12, (6, 6, 6, 6)), (66, (24,)), (6, (4, 4, 4, 4, 4, 4)), (42, (8, 8, 8)), (42, (8, 16)), (0, (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1))]
+code 1 (octads,upper bound): coordinate count {(213, 106): 24}
+code 2 (octads,upper bound): coordinate count {(221, 110): 24}
+code 3 (octads,upper bound): coordinate count {(229, 115): 24}
+code 4 (octads,upper bound): coordinate count {(237, 118): 24}
+code 5 (octads,upper bound): coordinate count {(165, 82): 24}
+code 6 (octads,upper bound): coordinate count {(245, 125): 24}
+code 7 (octads,upper bound): coordinate count {(197, 99): 24}
+code 8 (octads,upper bound): coordinate count {(197, 99): 8, (197, 98): 16}
+Golay: 759 octads, any two intersect <=4; 5-design by counting
+Witness 125: all 7750 pairs intersect in 1 or 3 on {1,...,23}; span full code dimension 12; only 245 candidate blocks, below required 253.
+PASS: threshold 126 using the nine Type II length-24 code classification.
+
+[martin1997_soicher/geom.py]
+4096 77 672
+line diff span 512 line span 1024 all M span 2048
+dual? True
+dual from differences all M 1024 True
+line profiles Counter({((1, 5), (3, 15), (5, 1)): 672})
+hexad profiles Counter({((1, 6), (3, 40), (5, 10)): 672})
+outside hyperovals + external lines 672 True
+overlap-vs-adjacency {8: Counter({43: 13440}), 7: Counter({39: 35280, 43: 11760}), 6: Counter({39: 60480, 35: 12096}), 5: Counter({39: 50400, 35: 10080}), 4: Counter({39: 20160, 43: 6720}), 3: Counter({43: 5040})}
+
+[martin1997_soicher/verify.py]
+exact spectrum [(110, 1), (26, 55), (2, 385), (-10, 231)]
+rank W1 mod 101 =56; rowspace E0+E1 exactly
+rank W2 mod 101 =441; rowspace E0+E1+E2 exactly
+PASS: Q-poset ranks (1,77,2310,672), row masses (672,480,336,1).
+PASS stronger Q-poset ranks (1,56,441,672): full row ranks, all rank1–rank3 flags covered by chosen rank2.
+
+[grid]
+PASS: 2499 grids and all preceding checks.

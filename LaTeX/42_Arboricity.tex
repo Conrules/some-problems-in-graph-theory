@@ -1,0 +1,192 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Arboricity and Thickness of Dense Graphs}{Arboricity and Thickness of Dense Graphs}
+
+\paperabstract{We prove that every simple graph $G$ of order $n$ has thickness at most $\frac{1}{2}a(G)+o(n)$, uniformly in $G$, where $a(G)$ denotes its arboricity. Hence the ratio of arboricity to thickness is at least $2-o(1)$ when $\delta(G)\geq cn$ for fixed $c>0$. This is sharp for $c\leq\frac{1}{2}$. For every fixed $\frac{1}{2}\leq c<1$ we construct graphs with minimum degree at least $cn$ and ratio at most $4c+o(1)$. The constructions give negative answers to two questions of West.}{arboricity, thickness, planar decomposition, dense graph}
+
+\section{Introduction}
+For a finite simple graph $G$ of order $n$, let $a(G)$ denote the minimum number of forests covering its edges, and $\theta(G)$ the minimum number of planar graphs covering its edges. The latter parameter is ordinary graph thickness. Both covers can be taken as partitions by assigning each edge to one member containing it. For $E(G)\ne\varnothing$ write $r(G)=a(G)/\theta(G)$.
+
+West~\cite{W} asked how a lower bound on $\delta(G)/n$ constrains $r(G)$. We first disprove the two proposed inequalities. We then show that at the first threshold the proposed constant is asymptotically sharp.
+
+\begin{proposition}\label{negative}
+Neither of the following implications holds uniformly as $n$ tends to infinity:
+\[
+ \delta(G)\ge n/2 \ \Longrightarrow\ r(G)\ge 2-o(n^{-1}),\qquad
+ \delta(G)\ge 2n/3 \ \Longrightarrow\ r(G)\ge 3-o(n^{-1}).
+\]
+More generally, for each fixed $\frac{1}{2}\leq c<1$ there exist graphs of arbitrarily large order with $\delta(G)\geq cn$ and $r(G)\leq4c+o(1)$.
+\end{proposition}
+
+\begin{proof}
+We use the Nash-Williams formula \cite{NW}
+\begin{equation}\label{nw}
+ a(G)=\max_{\substack{H\subseteq G\\|V(H)|\ge2}}
+ \left\lceil\frac{|E(H)|}{|V(H)|-1}\right\rceil
+\end{equation}
+and the bound $2v-4$ on the number of edges of a simple bipartite planar graph of order $v\ge3$. In particular, restricting every planar layer to a copy of $K_{p,p}$ gives $\theta(G)\ge\lceil p^2/(4p-4)\rceil$ for $p\ge2$.
+
+We use a common construction. For integers $p\geq2$ and $0\leq h<p/2$ with $p$ even, start with $K_{p,p}$. On each side index the vertices by $\mathbb Z_p$ and join vertices whose difference is $\pm1,\ldots,\pm h$. Write $d=p+2h$. The resulting graph $G$ is $d$-regular of order $2p$, and
+\[
+ a(G)=\frac{d}{2}+1,\qquad
+ \theta(G)\geq\left\lceil\frac{p^2}{4p-4}\right\rceil.
+\]
+Indeed, the $pd$ edges of $G$ give $a(G)>d/2$ by~\eqref{nw}. For every subgraph on $v\geq2$ vertices, the quotient in~\eqref{nw} is at most $\min\{\frac{v}{2},\frac{dv}{2(v-1)}\}$. For $v\leq d+2$ the first bound is at most $\frac{d}{2}+1$, and for $v>d+2$ the second bound is smaller than $\frac{d}{2}+1$. The thickness bound follows by keeping only the edges of the original $K_{p,p}$.
+
+For $p=4s$ and $h=0$ we have $\delta(G)=n/2$ and
+\[
+ r(G)\leq\frac{2s+1}{s+1}=2-\frac{1}{s+1}.
+\]
+Thus $n(2-r(G))\geq8s/(s+1)$, which excludes an error of $o(n^{-1})$.
+
+For fixed $\frac{1}{2}\leq c<1$ take $h=\lceil(c-\frac{1}{2})p\rceil$. For all sufficiently large even $p$ we have $h<p/2$, and $cn\leq d<cn+2$. Consequently
+\[
+ r(G)\leq\left(\frac{d}{2}+1\right)\frac{4p-4}{p^2}=4c+O(p^{-1}).
+\]
+For $c=\frac{2}{3}$ this upper bound tends to $\frac{8}{3}$, disproving even the bound $3-o(1)$.
+\end{proof}
+
+\section{A Uniform Upper Bound on Thickness}
+\begin{theorem}\label{main}
+For every $\eta>0$ there exists $N$ such that every simple graph $G$ on $n\ge N$ vertices satisfies
+\[
+ \theta(G)\le \frac12 a(G)+\eta n.
+\]
+\end{theorem}
+
+The main point is to keep track of how often a vertex occurs in the small planar subgraphs we pack. Its occurrences on the larger side of a biclique can be charged to pairs of incoming edges. Occurrences on the smaller side cost many outgoing edges each. We shall use the first bound on indegrees to control the number of copies at a vertex and the second to make the contribution of its outgoing edges arbitrarily small compared with $n$.
+
+\begin{lemma}\label{packing}
+Fix $t\ge3$. In any orientation of a simple $n$-vertex graph one can pack edge-disjoint copies of $K_{2,t}$ with all arcs directed from the two sources to the $t$ targets, leaving $o_t(n^2)$ arcs uncovered. Any two vertices occur together in at most $\lceil\sqrt n\rceil$ selected copies.
+\end{lemma}
+\begin{proof}
+Let $L=\lceil\sqrt n\rceil$. Repeatedly select a directed copy in the remaining arcs and remove its $2t$ arcs, requiring each pair of its vertices to have occurred together fewer than $L$ times previously. Stop when no such copy remains. A pair occurring $L$ times will be called saturated. At most $n(n-1)/(4t)$ copies are chosen, each contributing $\binom{t+2}{2}$ pair incidences. Thus only $O_t(n^{3/2})$ pairs are saturated.
+
+Suppose that at least $\epsilon n^2$ arcs remain for some fixed $\epsilon>0$. For an unordered pair $\{u,v\}$ write $c_{uv}$ for the number of common out-neighbors in the remaining digraph. With remaining indegrees $d^-(w)$, convexity gives
+\[
+ \sum_{u<v}c_{uv}=\sum_w\binom{d^-(w)}2
+ \ge \frac12(\epsilon^2 n^3-n^2).
+\]
+Since $c_{uv}\le n$, at least $\Omega_\epsilon(n^2)$ pairs have $c_{uv}\ge\epsilon^2 n/4$ for sufficiently large $n$. Each such pair supplies $\binom{c_{uv}}{t}$ directed copies, with no source among the targets because there are no loops. In total there are $\Omega_{\epsilon,t}(n^{t+2})$ copies. Any fixed pair occurs in $O_t(n^t)$ of them by choosing the other $t$ vertices and the source roles. Hence only $O_t(n^{t+3/2})$ copies contain a saturated pair. For sufficiently large $n$ there is an admissible copy, a contradiction. The bound is uniform in the orientation and the sequence of choices.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+Orient each of $a=a(G)$ forests away from a root in each tree component. Each vertex now has indegree at most $a$. Apply \textbf{Lemma~\ref{packing}} for fixed $t$. Form a hypergraph $\mathcal H$ on $V(G)$ with the vertex sets of the chosen copies as hyperedges. Distinct copies have different vertex sets. Indeed, on the same set, different source pairs would force opposite directions on an edge between their two set differences. Equal source pairs would reuse all the same arcs.
+
+A target occurrence consumes two incoming arcs, a source occurrence $t$ outgoing arcs. Thus the maximum degree $D$ and maximum pair codegree $\Delta_2$ satisfy
+\[
+ D\le a/2+(n-1)/t,\qquad \Delta_2\le\lceil\sqrt n\rceil .
+\]
+We use Kahn's list-edge-coloring theorem \cite{K} in its ordinary coloring consequence. For fixed maximum hyperedge size and maximum degree $D\to\infty$, if the maximum pair codegree is $o(D)$, a proper edge coloring exists with at most $(1+o(1))D$ colors. Giving all hyperedges the same list suffices.
+
+When $D\ge n^{3/4}$, $\Delta_2/D=O(n^{-1/4})$ and the rank is $t+2$. Kahn's bound gives at most $D+o_t(n)$ colors since $D=O(n)$. Otherwise greedy edge coloring uses at most $(t+2)D+1=o_t(n)$ colors. Within each color the copies are vertex-disjoint. As $K_{2,t}$ is planar, being $t$ internally disjoint paths of length two with common endpoints, their union forms a planar layer.
+
+Finally let $M=o_t(n^2)$ be the remaining edge count. In any remaining subgraph on $v\ge2$ vertices the density in \eqref{nw} is at most
+\[
+ \min\left\{\frac v2,\frac M{v-1}\right\}\le \sqrt M+1,
+\]
+by separating $v-1\le\sqrt M$ from $v-1>\sqrt M$. Hence $o_t(n)$ forests cover all remaining edges. Altogether
+\[
+ \theta(G)\le a(G)/2+n/t+o_t(n).
+\]
+Choose $t>2/\eta$ first and then take $n$ sufficiently large. The rank stays fixed in the application of Kahn's theorem.
+\end{proof}
+
+\begin{proposition}
+For any fixed $c>0$, graphs with $\delta(G)\ge cn$ satisfy $r(G)\ge2-o(1)$ uniformly. For $0<c\le1/2$ the best asymptotic constant is two.
+\end{proposition}
+\begin{proof}
+Equation \eqref{nw} gives $a(G)\ge cn^2/(2(n-1))$. Dividing \textbf{Theorem~\ref{main}} by $a(G)$ gives $\theta(G)/a(G)\le1/2+o(1)$. The complete bipartite sequence in \textbf{Proposition~\ref{negative}} attains the resulting lower bound asymptotically.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{3}
+\bibitem{K} J. Kahn, \href{https://doi.org/10.1006/jcta.1996.0001}{Asymptotically good list-colorings}, Journal of Combinatorial Theory, Series A \textbf{73} (1996), 1--59.
+\bibitem{NW} C. St. J. A. Nash-Williams, \href{https://doi.org/10.1112/jlms/s1-39.1.12}{Decomposition of finite graphs into forests}, Journal of the London Mathematical Society \textbf{39} (1964), 12.
+\bibitem{W} D. B. West, \href{https://dwest.web.illinois.edu/regs/arbrat.html}{Arboricity ratio}, REGS problem record, 2007, presented in 2008.
+\end{thebibliography}
+
+\end{document}

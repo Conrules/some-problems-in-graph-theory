@@ -1,0 +1,147 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Signing All Rotations of a Permutation}{Signing All Rotations of a Permutation}
+
+\paperabstract{We answer two questions of Sch\"onheim by constructing, for each positive integer $n$, a permutation of $[n]$ such that every cyclic shift admits a signing with no nonempty consecutive sum divisible by $2n+1$. These shifts form the rows of a Latin square. For each $n$ a single signing works for all but at most two shifts. In both exceptional shifts it suffices to reverse the same sign.}{permutation, cyclic shift, signed permutation}
+
+\section{The Two Existence Questions}
+Put $[n]=\{1,\ldots,n\}$. A word has the NZS property if signs can be assigned so that its prefix sums, including zero, are distinct modulo $M=2n+1$. Since a consecutive sum is the difference of two prefix sums, this is equivalent to the absence of a nonempty zero-sum interval. Sch\"onheim~\cite{bcc} asked for a Latin square with NZS rows and for a permutation all of whose cyclic shifts have the property.
+
+\begin{theorem}
+For each positive $n$ there is a permutation of $[n]$ all of whose rotations have the NZS property. Each rotation may use its own signs. Consequently the rotations give a Latin square as in BCC16.24(b).
+\end{theorem}
+
+We use the following observation throughout the proof. Consider a path $P=(0,p_1,\ldots,p_n=T)$ with distinct integer labels in $[0,T]$, $T<M$, whose absolute steps are $1,\ldots,n$. Initially sign the steps by their actual increments. A zero-sum circular segment must wrap across the break, because the labels are distinct modulo $M$. The whole word has sum $T\not\equiv0\pmod M$, so the complementary segment is nonempty and has sum $T$ modulo $M$. An increase of $T$ is possible only over the whole path. Since the absolute difference of two path labels is at most $T<M$, the only remaining possibility is a descent of $M-T$ between two labels in path order.
+
+For $n\equiv2,3\pmod4$, take a graceful cycle on $n+1$ vertices~\cite{rosa}, delete its longest edge and read the path from zero to $T=n+1$. A descent of $n$ would use one of the pairs $\{0,n\},\{1,n+1\}$, impossible by the endpoint order. For $n=1,4,5,8,9$ respectively use the paths
+\[
+\begin{gathered}
+ (0,1),\quad (0,4,2,5,6),\quad (0,5,2,4,3,7),\\
+ (0,8,2,9,4,7,5,6,10),\quad (0,9,2,10,4,8,5,7,6,11).
+\end{gathered}
+\]
+Direct subtraction checks the steps and the absence of the forbidden descent.
+
+\section{Repairing the Two Exceptional Rotations}
+Suppose $n\geq12$ and $n\equiv0,1\pmod4$. Put $m=n+1$ and $q=\lceil m/2\rceil$. To finish the proof, use the nearly graceful cycle of Barrientos~\cite[Theorem~1]{barr} with $v_1=0$ and
+\[
+ v_i=\begin{cases}m+2-i/2&i\text{ even},\\
+ (i+1)/2+\mathbf1_{\{i\geq q\}}& i\geq3\text{ odd}.
+ \end{cases}
+\]
+Its edge differences are $1,\ldots,n,n+2$. Delete $v_1v_2$ and take
+\[
+ P=(0,v_m,v_{m-1},\ldots,v_4=B,v_3=2,v_2=T),\qquad B=n+1,\quad T=n+2.
+\]
+The label one is absent. Of the possible descents of $M-T=n-1$, the endpoint order excludes those involving zero or $T$, so only $B$ to 2 remains. The complementary segment has $n-1$ steps. It is consecutive in a rotation precisely when the step $B\to2$ is first or last. Thus only these two rotations need a change of signs.
+
+Choose the smallest positive $d\equiv n+1\pmod2$ with $3d>n-3$. Then $3d\leq n+3$. Write
+\[
+ k=(n+1-d)/2,\qquad L=k+2,\qquad H=L+d .
+\]
+The step $v_{2k+1}\to v_{2k}$ is $L\to H$, since $n/3\leq k\leq n/2$ and $2k+1\geq q$. Let $X$ consist of the labels through $L$ and $Y$ the labels from $H$ through $B$. The alternating formula gives
+\[
+ X\setminus\{0\}\subseteq[L,B-1],\qquad Y\subseteq[3,L-1]\cup[H,B].
+\]
+Since $L=\frac{n+5-d}{2}$, the inequalities $3d\leq n+3$ and $3d>n-3$ give $d<L$ and $B-2d<L$, respectively. Also $2d\leq\frac{2(n+3)}{3}\leq n-2$ and $2d>L$. The last inequality follows from $5d>n+5$ for $n\geq15$, and from $d=5,4$ for $n=12,13$. Thus $Y-2d$ misses $X$ modulo $M$. Its upper range moves into $[1,L-1]$ and the lower range wraps into $(T,M)$.
+
+In each exceptional rotation reverse the sign of $+d$. A common translation of the prefix sums does not affect distinctness, so we start at $B$ or $2$ according as the step $B\to2$ is first or last. Each time we pass the original break we add $T$ to subsequent path labels. Reversing $+d$ subtracts $2d$ from all subsequent labels. Thus in the two cases the prefixes are, respectively,
+\[
+ \{B,2\}\cup (T+X)\cup (T+Y-2d),\qquad
+ \{2\}\cup (T+X)\cup (T+Y-2d)\cup\{T+2-2d\}.
+\]
+The sets $T+X$ and $T+Y-2d$ are disjoint by the preceding bounds. To check the remaining prefixes we subtract $T$ throughout. For $2$ we have $2-T\equiv B\notin X$ and $B+2d\in(T,M)$, so $B\notin Y-2d$. For $B$ we have $B-T\equiv M-1>T$ and $2d-1\in[L,H-1]$, which misses $Y$. Finally $2-2d\equiv M+2-2d>T$ and $2\notin Y$, while $T+2-2d\ne2$ modulo $M$ since $0<T-2d<M$. Thus both rotations have distinct prefixes. As each symbol occurs once in every position among the rotations, these permutations form a Latin square. \hfill$\qedsymbol$
+
+This answers parts (b) and (c) of BCC16.24. Part (a) asks for a classification of all admissible permutations.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{bcc} J. Sch\"onheim, Subsums of signed permutations, \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf#page=40}{BCC16.24}, 1997.
+\bibitem{rosa} A. Rosa, On certain valuations of the vertices of a graph, \emph{Theory of Graphs, International Symposium, Rome 1966}, 1967, 349--355.
+\bibitem{barr} C. Barrientos, \href{https://combinatorialpress.com/article/ars/Volume%20060/volume-60-paper-6.pdf}{Graceful labelings of cyclic snakes}, \emph{Ars Combin.} \textbf{60} (2001), 85--96.
+\end{thebibliography}
+
+\end{document}

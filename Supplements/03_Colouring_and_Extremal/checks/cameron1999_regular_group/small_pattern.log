@@ -1,0 +1,13 @@
+3 (1, Fraction(4, 3)) (1, Fraction(8, 9)) C2 coefficient 20/9 C3 triangle exponent 2
+4 (2, Fraction(81, 16)) (2, Fraction(243, 64)) C2 coefficient 567/64 C3 triangle exponent 4
+5 (3, Fraction(3072, 125)) (3, Fraction(12288, 625)) C2 coefficient 27648/625 C3 triangle exponent 6
+6 (4, Fraction(15625, 108)) (4, Fraction(78125, 648)) C2 coefficient 171875/648 C3 triangle exponent 8
+7 (5, Fraction(16796160, 16807)) (5, Fraction(100776960, 117649)) C2 coefficient 218350080/117649 C3 triangle exponent 10
+8 (6, Fraction(259416045, 32768)) (6, Fraction(1815912315, 262144)) C2 coefficient 3891240675/262144 C3 triangle exponent 12
+9 (7, Fraction(37580963840, 531441)) (7, Fraction(300647710720, 4782969)) C2 coefficient 638876385280/4782969 C3 triangle exponent 14
+10 (8, Fraction(219667417263, 312500)) (8, Fraction(1977006755367, 3125000)) C2 coefficient 4173680927997/3125000 C3 triangle exponent 16
+11 (9, Fraction(18144000000000000, 2357947691)) (9, Fraction(181440000000000000, 25937424601)) C2 coefficient 381024000000000000/25937424601 C3 triangle exponent 18
+12 (10, Fraction(549224965926175, 5971968)) (10, Fraction(6041474625187925, 71663616)) C2 coefficient 12632174216302025/71663616 C3 triangle exponent 20
+13 (11, Fraction(2135413190237670604800, 1792160394037)) (11, Fraction(25624958282852047257600, 23298085122481)) C2 coefficient 53385329755941765120000/23298085122481 C3 triangle exponent 22
+14 (12, Fraction(263115176974354987425, 15818613944)) (12, Fraction(3420497300666614836525, 221460595216)) C2 coefficient 7104109778307584660475/221460595216 C3 triangle exponent 24
+PASS

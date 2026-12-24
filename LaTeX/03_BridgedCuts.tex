@@ -1,0 +1,164 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Unique Minimum Vertex Cuts in Bridged Graphs}{Unique Minimum Vertex Cuts in Bridged Graphs}
+
+\paperabstract{Jiang, Kim and West asked whether a connected graph with no induced $C_4$ or $C_5$ can occur on the unique minimum cut of a bridged graph. We prove that a nonempty graph $H$ is induced by the unique minimum cut of a connected bridged graph if and only if $H$ is connected and has no induced $C_4$ or $C_5$. For $h=|V(H)|\geq2$, our construction has diameter at most four and order at most $h+(h+1)(3h-4)$. We obtain a second bound in terms of the number of maximal cliques of $H$. Both bounds follow from the same construction using a cover of $V(H)$ by cliques.}{bridged graph, minimum vertex cut, induced subgraph, clique}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. A vertex cut of a connected graph is a set of vertices whose deletion leaves more than one component. A cut is \emph{minimal} if no proper subset is a cut and \emph{minimum} if it has the smallest possible cardinality. A cycle $C$ in $G$ is \emph{isometric} if $d_C(x,y)=d_G(x,y)$ for all $x,y\in V(C)$. A graph is \emph{bridged} if it has no isometric cycle of length at least four.
+
+Jiang, Kim and West~\cite[\S4]{jkw} showed that every connected graph of girth at least six is induced by the unique minimum cut of a connected bridged graph. They asked whether it suffices to exclude induced cycles of lengths four and five. We answer their question affirmatively.
+
+\begin{theorem}\label{main}
+For a nonempty graph $H$ the following are equivalent.
+\begin{enumerate}
+\item $H$ is connected and has no induced $C_4$ or $C_5$.
+\item $H$ is induced by a minimal cut of a connected bridged graph.
+\item $H$ is induced by the unique minimum cut of a connected bridged graph $G$ of diameter at most four.
+\end{enumerate}
+If $H$ has order $h\geq2$ and $m$ maximal cliques, then in \textup{(3)} we may take
+\[
+ |V(G)|\leq h+(h+1)\min\{3h-4,2m\}.
+\]
+Moreover, every cycle $C$ of length at least four in $G$ has two vertices $x,y$ with $d_G(x,y)\leq2$ and $d_G(x,y)<d_C(x,y)$.
+\end{theorem}
+
+Clearly \textup{(3)} implies \textup{(2)}. Jiang, Kim and West~\cite{jkw} showed that every minimal cut of a connected bridged graph induces a connected subgraph. Since any induced cycle of length four or five is isometric, \textup{(2)} implies \textup{(1)}. It remains to prove that \textup{(1)} implies \textup{(3)}.
+
+\section{A Construction Using Cliques}
+
+Throughout this section let $H$ satisfy \textup{(1)}. Add a vertex $w$ adjacent to all of $H$. On the other side of the cut we shall construct a connected graph $F$ disjoint from $H$ and $w$. Join each vertex of $F$ to a nonempty set of vertices of $H$ so that every vertex of $H$ has a neighbor in $F$. Add no edge between $w$ and $F$. Denote the resulting graph by $G_0$.
+
+We call a path of length at most two between two vertices of a cycle a \emph{shortcut} if it is shorter than their distance on the cycle.
+
+\begin{lemma}\label{force}
+If every cycle of length at least four meeting $F$ in $G_0$ has a shortcut, then there is a graph $G$ as in \textup{(3)} of order $h+(h+1)(|V(F)|+1)$ with the shortcut property in \textbf{Theorem~\ref{main}}.
+\end{lemma}
+\begin{proof}
+A cycle of length at least four avoiding $F$ has a chord if it contains $w$ or has length four or five. Otherwise two vertices three steps apart on the cycle are joined by a path of length two through $w$. Also, $G_0$ has diameter at most four since every vertex is within distance two of $w$.
+
+Replace every vertex outside $H$ by a clique of order $h+1$. Join two replacement cliques completely whenever the vertices they replace were adjacent, and give each new vertex all the neighbors in $H$ of the vertex it replaces. Distances between distinct original vertices are realized by lifting shortest paths. Two vertices in one replacement clique are adjacent, so the diameter bound holds.
+
+An induced cycle of length at least four contains at most one vertex of each replacement clique. Indeed, two nonconsecutive vertices in the same clique give a chord. If they are consecutive, the predecessor of the first is adjacent to the second, again giving a chord. Thus an induced cycle projects to a cycle of the same length in $G_0$ and a shortcut lifts. Every cycle with a chord already has a shortcut.
+
+Deleting $V(H)$ separates the clique replacing $w$ from the graph replacing $F$. After any other deletion of at most $h$ vertices, every replacement clique survives. Thus both sides remain connected, and each surviving vertex of $H$ has a neighbor on each side. Since at least one vertex of $H$ survives, the graph is connected.
+\end{proof}
+
+\begin{lemma}\label{cover}
+Let $A_1,\ldots,A_p$ be nonempty cliques covering $V(H)$, and let $T$ be a tree on $[p]=\{1,\ldots,p\}$ such that $A_i\cap A_j\ne\varnothing$ for each $ij\in E(T)$. Let $b$ be the number of edges $ij$ of $T$ for which there is an edge of $H$ between $A_i\setminus A_j$ and $A_j\setminus A_i$. Then we may take $|V(F)|=2p-1+b$ in \textbf{Lemma~\ref{force}}.
+\end{lemma}
+\begin{proof}
+For each $i$ take a vertex $c_i$ adjacent to all vertices of $A_i$ in $H$. For each $ij\in E(T)$ join $c_i$ to $c_j$ by a path with two internal vertices if $ij$ is counted by $b$, and one otherwise. Use distinct new internal vertices for all these paths. Join every internal vertex of the path for $ij$ to precisely $A_i\cap A_j$ in $H$. This gives a subdivision $F$ of $T$ with $p+(p-1)+b$ vertices.
+
+Let $C$ be an induced cycle of length at least four meeting $F$. Since $F$ is a tree, take a maximal subpath of $C$ in $F$. Its two neighbors on $C$ outside $F$ lie in $H$. The subpath cannot consist of a single vertex, since the neighbors in $H$ of any vertex of $F$ form a clique. Neither end can be a subdivision vertex, since each of its neighbors in $H$ is adjacent to the next vertex of the subpath. Thus the subpath contains a whole path from $c_i$ to $c_j$ for an edge $ij$ of $T$.
+
+Suppose first that $|C|\geq6$. If the path has two internal vertices, then $c_i$ and $c_j$ are at distance three on $C$ and have a common neighbor in $A_i\cap A_j$. Otherwise choose $ij$ to be the first edge of the subpath before subdivision. Let $x$ be the vertex of $H$ preceding $c_i$. Then $x\in A_i$ and $d_C(x,c_j)=3$. Since $A_i$ is a clique meeting $A_j$, we have $d_{G_0}(x,c_j)\leq2$.
+
+Suppose now that $|C|\leq5$. Two consecutive edges of $T$ would already contribute at least five vertices of $F$ to $C$, so the subpath consists of the path from $c_i$ to $c_j$. If the preceding and following vertices in $H$ coincide, this vertex belongs to $A_i\cap A_j$ and is adjacent to an internal vertex of the path, a chord. Otherwise there is room only for one subdivision vertex and two adjacent vertices $x,y$ of $H$ closing the cycle. Inducedness forces $x\in A_i\setminus A_j$ and $y\in A_j\setminus A_i$. But then $xy$ forces two subdivision vertices, a contradiction.
+\end{proof}
+
+\section{Proof of \textbf{Theorem~\ref{main}}}
+
+If $h=1$, we may take a path of order three. For $h\geq2$ choose a spanning tree of $H$ and take its $h-1$ edges as the cliques in \textbf{Lemma~\ref{cover}}. Their intersection graph is connected, so take any spanning tree of that graph as $T$. Since $p=h-1$ and $b\leq p-1$, the two lemmas give a graph of order at most $h+(h+1)(3h-4)$.
+
+To obtain the bound in terms of $m$, we show that one can choose $T$ on the maximal cliques with $b=0$.
+
+\begin{lemma}\label{maximal}
+Join two distinct maximal cliques $A,B$ of a connected graph if they meet and there are no edges between $A\setminus B$ and $B\setminus A$. The resulting graph is connected.
+\end{lemma}
+\begin{proof}
+The intersection graph of the maximal cliques is connected, since the edges of any path in the original graph can be covered in order by a sequence of maximal cliques in which consecutive cliques intersect. It suffices to show that any two intersecting maximal cliques $A,B$ lie in one component of the graph in the statement. We use decreasing induction on $|A\cap B|$. If $A,B$ are not joined, choose adjacent vertices $x\in A\setminus B$ and $y\in B\setminus A$. A maximal clique $D$ containing $(A\cap B)\cup\{x,y\}$ meets both $A$ and $B$ in strictly more than $|A\cap B|$ vertices. The assertion follows by applying the induction hypothesis to $A,D$ and $D,B$.
+\end{proof}
+
+Apply \textbf{Lemma~\ref{cover}} with the $m$ maximal cliques and a spanning tree of the graph in \textbf{Lemma~\ref{maximal}}. Then $b=0$ and $|V(F)|=2m-1$. \textbf{Lemma~\ref{force}} gives the bound $h+2m(h+1)$, completing the proof of \textbf{Theorem~\ref{main}}.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{1}
+\bibitem{jkw} T. Jiang, S.-J. Kim and D. B. West, \href{https://doi.org/10.1002/jgt.10110}{Isometric cycles, cutsets, and crowning of bridged graphs}, J. Graph Theory \textbf{43} (2003), 161--170.
+\end{thebibliography}
+
+\end{document}

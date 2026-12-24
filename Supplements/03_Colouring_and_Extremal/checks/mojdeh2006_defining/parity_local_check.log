@@ -1,0 +1,2 @@
+PASS: ordinary interface sign and early-color invariant 1728
+PASS: exceptional normalized even possibilities [('S to root', (1, 0, 3), (0, -1, 1)), ('S to root', (3, 2, 1), (1, -1, 0)), ('Y to S', (1, 0, 3), (2, -1, 1)), ('pin0 root', (2, 3, 0), (-1, 1, 0))]

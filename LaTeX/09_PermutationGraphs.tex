@@ -1,0 +1,198 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\operatorname{Aut}}
+\begin{document}
+
+\paperheading{Counting Permutation Graphs by the Sizes of Their Strong Modules}{Counting Permutation Graphs by the Sizes of Their Strong Modules}
+
+\paperabstract{We prove that the number of labeled permutation graphs on $n$ vertices is $\frac{(n!)^2}{4e}(1-\frac{8}{3n}+O(n^{-2}))$. We also obtain the corresponding asymptotic formula for connected graphs. By weighting each isomorphism class by a nonpositive power of the order of its automorphism group, we treat labeled and unlabeled graphs in a common setting. For exponent $-\theta$, where $\theta\geq0$, the automorphism group is asymptotically a direct product of a Poisson number of copies of the group of order two, with mean $2^{1-\theta}$.}{permutation graph, modular decomposition, enumeration, automorphism}
+
+\section{Introduction}
+A permutation graph is given by two linear orders on the same set. Two vertices are adjacent if their relative order differs between the two orders. Using agreement instead produces the complementary graph, which also admits such a representation. This is the enumeration problem for comparability graphs of two-dimensional orders in Cameron's BCC15.18(c)~\cite{cam}. A single graph can have many representations, and sampling a uniform permutation need not give a uniform graph.
+
+Let $L_n$ count graphs on $[n]$ and $U_n$ count isomorphism classes. A superscript $c$ denotes the connected subclass. The expansion of $U_n$ to all orders was obtained in~\cite{rep}. We recover its first two terms by the same argument that gives the labeled count. The difference between the two counts comes from the automorphisms of the small modules in a typical permutation graph.
+
+\begin{theorem}\label{main}
+As $n\to\infty$,
+\[
+\begin{aligned}
+ L_n&=\frac{(n!)^2}{4e}\left(1-\frac{8}{3n}+O(n^{-2})\right),&
+ U_n&=\frac{n!}{4}\left(1-\frac4n+O(n^{-2})\right),\\
+ L_n^c&=\frac{(n!)^2}{4e}\left(1-\frac{11}{3n}+O(n^{-2})\right),&
+ U_n^c&=\frac{n!}{4}\left(1-\frac5n+O(n^{-2})\right).
+\end{aligned}
+\]
+For a uniform random graph on $[n]$ put $a=1$, and for a uniform random isomorphism class put $a=2$. For every fixed $k\ge0$, the probability that the automorphism group is isomorphic to $(\Z/2\Z)^k$ tends to $e^{-a}a^k/k!$.
+\end{theorem}
+
+For an isomorphism class represented by $G$, put $w_\theta(G)=|\A(G)|^{-\theta}$ for $\theta\geq0$. Let
+\[
+ D_n(\theta)=\frac{1}{n!}\sum_G w_\theta(G),
+\]
+where the sum runs over the isomorphism classes of permutation graphs of order $n$. Define $D_n^c(\theta)$ by restricting the sum to connected graphs. We have $D_n(0)=U_n/n!$ and $D_n(1)=L_n/(n!)^2$, since $G$ has $n!/|\A(G)|$ distinct labelings. The same identities hold for the connected counts. Thus \textbf{Theorem~\ref{main}} follows by taking $\theta=0,1$ in the following result.
+
+\begin{theorem}\label{weights}
+For fixed $\theta\geq0$, put $a=2^{1-\theta}$, $b=a+2\cdot6^{-\theta}$ and $B=e^{a-2}/4$. Then
+\[
+ D_n(\theta)=B\left(1+\frac{b-a-a^2-2}{n}+O(n^{-2})\right),\qquad
+ D_n^c(\theta)=D_n(\theta)-\frac Bn+O(n^{-2}).
+\]
+If we choose an isomorphism class with probability proportional to $w_\theta(G)$, then for each fixed $k\geq0$,
+\[
+ \lim_{n\to\infty}\Pr\bigl(\A(G)\cong(\Z/2\Z)^k\bigr)=e^{-a}\frac{a^k}{k!}.
+\]
+The same limit holds if we restrict the choice to connected graphs.
+\end{theorem}
+
+\section{Prime Quotients and Exceptional Representations}
+A module is a set to which each outside vertex is completely joined or completely nonadjacent. It is strong if it overlaps no module, where overlap means intersection without containment in either direction. We use the canonical decomposition into maximal proper strong modules~\cite{gallai,cp}. Its quotient is prime (no nontrivial module), complete or edgeless. For permutation graphs the strong modules are precisely the strong common intervals of any representing orders~\cite[Proposition~1]{cp}. A common interval is consecutive in both orders. A simple permutation of length at least four, having no nontrivial common interval, thus gives a prime graph. Indeed a complete or edgeless quotient on singleton blocks would force every adjacent pair to be a common interval. Conversely a prime graph has only trivial common intervals, since every common interval is a module.
+
+For a prime permutation graph on $m\ge4$ fixed vertices there are exactly four ordered pairs of representing orders. Orienting edges and nonedges by the first order gives transitive orientations of the graph and its complement. These determine both orders. Gallai's theorem~\cite{gallai} gives two choices for each orientation. Exchanging the orders and reversing both realizes four distinct pairs, since the graph is neither complete nor empty.
+
+\begin{lemma}\label{rigid}
+The number of simple permutations of length $m$ whose graphs have a nonidentity automorphism is at most $\exp(\frac{1}{2}m\log m+O(m))$.
+\end{lemma}
+\begin{proof}
+Write $q$ for the relative permutation and $r(i)=m+1-i$. The four pairs give $q,q^{-1},rqr,rq^{-1}r$. An automorphism acts freely on pairs of orders and preserves their relative permutation. A nontrivial one thus forces $q$ to be fixed by one of the three nonidentity transformations. In the first and third cases $q$ or $qr$ is an involution. Choosing the moved set and then pairing its members gives at most $2^m m^{m/2}$ involutions. In the second case $q$ commutes with $r$ and there are $2^{\lfloor m/2\rfloor}\lfloor m/2\rfloor!$ choices.
+\end{proof}
+
+Fix $\theta\geq0$ and write $D_n=D_n(\theta)$ and $D_n^c=D_n^c(\theta)$. Since each class has at least one permutation representation and weight at most one, a set of $M$ exceptional permutations accounts for at most $M/n!$ in $D_n$.
+
+\begin{lemma}\label{shape}
+Up to an error $O(n^{-2})$ in $D_n$, it suffices to count the following disjoint types.
+\begin{enumerate}[label=(\roman*)]
+\item A rigid prime quotient with singleton and two-vertex children and at most one three-vertex child.
+\item An isolated vertex together with a connected graph on $n-1$ vertices, or the complement of such a union.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A fixed interval of $\ell$ positions has a uniformly distributed set of $\ell$ values. Since there are $n-\ell+1$ choices of an interval in either order, a uniform permutation has an expected $(n-\ell+1)^2/\binom n\ell$ common intervals of length $\ell$. Summing over $4\le\ell\le n-2$ gives $O(n^{-2})$, by separating $\ell=4,n-4,n-3,n-2$ and bounding the remaining denominators below by $\binom n5$. Two disjoint intervals of length three also cost $O(n^{-2})$, since their position and value intervals give $O(n^4)$ choices and matching their six entries costs $O(n^{-6})$. The number of classes admitting such a representation is bounded by the number of exceptional permutations.
+
+A prime root has at least four children, so no child can have size $n-1$. At a union or join root, consecutive whole children in one order are also consecutive in the other, in the same or reverse order. If all children have size at most three, a shortest initial group reaching size four has size at most six and is exceptional for large $n$. Otherwise the only remaining possibility has one child of size $n-1$, giving (ii) by canonicity. For type (i), $m\ge(n-1)/2$ and there are at most exponentially many choices of small decorations per quotient. \textbf{Lemma~\ref{rigid}} and Stirling's formula make the total nonrigid error smaller than any fixed inverse power of $n$ after normalization.
+\end{proof}
+
+\section{The Contribution of the Small Blocks}
+Let $s_m$ be the number of simple permutations. Albert, Atkinson and Klazar~\cite{aak} give
+\[
+ s_m=m! e^{-2}\left(1-\frac4m+O(m^{-2})\right).
+\]
+The number of rigid prime isomorphism classes is $s_m/4$ up to the error of \textbf{Lemma~\ref{rigid}}. Indeed two pairs have the same relative permutation exactly when the rank-preserving map is an isomorphism of the represented graphs. A rigid quotient has distinguishable positions and all automorphisms of an inflation act inside its children. Conversely replacing its positions by arbitrary permutation graphs produces a permutation graph with those canonical children, by substituting orders within each block. Thus the weights of the children multiply. On two vertices there are two classes, each with an automorphism group of order two. On three vertices the complete and empty graphs have automorphism groups of order six, and the other two graphs have automorphism groups of order two. All these graphs are permutation graphs. Hence the total weights on two and three vertices are $a$ and $b$, respectively.
+
+With $k$ pairs and no triple, $m=n-k$. Choosing the $k$ positions gives normalized weight
+\[
+ \frac{e^{-2}}4\frac{a^k}{k!}
+ \frac{(m!)^2}{n!(n-2k)!}\left(1-\frac4m+O(m^{-2})\right).
+\]
+The factorial ratio is $\prod_{j=0}^{k-1}(1-k/(n-j))\le1$. For $k\le\log^2 n$ its logarithm is $-k^2/n+O((1+k)^3/n^2)$, giving the ratio $1-k^2/n+O((1+k)^4/n^2)$. For $k>\log^2 n$, the bound by one on the factorial ratio makes the tail at most a constant times $\sum_{k>\log^2 n}a^k/k!$, which is smaller than any fixed inverse power of $n$ by Stirling's formula. In the short range, replacing $1/m$ by $1/n$ costs $O(k/n^2)$ per term before weighting. All the polynomial error factors are summable against $a^k/k!$. Since $\sum k^2a^k/k!=(a+a^2)e^a$, the total is
+\[
+ B\left(1-\frac{4+a+a^2}{n}+O(n^{-2})\right),\qquad B=\frac{e^{a-2}}4 .
+\]
+
+For one triple and $k$ pairs, $m=n-k-2$ and the choices number $m\binom{m-1}k$. The factor $a^k/k!$ is now multiplied by $b$, and the factorial ratio becomes
+\[
+ \frac{(m!)^2}{n!(n-2k-3)!}
+ =\frac1n\prod_{j=0}^{k}\frac{m-j}{n-1-j}.
+\]
+It is at most $1/n$ and equals $1/n+O((1+k)^2/n^2)$ in the same short range. This contributes $Bb/n+O(n^{-2})$.
+
+\section{Connected Counts and Symmetries}
+A prime quotient is connected and so is its complement. Substitution by nonempty blocks preserves both properties. Each of the two types in \textbf{Lemma~\ref{shape}}(ii) contributes $D_{n-1}^c/n$, since the isolated vertex is uniquely determined and complementation preserves weights. Initially $D_{n-1}^c\le1$, so the preceding calculation gives $D_n^c=B+O(n^{-1})$. Substitution now gives $B/n+O(n^{-2})$ for each type. Only the join contributes to the connected count. We obtain
+\[
+ D_n=B\left(1+\frac{-4-a-a^2+b+2}{n}+O(n^{-2})\right),
+\]
+with the final $2$ replaced by $1$ for $D_n^c$. This proves the two counting formulas in \textbf{Theorem~\ref{weights}}.
+
+Outside a set of probability $O(n^{-1})$ there are only singleton and pair children of a rigid prime quotient. Independent transpositions of the pairs then give the entire group. For fixed $k$ the contribution from $k$ pairs and no triples tends to $\frac{e^{-2}}4\frac{a^k}{k!}$. Dividing by $D_n$ gives the claimed limit, and the limiting probabilities sum to one. The disconnected graphs have total probability $O(n^{-1})$, so conditioning on connectivity does not affect this limit. This proves \textbf{Theorem~\ref{weights}}. In particular, the limiting probability of rigidity is $e^{-1}$ in the labeled model and $e^{-2}$ in the unlabeled model.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{aak} M.~H. Albert, M.~D. Atkinson and M. Klazar, \href{https://arxiv.org/abs/math/0304213}{The enumeration of simple permutations}, \emph{J. Integer Seq.} \textbf{6} (2003), Article 03.4.4.
+\bibitem{cam} P.~J. Cameron, \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/pjcatbcc.html}{Problems at the British Combinatorial Conference}, BCC15.18(c), 1995.
+\bibitem{cp} C. Crespelle and C. Paul, \href{https://webusers.i3s.unice.fr/~ccrespelle/publications/C02_DynPermu.pdf}{Fully dynamic algorithm for recognition and modular decomposition of permutation graphs}, Proposition~1.
+\bibitem{gallai} T. Gallai, Transitiv orientierbare Graphen, \emph{Acta Math. Acad. Sci. Hungar.} \textbf{18} (1967), 25--66.
+\bibitem{rep} Report 153, \href{https://github.com/VladimirReshetnikov/ProveIt/blob/94c980c0da840398294a78096fc78021a4150b37/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a123448-permutation-graphs/README.md}{Unlabeled permutation graphs to all orders (OEIS A123448)}, public unrefereed manuscript, 3 October 2026, Theorem~1.1.
+\end{thebibliography}
+
+\end{document}

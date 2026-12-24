@@ -1,0 +1,252 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Extending Two Independent Edges in Quartic Vertex-Transitive Graphs}{Extending Two Independent Edges in Quartic Vertex-Transitive Graphs}
+
+\paperabstract{We characterize the connected quartic vertex-transitive graphs of even order in which every pair of independent edges lies in a perfect matching. Apart from a local obstruction in a neighborhood, the exceptions are doubled odd cycles and a twelve-vertex graph formed from four triangles. Combined with known results in other valencies, the criterion gives a classification for Cayley graphs. We use the Gallai--Edmonds decomposition and a lemma on minimum edge cuts with prescribed lower bounds on the sizes of both shores.}{perfect matching, extendability, vertex-transitive graph, Cayley graph}
+
+\section{Introduction}
+All graphs are finite and simple unless a quotient is explicitly allowed to have parallel edges. A connected graph of even order at least six is \emph{2-extendable} if each matching of size two extends to a perfect matching. Write $D_g$ for the graph obtained from a $g$-cycle by replacing each vertex by an independent pair and each edge by a complete bipartite graph between its pairs.
+
+Let $T$ be the graph with vertices $A_B$, where $A,B$ are distinct members of a set of four letters. For each letter $A$ the three vertices with first letter $A$ form a triangle. For each pair $A,B$, let $C,D$ be the two remaining letters and add the edges $A_CB_D$ and $A_DB_C$. Thus each pair of triangles is joined by two independent edges.
+
+Plummer~\cite[Problem~8.2]{P} asked for a classification of the 2-extendable Cayley graphs. The following theorem settles the quartic case for the larger class of vertex-transitive graphs.
+
+\begin{theorem}\label{main}
+Let $G$ be a connected quartic vertex-transitive graph of even order at least six. It fails to be 2-extendable if and only if at least one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item Some open neighborhood contains two independent edges.
+\item $G=D_g$ for odd $g\ge5$.
+\item $G=T$.
+\end{enumerate}
+\end{theorem}
+We first verify that each of the three obstructions prevents 2-extendability. In (i), deleting the ends of the two edges isolates the vertex whose neighborhood contains them. In $D_g$ take a perfect matching between two consecutive pairs. The remaining $g-2$ pairs form a bipartite graph whose parts have different sizes, since $g-2$ is odd.
+
+In $T$, fix a letter $D$. For each of the other letters $A,B,C$, take the edge of its triangle avoiding the vertex with subscript $D$. Every neighbor of $A_D,B_D,C_D$ is an end of one of these three edges. Thus a perfect matching containing the first two edges would have to match three vertices to the two ends of the third edge, a contradiction.
+
+The graph $T$ is Cayley. In $\mathbb F_2^2\rtimes C_3$ let a generator $a$ of $C_3$ cycle the nonzero vectors. Use generators $a,a^{-1}$ and two distinct nonzero translations. Right multiplication by $a$ gives triangles indexed by the four vectors. At each fixed cyclic coordinate, translations give a four-cycle omitting one perfect matching of the four indices. The omitted matching changes cyclically through the three possibilities. Labeling each vertex by the block missed at that coordinate gives exactly the crossed edges above.
+
+\begin{corollary}\label{cayley}
+For connected Cayley graphs of even order at least six, the following tests decide 2-extendability.
+\begin{itemize}
+\item A bipartite graph qualifies unless it is a cycle.
+\item A nonbipartite cubic graph qualifies precisely if its girth is at least four and it is neither $\mathbb Z_{4j}(\pm1,2j)$ nor $\mathbb Z_{4j+2}(\pm2,2j+1)$ for $j\ge2$. The arguments denote connection sets.
+\item In degree four use \textbf{Theorem~\ref{main}}. Every nonbipartite graph of degree at least five qualifies.
+\end{itemize}
+\end{corollary}
+The other degrees follow from \cite[Theorems 1.5 and 1.9]{LG} and the 4-factor-criticality theorem of \cite{SZ}. A connected graph of degree two here is an even cycle, where the edges $01,34$ isolate vertex 2. It remains to prove that a graph failing to be 2-extendable has one of the three obstructions in \textbf{Theorem~\ref{main}}. We use a barrier to restrict the number and sizes of its odd components. For triangle-free graphs, the same argument with two different lower bounds on the sizes of cuts will give the required block structure.
+
+\section{Odd Components and Small Edge Cuts}
+For necessity we may assume $G$ nonbipartite by \cite{LG}. Write $d(S)$ for the number of edges leaving $S$ and $e(S)$ for the number inside it. We use two facts about a connected $k$-regular vertex-transitive graph \cite[Theorems 2.1--2.2]{LG}: edge connectivity is $k$, and unless there is a $K_k$, every minimum edge cut isolates a vertex.
+
+\subsection{Cliques and matchings}
+In degrees $k=4,6$, distinct $K_k$'s in a connected $k$-regular vertex-transitive graph other than $K_{k+1}$ are disjoint. Overlap forces $k-1$ shared vertices by degree. These are saturated, and the two exclusive vertices are nonadjacent. Each exclusive vertex lies in only one such clique since it has only one neighbor outside the shared set and this neighbor cannot meet a shared vertex. This contradicts transitivity. Thus the cliques, if present, partition the vertices.
+
+If $G$ contains $K_4$, contract its cliques. The resulting quartic multigraph has edge connectivity at least four by lifting cuts. The external edges before contraction form a matching. Any even subgraph of the quotient lifts to external edges which can be completed inside the cliques by parity. Two prescribed internal edges are immediate. To include two external edges, take cycles through them. If neither contains both, their symmetric difference does. For one internal and one external edge remove the two external edges forbidden by the internal endpoints. The quotient stays bridgeless, so a cycle through the prescribed external edge remains. Complete inside each clique after reserving the prescribed internal edge. Thus we may assume there is no $K_4$.
+
+\subsection{The odd components}
+Let $M$ be the set of ends of two independent edges that do not extend to a perfect matching. By the Gallai--Edmonds theorem applied to $G-M$, let $A$ be the set of neighbors outside the set of vertices missed by some maximum matching of $G-M$. Put $X=M\cup A$. The odd components of $G-X$ are factor-critical. Since $G-M$ has even order and no perfect matching, its deficiency is at least two. Thus $G-X$ has at least $|A|+2=|X|-2$ odd components.
+
+Every connected nonbipartite vertex-transitive graph of even order is bicritical~\cite{LP}. Delete two vertices of $X$ and fix a perfect matching of the remaining graph. Each odd component of $G-X$ must send a matching edge to a different remaining vertex of $X$. Hence there are exactly $|X|-2$ such components. A nonsingleton factor-critical graph has minimum degree at least two, since deleting the neighbor of a leaf would isolate it. It is nonbipartite since deleting a vertex from either part of a bipartition cannot always leave the parts equal in size.
+
+Let $p$ be the number of nonsingleton odd components. The cut of each nonsingleton component has size at least six, since the cuts are even, a cut of size four isolates a vertex and the complement contains $X$. Counting the edges leaving $X$ gives
+\[
+ 4|X|-2e(X)\ \ge\ 4(|X|-2)+2p,\qquad e(X)\ge2.
+\]
+An even component would contribute at least six more edges, whereas $e(X)\geq2$ leaves at most four edges beyond $4(|X|-2)$. Hence all components are odd and $p\leq2$. If $p=2$, both cuts have size six and $e(X)=2$. If $p=1$, the cut has size six or eight, and in the latter case $e(X)=2$.
+
+\subsection{The case of singleton components}
+If $p=0$ there is an independent set of size $n/2-1$, where $n=|G|$. Average its intersection with translates of a shortest odd cycle of length $g$. This gives $(n/2-1)g/n\le(g-1)/2$, hence $n\le2g$. For $g=3$ this gives $K_{2,2,2}$ and obstruction (i).
+
+For $g\ge5$ the cycle is chordless. Two neighbors of an outside vertex on it must have even intervening arc of length two, else the odd arc and the two external edges shorten the odd cycle. No three points have this pairwise property. Counting the $2g$ outgoing edges gives $n=2g$ and every outside vertex has two cycle neighbors. Write the cycle as $(c_i)$ and call a vertex of type $i$ one adjacent to $c_{i-1},c_{i+1}$. The counts satisfy $t_{i-1}+t_{i+1}=2$, hence $t_i=1$ by oddness.
+
+If two outside vertices are adjacent, joining their cycle neighbors in the same direction gives a three-edge path. The odd arc between these neighbors has length at most three, since its complementary even arc closes an odd cycle. The indices therefore differ by $\pm1$ or $\pm3$. In the latter case choose the opposite outward neighbors to obtain an odd arc of length five, or a triangle if $g=5$. Both are impossible. Thus $G=D_g$. We may also exclude any pair of vertices with identical open neighborhoods: the common class size divides four by transitivity and the class quotient is a cycle or a single edge. Nonbipartiteness leaves only doubled odd cycles, with the doubled triangle already treated.
+
+\section{Graphs with Triangles}
+Assume $p\ge1$ and exclude (i). Each neighborhood induces a triangle-free graph of matching number at most one. If it has edges it is one edge, a two-edge path, or a three-edge star, with isolated vertices understood. In the path case every vertex lies on exactly two triangles sharing a unique edge. Such shared edges form a matching. The third vertex of either triangle would have its own shared edge in that triangle, impossible. In the star case the center and the original vertex have the same closed neighborhood. These classes are pairs since the star center is unique. The other three neighbors would have to be a union of pairs. Hence each vertex lies in exactly one triangle.
+
+Contract these triangle blocks. Edges between two blocks form a matching, else there is an extra triangle. A block stabilizer acts transitively on its three vertices. Thus if $n_r$ neighbors have multiplicity $r$, then $3\mid r n_r$ by counting incidences at each vertex. The possible multisets of multiplicities are
+\[
+ (3,3),\qquad(3,1,1,1),\qquad(2,2,2),\qquad(1,1,1,1,1,1).
+\]
+We call multiplicity three heavy and multiplicity one light. In the mixed case every vertex has one external edge of each kind.
+
+\paragraph{Two useful quotient facts.}
+For multiplicity two throughout, each triangle vertex misses exactly one neighboring block, and each neighbor is missed once. Thus the underlying cubic graph is arc-transitive. A cubic edge-transitive graph containing a triangle is $K_4$: the common number of triangles per edge is positive, at most two and even by counting at a vertex. In the $K_4$ case name each vertex by the neighbor it misses. On an interface $AB$ the edges match the two remaining subscripts either equally or crosswise. This property is invariant under renaming and uniform by edge transitivity of the induced action. Equal subscripts give extra triangles on choosing the omitted fourth letter. Thus the graph is $T$.
+
+For a simple six-regular quotient with transitive action on each block's vertices, every six-cut isolates a block. Otherwise there is a $K_6$ by the minimum-cut theorem. The complete quotient $K_7$ has only trivial six-cuts. In all other cases the clique partition above would single out the unique external neighbor of each quotient vertex, fixing its corresponding attachment vertex inside the original block. This violates block-stabilizer transitivity. The same argument applies to the six-vertex blocks used later.
+
+\paragraph{One nonsingleton odd component.}
+Let $b,c,d$ count triangle blocks containing respectively one, two and three vertices of $X$. A singleton of $G-X$ requires two other vertices of its block in $X$. Thus
+\[
+ b+2c+3d-2-p\le c,\quad e(X)\ge c+3d.
+\]
+For $p=1$ this gives $d=0$, $b+c\le3$, $c\ge1$, since $|X|\ge4$. If $c=1$ then $b=2$ and the singleton must meet both outside vertices of $X$. Neither can meet the other or either internal vertex of $X$ without creating an additional triangle. This contradicts the prescribed two edges. If $c=2,b=0$, the single singleton would require two neighbors in one other block, impossible.
+
+If $c=2,b=1$, both two-vertex blocks have a singleton. Each singleton meets one vertex of $X$ in the other such block and the unique vertex of $X$ in the third block. Thus the three blocks form a quotient triangle with a multiple interface between the first two. If $c=3,b=0$, the three singletons each meet a vertex of $X$ in both other blocks, so all three interfaces are multiple. A simple quotient is excluded. For $(3,3)$ the quotient cycle would have three blocks, giving odd order. For $(3,1,1,1)$ the heavy interfaces form a matching, and in the first configuration the third block's specified vertex would need two light edges. This leaves the double interfaces, already yielding $T$.
+
+\paragraph{Two nonsingleton odd components.}
+Now $p=2$, $e(X)=2$, $d=0$, $c\le2$ and $b+c\le4$. Write $H_1,H_2$ for the two components of cut six. Round each $H_i$ to a union $U_i$ of whole triangles by adding a missing vertex when two vertices belong to $H_i$, and removing a lone vertex when just one belongs. Call the added vertices holes and the removed ones minorities. A hole belongs to $X$. Neither external neighbor of a hole belongs to $H_i$, since adding just this hole would otherwise lower the cut to at most four while both sides still contain at least two vertices. A minority has both external neighbors in $H_i$ by minimum degree.
+
+Thus no hole being added is adjacent to a minority being removed for this component. Each single move leaves the cut unchanged, and simultaneous moves of the same kind reduce it by two for each edge between moved vertices. Both $U_i$ are nonempty, since each $H_i$ could otherwise contain only minorities, of which there are at most $c\le2$. They are disjoint. Each rounded cut is therefore at least six, hence exactly six. In particular no two holes in one $U_i$ are adjacent and both external neighbors of each hole lie outside that $U_i$.
+
+The remainder $R$ consists of $c$ blocks, each with two vertices of $X$ and a singleton or minority. By subtracting $d(R)$ from $d(U_1)+d(U_2)$ and dividing by two, the number of edges between $U_1$ and $U_2$ is six if $c=0$, three if $c=1$, and the multiplicity $r$ between the remaining blocks if $c=2$.
+
+For a simple quotient each $U_i$ is one block by the quotient cut fact, impossible with at most four blocks in total. For the all-double quotient we may exclude $K_4$ since it gives $T$. Its simple cubic graph is then triangle-free, so every three-cut isolates one vertex. Again both regions would be single blocks, requiring a cubic triangle-free graph on at most four vertices.
+
+Consider $(3,3)$ and $(3,1,1,1)$. If $c=0$ then $b=4$. The eight external incidences of holes account for all six crossing edges since exactly the two edges inside $X$ count twice. If $c=1$ then $b=2$ or $3$. The second prescribed edge must join two holes, since the first uses both vertices of $X$ in the remaining block. When $b=2$ its third vertex is a minority and meets no hole. When $b=3$ it is a singleton and meets two holes. In either case four hole incidences cross between the regions, counting one crossing edge twice, so every crossing edge meets a hole. A heavy interface cannot cross: it is a matching of size three with at most one hole in each end block. This excludes $(3,3)$. In the mixed case each hole needs a heavy edge leaving its region, but the at most one remaining block has just one heavy neighbor, incident with at most one hole. This is impossible.
+
+Thus $c=2$. A heavy interface between the remaining blocks would join two of their four vertices of $X$, exceeding the budget. Consequently $r\le1$ and there is no heavy interface across the two regions. In the $(3,3)$ case the remaining blocks are nonadjacent on the quotient cycle. The regions are the two intervening intervals since each has cut six. There are exactly $b$ singletons. If $b=0$, each minority would have neighbors in different regions. If $b=1$, the sole hole needs two external neighbors among the singletons, since it cannot meet another vertex of $X$ or a minority, and there are no edges between the regions. If $b=2$, each hole needs both singletons as neighbors. This requires an interval of one block for each hole. Both components then have order two, impossible.
+
+In the mixed case let $b_i$ denote holes in $U_i$ and $c_i$ minorities belonging to $H_i$. Heavy interfaces form a perfect matching on blocks. The number of blocks in $U_i$ has the parity of the number of heavy interfaces from it to $R$. Each minority in $H_i$ forces its block's heavy interface to $U_i$. Each remaining singleton uses its heavy edge to a hole, and conversely every hole must use its heavy edge to a singleton because neither a vertex of $X$ nor a minority is available. Thus the number of such interfaces is $b_i+c_i$. We obtain
+\[
+ |H_i|=|U_i|-b_i+c_i\equiv (b_i+c_i)-b_i+c_i=0\pmod2,
+\]
+a contradiction. This completes the triangle case.
+
+\section{Triangle-free Graphs with a Six-cut}
+We use one observation about minimum cuts subject to a lower bound on the sizes of their shores. For a set $P$ of vertices, the two shores of its cut are $P$ and $V(G)\setminus P$.
+
+\begin{lemma}\label{shore}
+Let $G$ be vertex-transitive, and let $\lambda$ be the minimum size of a cut with both shores of order at least $h$. Let $s$ be the smallest order of a shore of such a cut of size $\lambda$. If $P,Q$ are two distinct such shores of order $s$ which intersect, then
+$|P\cap Q|<h$ and $|P\setminus Q|<h$. In particular, if $s\geq2h-1$, the images of $P$ under automorphisms partition $V(G)$ and $s$ divides $\lambda$.
+\end{lemma}
+\begin{proof}
+We have $2s\leq |V(G)|$, so the complement of $P\cup Q$ has at least $|P\cap Q|$ vertices. Counting edges gives
+\[
+ d(P\cap Q)+d(P\cup Q)\leq d(P)+d(Q),\qquad
+ d(P\setminus Q)+d(Q\setminus P)\leq d(P)+d(Q).
+\]
+If $|P\cap Q|\geq h$, both terms in the first sum are at least $\lambda$, forcing equality and contradicting the minimality of $s$. If $|P\setminus Q|\geq h$, the second sum gives the same contradiction, since the two differences have equal size. Hence intersecting distinct shores require $s\leq 2h-2$. Otherwise transitivity gives a partition. Any automorphism sending a vertex of $P$ to another vertex of $P$ preserves $P$. Thus each vertex of $P$ has the same number of neighbors outside it, proving $s\mid\lambda$.
+\end{proof}
+
+Suppose that a cut of size six has both shores of order at least three. Apply \textbf{Lemma~\ref{shore}} with $h=3$ and $\lambda=6$. A smallest shore of order $s$ induces $2s-3$ edges. Mantel's theorem excludes $s=3,4,5$, so $s\geq6$. Since $s\mid6$, equality holds. Equality in Mantel's theorem now gives a partition into copies of $K_{3,3}$ with one external edge at each vertex.
+
+Let $H$ be a nonsingleton odd component of $G-X$. A partially occupied block contributes at least three internal cut edges. For occupancies $1,2,3,4,5$ the respective lower bounds are $3,4,5,4,3$ by the bipartition. Occupancy one is impossible by minimum degree. If $d(H)=6$, two partial blocks would both have occupancy five, contrary to oddness. With one partial block, occupancy three or five is necessary. Removing the three vertices or adding the missing vertex reduces the cut by at least two, since each moved vertex has only one external edge. Both resulting shores contain whole blocks: for removal $H$ cannot lie entirely in one bipartite block, and for addition $|X|\ge4$ ensures a block remains outside. This contradicts the minimum-cut theorem.
+
+It follows that $p=1$, $d(H)=8$ and $G-H$ consists of $X$ and isolated components $Y$ of $G-X$, with $G[X]$ just two independent edges and isolated vertices. Two partial blocks would have occupancies five and either two or four. With two, the occupied pair must be adjacent by minimum degree, leaving a $K_{2,2}$ all in $X$, impossible. With four, completing both blocks removes at least seven internal cut edges at a cost of at most three external edges, leaving a cut of size at most four between nonempty whole-block regions. For a single partial block of occupancy three the induced triple has no isolated vertex, so its complement is a three-vertex path all in $X$, impossible.
+
+Only a single partial block with five vertices remains. Add the missing vertex $v$. The cut becomes six, since a smaller cut is impossible. Thus its external neighbor is outside. Of the eight original cut edges, three enter $v$ and five enter intact outside blocks at vertices of $X$. Each outside block has exactly one part in $X$ and the other in $Y$, since $Y$ is independent and an extra vertex of $X$ would create three internal edges of $X$.
+
+In the quotient all interfaces have a common multiplicity $r\mid6$ by transitivity on the six external endpoints of each block. The simple quotient is arc-transitive. For $r=1$ use the simple six-regular quotient argument above. For $r=2$ its underlying cubic graph is triangle-free or $K_4$, so every three-cut isolates a vertex. For $r=6$ there are just two blocks. In all these cases the rounded six-cut has a single block on one side. The $H$ side would make $H$ bipartite, while the other side cannot accommodate the five distinct incoming endpoints in $X$ with only three such vertices.
+
+For $r=3$ the simple quotient is a cycle. Each three-vertex interface inside a block is a full part of $K_{3,3}$. Indeed its setwise stabilizer is transitive on it, since carrying one vertex to another carries their external neighbor block to itself. A split of one and two would forbid interchange of the two parts, contradicting transitivity. Orient the quotient cycle and color all incoming parts one color and all outgoing parts another. This gives a bipartition of $G$, impossible.
+
+\section{Triangle-free Graphs without a Nontrivial Six-cut}
+Here every cut with both shores of size at least three has size at least eight. Hence $p=1$ and the odd component $H$ has cut eight. Write $F=V(G)\setminus H=X\cup Y$, where $Y$ is independent with all its neighbors in $X$, $|X|=|Y|+3$ and $G[X]$ contains exactly two independent edges. Both shores have odd size at least five, since $H$ contains an odd cycle and $|X|\ge4$.
+
+\subsection{No copy of \texorpdfstring{$K_{2,3}$}{K(2,3)}}
+We first record that a shore of an eight-cut with both sides of size at least five cannot have size five, six or seven. It would induce $2s-4$ edges on $s$ vertices. At five this forces $K_{2,3}$. At six a bipartite example with eight edges either contains $K_{2,4}$ or lacks at most one edge of $K_{3,3}$. At seven a bipartite example with ten edges has parts of sizes two and five or three and four. The former is complete, while in the latter the four degrees on the larger side give $\sum\binom{d_i}2\ge8$, forcing three common neighbors for some pair.
+
+A nonbipartite example at six or seven must contain an induced five-cycle, since a shortest seven-cycle has no chord. At six the remaining vertex adds at most two edges. At seven both remaining vertices must each have two cycle neighbors and be adjacent to each other. In the type notation from Section 2 their types are consecutive, because the two neighbor pairs must be disjoint. The outside vertex of type $i$ and $c_i$ then have three common neighbors, impossible. In particular $|H|,|F|\ge9$.
+
+Call a smallest shore of an eight-cut with both shores of order at least five an \emph{atom}. Such cuts exist since $H$ and $F$ are the shores of one. Let $s$ be the order of an atom. We have just shown that $s\geq8$. If $s\geq9$, \textbf{Lemma~\ref{shore}} with $h=5$ and $\lambda=8$ gives $s\mid8$, a contradiction. Thus every atom has eight vertices and twelve internal edges. Any two distinct intersecting atoms meet in exactly four vertices by the same lemma.
+
+Each atom is cubic. Otherwise take a vertex with all four neighbors inside. Its neighbors are independent. Each of the remaining three vertices meets at most two of those neighbors and the three induce at most two edges. To reach twelve they must form a path and all meet two neighbors. Consecutive vertices on the path use disjoint pairs, so the ends use the same pair. This pair then has three common neighbors, impossible.
+
+An atom meeting both $H,F$ splits four and four. Indeed, if its intersection with one side has size at least five, the opposite side has at least six vertices outside the atom. Submodularity gives a smaller eligible shore. A four-point intersection has cut eight by the same inequality and hence induces a four-cycle. Likewise two distinct intersecting atoms intersect in a four-cycle, since they overlap in four points and the union has at least six points outside it.
+
+Let $r$ be the number of atoms through each vertex. Counting incidences in $H$ gives $4\mid r|H|$, hence $4\mid r$. Each atom through a vertex uses three of its neighbors and two atoms cannot choose the same three, since their intersection is a cycle. Thus $r=4$. Each two-edge path lies in precisely two atoms, whose intersection supplies a four-cycle through the path. This cycle is unique by the absence of $K_{2,3}$. In particular the same completion property holds within every atom.
+
+A cubic triangle-free atom on eight vertices with this property is a cube. From a root its three neighbors yield three distinct common neighbors of pairs at distance two. These last three are pairwise nonadjacent since they share first neighbors, and must all meet the last vertex. Now take a root in $G$ with neighbors $v_i$, $1\le i\le4$. The six pairs give distinct vertices $v_{ij}$, and each triple gives a cube with a vertex $v_{ijk}$ adjacent to the three corresponding pair vertices. Such a vertex cannot be a first neighbor, since it would share the root and two pair vertices with a first neighbor of that cube. Nor can it be a pair vertex: its pair meets the triple, so one of its first neighbors and another incident pair vertex would give a triangle. Distinct triples give distinct vertices since otherwise five neighbors would be required. They are pairwise nonadjacent by their shared pair vertices. The root and first two levels are saturated. The fourth neighbor of each triple vertex must be new and common to every pair of triple vertices by four-cycle completion at their shared pair vertex. All sixteen vertices are now saturated, forcing the bipartite four-cube. This is a contradiction.
+
+\subsection{A copy of \texorpdfstring{$K_{2,3}$}{K(2,3)}}
+There is no $K_{3,3}$ since it would give a six-cut with both sides of size at least three. We already excluded identical neighborhoods. Form a graph $J$ on the same vertices by joining pairs with exactly three common neighbors in $G$. Its degree $r$ is constant and positive. Each triple in a neighborhood admits at most one other center, so $r\le4$. Double counting the incidences of a pair and one of its common neighbors shows that $J[N_G(v)]$ has $3r/2$ edges for every $v$. Thus $r$ is even.
+
+If $r=4$, the four partners of each vertex exhaust all twelve nonreturning two-step walks. Write the neighbors of $v$ as $a_i$ and its partners as $w_i$, with $w_i$ missing just $a_i$ among the four. The distance-two vertices from $w_i$ already include $v$ and the three other partners, since any two partners share two neighbors. These exhaust that level. The fourth neighbor of $w_i$ outside the $a_j$ must therefore meet all three other partners, since it does not meet $v$. This saturates ten vertices and gives $K_{5,5}$ minus a perfect matching, impossible.
+
+If $r=2$, every $G$-neighborhood induces in $J$ a four-vertex graph with three edges and maximum degree two. A triangle $abc$ in $J$ would allow a common $G$-neighbor of $a,b$ not adjacent to $c$, since there is no $K_{3,3}$. Its neighborhood would have $ab$ as an isolated $J$-edge and hence at most two edges. Thus each neighborhood consists of four consecutive vertices of a $J$-cycle. Consecutive centers in $J$ have three common neighbors, so all vertices of one $J$-cycle have their $G$-neighbors on a single cycle. By symmetry these cycles are paired. Two distinct paired cycles make $G$ bipartite by connectedness, so $J$ is one cycle.
+
+Index it modulo $n$ and write $N_G(i)=\{a_i,a_i+1,a_i+2,a_i+3\}$. Since $n\ge10$, consecutive starts differ by $\pm1$. A change of sign gives identical neighborhoods two steps apart. If all signs are positive the difference interval must equal its negative, giving $2a_0+3=0\bmod n$, impossible for even $n$. If all are negative, adjacency means that the sum of indices belongs to a fixed interval of four residues. The interval contains an even residue $s$, and $2i=s\bmod n$ would produce a loop. This last contradiction completes the proof of \textbf{Theorem~\ref{main}}.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{P} M. D. Plummer, \href{https://doi.org/10.1016/0012-365X(92)00485-A}{Extending matchings in graphs: a survey}, Discrete Math. 127 (1994), 277--292.
+\bibitem{LG} Q. Li and X. Gao, \href{https://arxiv.org/abs/1612.02988}{Classification of 2-extendable bipartite and cubic non-bipartite vertex-transitive graphs}, arXiv:1612.02988.
+\bibitem{SZ} W. Sun and H. Zhang, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v23i3p1}{4-Factor-criticality of vertex-transitive graphs}, Electron. J. Combin. 23 (2016), P3.1.
+\bibitem{LP} L. Lov\'asz and M. D. Plummer, Matching Theory, Annals of Discrete Mathematics 29, North-Holland, 1986.
+\end{thebibliography}
+
+\end{document}

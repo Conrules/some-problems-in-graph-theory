@@ -1,0 +1,5 @@
+maximal cardinality cliques 7 PASS
+maximal cardinality cliques 9 PASS
+maximal cardinality cliques 11 PASS
+C7 direction assignments: PASS (all 2187 impossible)
+4-element minimal Helly obstruction: PASS

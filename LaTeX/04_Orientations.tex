@@ -1,0 +1,169 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\newcommand{\bcc}{P.~J. Cameron (ed.), \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf}{\emph{BCC Problem List}}, British Combinatorial Committee.}
+\begin{document}
+
+\paperheading{Two Well-Orders for Graphs Admitting\\an Orientation without Directed Rays}{Two Well-Orders for Graphs Admitting an Orientation without Directed Rays}
+
+\paperabstract{Zuther asked which graphs have an orientation with neither an out-ray nor an in-ray. We prove that a graph has such an orientation if and only if there are two well-orders of its vertices that reverse one another on every edge. In fact, we can make the given orientation acyclic while preserving all arcs between distinct strong components. We also give a countable triangle-free graph admitting no such orientation.}{infinite graph, orientation, directed ray, well-order}
+
+\section{Introduction}
+We work in ZFC with simple graphs of arbitrary cardinality. An out-ray is a sequence of distinct vertices $v_0,v_1,\dots$ with $v_i\to v_{i+1}$ for all $i$. An in-ray has all arrows reversed. Zuther \cite[BCC15.3]{bcc} asks which graphs admit an orientation avoiding both, called a \emph{1-track-less orientation}. An orientation avoiding both types of rays may contain directed cycles. Our main observation is that we can eliminate all these cycles without introducing a ray of either type.
+
+\begin{theorem}\label{eqs}
+For a graph $G$ the following statements are equivalent.
+\begin{enumerate}
+\item $G$ has an orientation with neither an out-ray nor an in-ray.
+\item $G$ has such an orientation that is acyclic.
+\item There are two well-orders $<_1,<_2$ of $V(G)$ such that on every edge $uv$,
+\[
+ u<_1v \quad\Longleftrightarrow\quad v<_2u .
+\]
+\item $G$ is a spanning subgraph of the inversion graph of a bijection between two ordinals.
+\end{enumerate}
+\end{theorem}
+In the last statement a bijection $\pi:\alpha\to\beta$ has inversion graph on $\alpha$ with an edge between $\xi<\eta$ exactly when $\pi(\xi)>\pi(\eta)$. Nonedges of $G$ are free to become inversions.
+
+\section{Reorienting Components}
+We use the strong-component rank of B\"urger and Melcher \cite{bm}. A finite digraph has rank zero. At an ordinal $\gamma>0$, assign rank $\gamma$ to each digraph that has no smaller rank and admits a finite set $F$ of vertices such that every strong component of $D-F$ has rank less than $\gamma$. We allow $F=\varnothing$. The following argument explains why this rank is available here.
+
+\begin{lemma}
+Every digraph without an out-ray has a rank.
+\end{lemma}
+\begin{proof}
+If all strong components have ranks, a common strict upper bound exists by taking the supremum of their successor ordinals. The empty deletion set then suffices unless the graph already has a rank. Thus an unranked digraph has an unranked strong component $D_0$. Similarly, deleting any finite set from an unranked strong component leaves an unranked strong component.
+
+Choose $v_0\in D_0$. Given $v_i\in D_i$, select an unranked strong component $D_{i+1}$ of $D_i-v_i$. Strong connectivity of $D_i$ supplies a finite simple directed path from $v_i$ to $D_{i+1}$. End it at the first vertex $v_{i+1}$ of $D_{i+1}$. By nesting and this first-entry condition the concatenation meets the earlier segments only at consecutive endpoints. Each segment has positive length, so the concatenation is an out-ray.
+\end{proof}
+
+\begin{lemma}\label{reorient}
+Let $D$ be a digraph with neither an out-ray nor an in-ray. Reorient the edges within each strong component so that its new orientation has neither type of ray. Keep all arcs between distinct strong components. Then the resulting digraph has neither type of ray. If all the new orientations are acyclic, then so is the resulting digraph.
+\end{lemma}
+\begin{proof}
+Contract the strong components of $D$ and discard the loops. The resulting digraph is acyclic, since all the components on a directed cycle would belong to a single strong component. Thus no directed cycle in the new orientation meets two of the original components.
+
+Suppose a ray of either type exists after the reorientation. It cannot return to a component after leaving it, since the contraction and its reverse are acyclic. No tail can lie in one component, by hypothesis. Thus the ray visits infinitely many distinct components. Keep the arcs of the ray between successive components. In each intermediate component join the two ends of these arcs by a finite simple directed path in the original digraph, taking a trivial path if the ends coincide. For an in-ray, take the path directed from the later end to the earlier one and traverse it backwards. The paths in distinct components are disjoint, so together with the retained arcs they give a ray of the same type in $D$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(1)} $\Rightarrow$ \textup{(2)} in \textbf{Theorem~\ref{eqs}}]
+Start with an orientation $D$ as in (1) and induct on its rank. In rank zero orient according to any linear order. At positive rank take a witnessing finite set $F$. Orient the subgraph on $F$ acyclically and direct all edges of its cut outwards. Inside each strong component of $D-F$, apply induction. Retain the original directions between distinct components.
+
+By \textbf{Lemma~\ref{reorient}} applied to $D-F$, the new orientation outside $F$ is acyclic and has neither type of ray. A directed cycle cannot meet both $F$ and its complement since all edges of the cut point out of $F$. A ray would have a tail disjoint from $F$ since $F$ is finite. Thus the new orientation satisfies \textup{(2)}.
+
+Finally, we may apply the conclusion just proved separately inside each strong component of $D$ and use \textbf{Lemma~\ref{reorient}} once more. In this way we preserve all arcs between distinct strong components of $D$.
+\end{proof}
+
+\section{Recovering the Well-orders}
+\begin{proof}[Completion of the proof of \textbf{Theorem~\ref{eqs}}]
+In an acyclic orientation satisfying (2), the predecessor and successor relations are both well founded. Indeed, in any nonempty set of vertices, some vertex has no predecessor in that set. Otherwise we can choose successive predecessors indefinitely, with no repeated vertices by acyclicity, obtaining an in-ray. The same reasoning with the arcs reversed gives a vertex with no successor. Well-founded recursion therefore gives two ordinal ranks
+\[
+ a(v)=\sup_{u\to v}(a(u)+1),\qquad
+ b(u)=\sup_{u\to v}(b(v)+1).
+\]
+Along each arc $u\to v$ we have $a(u)<a(v)$ and $b(u)>b(v)$. Order the vertices by each rank, breaking ties with any fixed well-order. This proves (3).
+
+Conversely, orient edges increasingly in $<_1$. An in-ray would descend in $<_1$, and an out-ray would descend in $<_2$. Neither is possible. Finally, identify each well-order with its ordinal type and match the two positions of each vertex. This gives (4), and pulling the ordinal orders back along the bijection recovers (3).
+\end{proof}
+
+\section{Examples and an Obstruction}
+Every graph of finite chromatic number admits the representation in \textup{(3)}. Fix a well-order within each color class and concatenate the classes in opposite orders, keeping the order inside each class unchanged. Each edge has its ends in different classes, so the two orders reverse it.
+
+For a locally finite graph, take distance layers from one vertex in each component. Each layer is finite by induction on its distance from the chosen vertex. Orient within each layer by a linear order, and direct all edges between layers from even to odd levels. A directed path can change layers at most once, so neither type of ray exists.
+
+Every infinite clique contains an increasing sequence of order type $\omega$ in the first well-order. All pairs would be reversed in the second. Even excluding triangles does not suffice for the representation.
+
+\begin{proposition}
+The graph on ordered pairs $(i,j)$ of natural numbers with $i<j$, joining $(i,j)$ to $(j,k)$ for every $i<j<k$, is triangle-free and admits no orientation as in \textbf{Theorem~\ref{eqs}}.
+\end{proposition}
+\begin{proof}
+Orienting by increasing first coordinate, a triangle would require a two-step path $(a,b),(b,c),(c,d)$ whose ends are adjacent, impossible since $b<c$. Now take an arbitrary orientation and color each triple $i<j<k$ according to the direction of its associated edge. The infinite Ramsey theorem gives an infinite homogeneous sequence $i_0<i_1<\cdots$. Its successive pairs $(i_s,i_{s+1})$ form an out-ray or an in-ray.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{2}
+\bibitem{bcc}\bcc\ J. Zuther, Problem BCC15.3 (DM273), 1995.
+\bibitem{bm} C. B\"urger and R. Melcher, \href{https://epub.sub.uni-hamburg.de/epub/volltexte/2020/112110/pdf/873.pdf}{Ends of digraphs I: basic theory}, Hamburg preprint 873 (2020), strong-component rank.
+\end{thebibliography}
+
+\end{document}

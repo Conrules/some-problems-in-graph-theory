@@ -1,0 +1,1 @@
+Sequential C6 × P_(2n+1), direct checks for 2 ≤ n ≤ 500.

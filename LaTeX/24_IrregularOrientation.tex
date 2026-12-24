@@ -1,0 +1,163 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Irregular Acyclic Orientations of Graphs with Repeated Degrees}{Irregular Acyclic Orientations of Graphs with Repeated Degrees}
+
+\paperabstract{An orientation is irregular if distinct vertices have distinct ordered pairs of indegree and outdegree. We prove that a graph has an irregular acyclic orientation if each degree $k$ occurring at least twice satisfies $k\geq2$ and occurs at most $\sqrt{\frac{k}{4\log k}}$ times. This implies a conjecture of Ferrara, Gilbert and Jacobson. We assign evenly spaced random labels within each degree class and compare the resulting indegrees with sums of independent Bernoulli variables.}{acyclic orientation, irregular orientation, degree sequence}
+
+\section{The Degree Condition}
+Let $G$ be a finite simple graph and put $V_k=\{v:d(v)=k\}$ and $m_k=|V_k|$. Since $d^-(v)+d^+(v)=d(v)$, irregularity only requires different indegrees within each $V_k$. The necessary condition $m_k\leq k+1$ suggests asking how many repetitions can be allowed uniformly. Ferrara, Gilbert and Jacobson~\cite[Conjecture~8]{G} asked whether a fixed bound on the multiplicities suffices for graphs of sufficiently large minimum degree. We prove the following stronger result.
+
+\begin{theorem}\label{main}
+Let $G$ be a finite simple graph. Suppose that for every $k$ with $m_k\geq2$ we have $k\geq2$ and
+\[
+ m_k\leq\sqrt{\frac{k}{4\log k}},
+\]
+where $\log$ denotes the natural logarithm. Then $G$ has an irregular acyclic orientation.
+\end{theorem}
+\begin{corollary}
+For each positive integer $t$, graphs with $m_k\leq\min\{t,k+1\}$ for all $k$ and sufficiently large minimum degree have irregular orientations.
+\end{corollary}
+\begin{proof}
+The function $x/\log x$ increases without bound for $x>e$, so the theorem applies above a threshold depending only on $t$.
+\end{proof}
+
+\section{Labels and Concentration}
+For each nonempty $V_k$ of size $m$, independently choose $U_k$ uniformly from $[0,1/m)$ and assign the labels
+\[
+ U_k,\ U_k+1/m,\ \ldots,\ U_k+(m-1)/m
+\]
+to its vertices by an independent uniform permutation. Each label is marginally uniform on $[0,1)$ and labels in a class are separated by at least $1/m$. Orient edges toward larger labels. Ties have probability zero and can be broken by a fixed ordering. The orientation is acyclic.
+
+Fix $v\in V_k$ and condition on its entire labeled class. Write $x$ for its label, $b$ for its number of neighbors within this class and $D=k-b$. Let $X$ count its incoming edges from other classes.
+
+\begin{lemma}\label{tail}
+If $D>0$, then for every $h>0$,
+$\Pr(|X-Dx|\geq h)\leq2\exp(-2h^2/D)$
+under the conditioning above.
+\end{lemma}
+\begin{proof}
+Consider another class of size $a$ containing $r>0$ neighbors of $v$. Let $K$ count its labels below $x$ and $Y$ the number of these labels assigned to the $r$ neighbors. The spacing gives $K\in\{\lfloor ax\rfloor,\lceil ax\rceil\}$, and the uniform marginals give $\mathbb E K=ax$. Conditional on $K=j$, the $r$ neighbors form a uniform sample without replacement from $j$ positions below $x$ and $a-j$ others.
+
+We show that for every real $z$,
+\[
+ \mathbb E e^{zY}\leq (1-x+xe^z)^r.
+\]
+Let $S$ be a uniformly chosen $r$-subset of $[a]=\{1,\ldots,a\}$ and put $g(j)=\mathbb E\exp(z|S\cap [j]|)$, with $[0]=\emptyset$. The conditional moment above is $g(j)$. For $0\leq j\leq a-2$, symmetry between $j+1$ and $j+2$ gives
+\[
+ g(j+2)-2g(j+1)+g(j)
+ =(e^z-1)^2\mathbb E\bigl[e^{z|S\cap[j]|}\mathbf1_{\{j+1,j+2\in S\}}\bigr]\geq0.
+\]
+Indeed, taking the two first differences with the two new positions exchanged cancels all contributions except those containing both. Thus the piecewise linear interpolation of $g$ is convex. Since $K$ takes only the two integers bracketing its mean, $\mathbb E g(K)=g(ax)$. If $B$ is binomial with parameters $a,x$, Jensen's inequality gives $g(ax)\leq\mathbb E g(B)$. Marking each of the $a$ positions independently with probability $x$ gives $B$ marks. Conditional on their number their set is uniform, so $\mathbb E g(B)$ is the moment generating function of the number of marks in $S$. This proves the inequality.
+
+The function $\log(1-x+xe^z)-xz$ and its first derivative vanish at zero, and its second derivative is at most $\frac{1}{4}$ since it has the form $p(1-p)$ with $p=\frac{xe^z}{1-x+xe^z}$. Hence $\mathbb E e^{z(Y-rx)}\leq e^{rz^2/8}$. Multiplying over the independent classes gives $\mathbb E e^{z(X-Dx)}\leq e^{Dz^2/8}$. Applying Markov's inequality with $z=\pm\frac{4h}{D}$ proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+We need only consider classes with $m=m_k\geq2$. For each such class $k\geq16\log k$, whence $k\geq64$. Indeed, $\frac{k}{\log k}$ increases for $k>e$, $\frac{64}{\log64}<16$, and $k=2$ is excluded as well.
+
+Put $h=\frac{k}{2m}-m>0$. By \textbf{Lemma~\ref{tail}}, the probability that $|X-Dx|\geq h$ is at most
+\[
+ 2\exp\left(-\frac{2h^2}{k}\right)
+ \leq 2\exp\left(2-\frac{k}{2m^2}\right)
+ \leq 2e^2k^{-2}.
+\]
+This bound also holds if $D=0$ and is independent of the conditioning. When $|X-Dx|<h$, the internal indegree differs from $bx$ by at most $b<m$, so $|d^-(v)-kx|<h+m=\frac{k}{2m}$. Two vertices in the same class have targets at distance at least $\frac{k}{m}$, so their indegrees are distinct whenever both estimates hold.
+
+By the union bound the probability of any failure is at most
+\[
+ 2e^2\sum_{k:\,m_k\geq2}m_k k^{-2}
+ \leq \frac{e^2}{\sqrt{\log64}}\sum_{k\geq64}k^{-3/2}
+ \leq \frac{2e^2}{\sqrt{63\log64}}<1.
+\]
+Here we bounded the sum by the integral from $63$ to infinity. Hence some ordering gives the desired orientation.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{G} Ferrara, Gilbert and Jacobson, Conjecture 8 in \href{https://dwest.web.illinois.edu/regs/irreg.html}{Irregularity strength of graphs and digraphs}, REGS (2008).
+\end{thebibliography}
+
+\end{document}

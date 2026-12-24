@@ -1,0 +1,5 @@
+# Near-Interval and Cyclic Interval Edge Colorings of Outerplanar Graphs
+
+## Abstract
+
+We prove that every outerplanar graph has a proper edge coloring with integers such that at most one integer is missing between the smallest and largest colors at each vertex. Moreover, we can require the colors at both ends of any prescribed edge to form intervals. This proves a conjecture of Casselgren, Małafiejski, Pastuszak and Petrosyan. We disprove the conjecture of Asratian, Casselgren and Petrosyan on cyclic interval edge colorings of outerplanar graphs and determine the sharp degree bound. Every connected outerplanar graph of maximum degree at most six has a cyclic interval edge coloring, whereas for each $D\ge7$ there is a cactus of maximum degree $D$ admitting none. For maximum degree six, exactly seven colors are needed if all degrees are even and the number of edges is odd, and six colors suffice otherwise. The proofs for cyclic interval colorings of graphs of maximum degree five and six are computer-assisted.

@@ -1,0 +1,158 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{The Havel--Hakimi Residue of a Degree\\Sequence with Two Distinct Entries}{The Havel-Hakimi Residue of a Degree Sequence with Two Distinct Entries}
+
+\paperabstract{We determine the Havel--Hakimi residue of every graphic sequence $(\Delta^k,\delta^{n-k})$ with $1\leq k\leq\Delta$ and $\Delta>\delta$. The formula counts the deletions needed for the maximum degree among the original large entries to reach the largest remaining small entry or for all the original large entries to be exhausted. A comparison with a prescribed order of deletions proves Hiller's conjecture on two consecutive values of the residue.}{degree sequence, residue, Havel--Hakimi algorithm}
+
+\section{An Exact Stopping Formula}
+We call a sequence \emph{graphic} if it is the degree sequence of a simple graph. A Havel--Hakimi step deletes one largest entry $D>0$ and subtracts one from each of the next $D$ largest entries. The step preserves graphicity. Indeed, in a realization a vertex $v$ of degree $D$ can exchange a neighbor $y$ for a preferred nonneighbor $x$ of at least the same degree. There is a neighbor $w\ne y$ of $x$ not adjacent to $y$, since $y$ has the extra neighbor $v$ and the possible edge $xy$ counts equally on both sides. Replace $vy,xw$ by $vx,yw$ and repeat until the desired neighbors are obtained. The number of zero entries when no positive entries remain is the \emph{residue} $R$. We study this parameter for sequences taking two distinct values, as in Hiller~\cite{H}. We indicate multiplicities by superscripts.
+
+\begin{theorem}\label{formula}
+Let $(\Delta^k,\delta^L)$ be graphic, with $\Delta>\delta$, $1\leq k\leq\Delta$ and $L>0$. Put $q=\Delta-k+1$, $h=\Delta-\delta$, and
+\[
+ s=\begin{cases}
+ k,&q=L,\\
+ \min\{k,\lfloor\frac{(h-1)L}{L-q}\rfloor+1\},&q<L.
+ \end{cases}
+\]
+Write $sq=L(\delta-H)+z$ with $0\leq z<L$. Then
+\[
+ R=\left\lceil\frac{L+k-s-z}{H+1}+\frac{z}{H}\right\rceil,
+\]
+where the second term is omitted when $z=0$.
+\end{theorem}
+
+Write $C(\pi)=\sum_{d\in\pi}1/(d+1)$, counting multiplicity. We recall the near-regular case \cite[Theorem 2.13]{H} with its short rounding argument.
+
+\begin{lemma}\label{nearly}
+For a graphic sequence of spread at most one, $R=\lceil C\rceil$.
+\end{lemma}
+\begin{proof}
+If the maximum degree is at most one, graphicity makes the number of ones even. Each deletion turns one pair of ones into one zero, leaving $C$ unchanged. Otherwise let $u$ of the $N$ entries be $D\geq2$ and the others $D-1$. If $u>D$, a step replaces $D+1$ entries of value $D$ by $D$ entries of value $D-1$. Their total contribution to $C$ remains one and the spread is at most one. If $1\leq u\leq D$, the new entries are $D-1$ and $D-2$, the latter occurring $D-u+1$ times. The old and new sums are
+\[
+ \frac{N}{D}-\frac{u}{D(D+1)},\qquad
+ \frac{N}{D}+\frac{2-u}{D(D-1)}.
+\]
+Both have ceiling $\lceil N/D\rceil$. Indeed both corrections lie in $(-1/D,1/D]$. When $D\mid N$, evenness of $N(D-1)+u$ forces $u$ even, so both corrections are nonpositive. Iteration proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{formula}}]
+Mark the originally larger entries. We have $1\leq q\leq L$ by simplicity and $kq\leq L\delta$ by counting edges from the marked vertices to the others. While the marked entries dominate, delete one and reduce all remaining marked entries and the $q$ largest unmarked entries. Indeed, if $i$ marked entries have been deleted, the next marked degree is $\Delta-i=(k-i-1)+q$, provided a marked entry remains. Reducing the $q$ largest unmarked entries preserves spread at most one among them, since all entries at the larger value are reduced before any smaller entry. Thus after $i$ such steps the marked value is $\Delta-i$, while the unmarked entries differ by at most one and have maximum $\delta-\lfloor iq/L\rfloor$. Their total decrement is $iq$, so exactly $iq\bmod L$ lie below this maximum.
+
+The two values first meet when
+\[
+ \lceil i(L-q)/L\rceil=i-\lfloor iq/L\rfloor=h.
+\]
+The left side increases by at most one per step. If $q=L$ there is no meeting. Otherwise the first solution is the least integer $i$ with $i(L-q)>(h-1)L$, namely $\lfloor\frac{(h-1)L}{L-q}\rfloor+1$. Stopping there or at exhaustion of the marked entries gives exactly $s$ ordinary steps. Of the $L+k-s$ entries left, $z$ equal $H-1$ and all others equal $H$. Graphicity rules out $z>0$ if $H=0$. \textbf{Lemma~\ref{nearly}} finishes the proof.
+\end{proof}
+
+\section{Comparison with Hiller's Two Values}
+\begin{corollary}
+In the range $\Delta-\delta+1\leq k\leq\Delta$ of \cite[Conjecture 2.21]{H}, put $t=\lceil\frac{kq}{L}\rceil$. Then $R\in\{P,P+1\}$, where
+\[
+ P=\left\lceil
+ \frac{L(\delta-2t+2)+kq}{(\delta-t+2)(\delta-t+1)}
+ \right\rceil .
+\]
+\end{corollary}
+\begin{proof}
+We prove the same assertion throughout the range $1\leq k\leq\Delta$ of \textbf{Theorem~\ref{formula}}. After step $s$ continue the prescribed marked deletions, even if a marked entry is smaller than the current maximum. Always reduce all the other marked entries and the $q$ largest unmarked ones. These operations keep every entry nonnegative. The last marked entry has value $q$ when deleted. The unmarked entries remain balanced and have total at least $L\delta-kq\geq0$. At the end $kq-L(t-1)$ entries equal $\delta-t$ and the others equal $\delta-t+1$. Writing $b=kq-L(t-1)$, we have $C_{\rm end}=\frac{b}{\delta-t+1}+\frac{L-b}{\delta-t+2}$, whence $\lceil C_{\rm end}\rceil=P$.
+
+Put $a=k-s$. If $a=0$, the prescribed order is the ordinary process up to the stopping time, so $P=R$. Otherwise at the stopping time the marked entries have value $H=a+q-1$, and their total contribution to $C$ is $a/(a+q)<1$. The unmarked contribution only increases during the continuation, so $R\leq P+1$.
+
+After $j<a$ continuation steps the marked value is $D=H-j$. The unmarked maximum starts at $H$ and falls by at most one per step. As long as it equals $D$, the next step is an ordinary Havel--Hakimi step, breaking ties in favor of the marked entries. \textbf{Lemma~\ref{nearly}} preserves the ceiling through the last such step. Once the unmarked maximum exceeds $D$ it stays strictly larger. Each of the $q$ reduced unmarked entries then has old value at least $D$, so their total increase in $C$ is at most $q/[D(D+1)]$. The marked contribution drops by exactly
+\[
+ \frac{a-j}{D+1}-\frac{a-j-1}{D}=\frac{q}{D(D+1)}.
+\]
+Thus $C$ cannot increase during this final phase. We obtain $P\leq R$ without assuming that the auxiliary sequences in this phase are graphic.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{H} M. U. Hiller, \href{https://publications.rwth-aachen.de/record/854835/files/854835.pdf\#page=31}{On independence and $k$-independence in graphs with given degree sequence}, doctoral dissertation, RWTH Aachen University, 2022, Chapter 2.
+\end{thebibliography}
+
+\end{document}

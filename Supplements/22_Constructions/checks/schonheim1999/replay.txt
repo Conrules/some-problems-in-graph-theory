@@ -1,0 +1,1 @@
+Pass: all half-sets m<=7; cyclic-word replacements m=3..200.

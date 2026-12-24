@@ -1,0 +1,1 @@
+Verified 6249 positive cases with 3≤n≤10000.

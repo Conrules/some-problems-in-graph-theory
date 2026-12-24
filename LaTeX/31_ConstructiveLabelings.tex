@@ -1,0 +1,257 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Labelings of Pairs of Cycles, Quadrilateral Books, Wheels and the Cube}{Labelings of Pairs of Cycles, Quadrilateral Books, Wheels and the Cube}
+
+\paperabstract{We characterize the pairs of cycles with a common vertex that admit a harmonious labeling. We also determine which quadrilateral books with at least five pages admit a super edge-magic labeling. The two characterizations use finite certificates to cover infinite families of parameters. Finally, we give elementary constructions of $2$-equitable labelings of wheels and a super $3$-antimagic labeling of the cube.}{graph labeling, cycle, quadrilateral book, wheel, cube}
+
+\section{Harmonious Labelings of Two Cycles}
+
+Let $G$ have $q$ edges and at most $q$ vertices. A \emph{harmonious labeling} of $G$ is an injection $f\colon V(G)\to\mathbb Z_q$ for which the sums $f(u)+f(v)$, $uv\in E(G)$, are distinct. We first settle the conjecture following Theorems 2 and 3 in~\cite{sy}.
+\begin{theorem}
+For $m,n\ge3$, identify one vertex of $C_m$ with one of $C_n$. The resulting graph admits an injection into $\mathbb Z_q$, $q=m+n$, whose endpoint sums run through all residues if and only if $4\mid q$.
+\end{theorem}
+\begin{proof}
+We use the finite data and the verification in \texttt{checks/seoud2002\_figure8/verify\_audit.mjs} for the sufficiency part.
+
+Let $h$ label the common vertex and $b$ be the unique unused residue. Since the common vertex has degree four and every other vertex has degree two, summing the edge labels gives $\frac{q(q-1)}{2}\equiv 2\sum_{i=0}^{q-1}i+2h-2b\equiv 2(h-b)\pmod q$. For odd $q$ this forces $h=b$. For even $q$ it requires $q/2$ even.
+
+We first construct labelings for the two pairs of lengths $(2k-1,2k+1)$ and $(3,4k-3)$.
+Write $q=4k$, $k\ge2$. Use labels $L_i=i$ for $1\le i<2k$ and $H_j=2k+j$ for $0\le j<2k$, with $L_k$ common. Subtract $2k$ from every sum modulo $4k$ and call the result its rank. Start with the path
+\[
+ H_0,L_1,H_1,\ldots,L_{2k-1},H_{2k-1}.
+\]
+Its ranks are $1,\ldots,4k-2$ in order. Delete ranks $k,3k-1$, pair the two low ends, pair the two high ends and add $L_kH_0,L_kH_{2k-1}$. The low ends sum to $2k$ and the high ends to $6k-1$, as follows by reading ranks $2i-1,2i$ at $L_i$. Thus we add ranks $0,4k-1,k,3k-1$. In zero-based path coordinates the middle segment $[k,3k-2]$ closes into a cycle of length $2k-1$. The two outer segments join into a path closed through $L_k$ to give length $2k+1$. Call this construction A.
+
+For construction B take
+\[
+\begin{array}{ll}
+ L_iH_{i-1},\ L_{i+1}H_{i-1} & (1\le i<k),\\
+ L_iH_i,\ L_{i-1}H_i & (k<i<2k),\\
+ L_1L_{2k-1},\ L_kH_{k-1},\ L_kH_k,\ H_{k-1}H_k.&
+\end{array}
+\]
+The first rows cover ranks $1$ to $2k-2$ and $2k+1$ to $4k-2$. The last four ranks are $0,2k-1,2k,4k-1$. The paths from $L_k$ in the first rows meet via $L_1L_{2k-1}$. The remaining triangle shares just $L_k$ with this $(4k-3)$-cycle.
+
+We shall change the lengths of the two cycles while preserving the multiset of sums.
+Orient three distinct old edges $(a,A),(b,B),(c,C)$ and replace them by $(a,B),(b,C),(c,A)$. If
+\[
+ b+B-A-c\equiv a+A-b-C\equiv0\pmod {4k},
+\]
+then $c+A\equiv b+B$ and $b+C\equiv a+A$. As the total sum is unchanged, we also have $a+B\equiv c+C$. The data specify one or two simultaneous replacements on disjoint sets of old edges. Here is the verification procedure, including how a sample specifies an infinite family.
+
+Fix $k=6K+r$ with $0\le r<6$. Special edges in the constructions have affine endpoint labels in $K$ because the parity is fixed. An ordinary edge has labels $i,2k+i+\epsilon$ in some order with fixed offset $\epsilon$. Fix each multiple of $4k$ in the two congruences from the sample. In the three indices the coefficient rows are $(-1,2,-1)$ and $(2,-1,-1)$. Any two columns are independent. Thus the slopes of ordinary indices are determined once we fix one free common translation for a triple of ordinary edges. With two replacements there are at most two integer translations $x,y$. The verifier checks the resulting identities coefficient by coefficient.
+
+To certify the topology, mark the common vertex and all cut ends on each original cycle. Use path positions $P(H_j)=2j$, $P(L_i)=2i-1$ in A. On the middle cycle the coordinate is $P-k$. On the other cycle use $0$ at the common vertex, $P+1$ on the first piece and $P-2k+2$ on the last. In B use consecutive coordinates on the triangle and zero at the common vertex on the long cycle. The coordinates for $L_i,H_j$ on the left branch are $2k-2i,2k-3-2j$, and on the right they are $6k-3-2i,6k-2-2j$, respectively. 
+
+Impose the branch ranges, equality of coincident marks and a gap of at least one between successive distinct marks in the sample order. Require each cut to be a distinct old edge of length one. Replace each surviving arc by an edge weighted by its coordinate difference, adding the cycle length across the origin. Insert the new edges of weight one and follow both circuits from the common vertex. Require them to use all edges once and share only that vertex. The internal vertices of the compressed arcs are disjoint. The verifier checks the total length $4k$ modulo the imposed equalities by integer elimination. As both target lengths are at least four, the expansion has neither loops nor repeated edges. The conditions and one circuit length now have the form
+\[
+ A_i+B_iK+C_ix+D_iy\ge0,\qquad \ell=c+bK+ux+vy.
+\]
+
+By interchanging the cycles we may suppose that $\ell$ is the shorter length. We explain why the finitely many records suffice for all $4\leq\ell\leq2k$.
+If $u=v=0$, impose $\ell=c+bK$ and eliminate the translations in succession by comparing each lower with each upper bound. The verifier checks unit nonzero coefficients at each step. Otherwise let $g=\gcd(u,v)>0$, $up+vt=g$, $N=\ell-c-bK$. Impose $g\mid N$ and write all integer solutions as
+\[
+ x=(pN+vZ)/g,\qquad y=(tN-uZ)/g,\quad Z\in\mathbb Z .
+\]
+After multiplication by $g$, each condition is $F(K,\ell)+AZ\ge0$. For positive $A$ the lower bound is $-\lfloor F/A\rfloor$, for negative $A$ the upper bound is $\lfloor F/(-A)\rfloor$. Retain the conditions with $A=0$.
+
+Put $K=4X+j,\ \ell=4Y+h$ with $0\le j,h<4$. For every record the verifier checks $g\mid4$ when applicable and divisibility of the variable coefficients in each floor by the denominator. Comparing bounds now gives affine conditions on $X$ and integer intervals in $Y$ with lower endpoint a maximum and upper endpoint a minimum of affine functions. The reduced coefficients of $Y$ are checked to be $0,\pm1$. Include the singleton from A and test whether these intervals cover
+\[
+ 1\le Y\le 12X+\lfloor(12j+2r-h)/4\rfloor,\qquad X\ge0.
+\]
+Two successive integer intervals have no gap if the lower endpoint of the second is at most one more than the upper endpoint of the first. Hence we compare all lower endpoints and all upper endpoints increased by one, including those of the target. We test $X=0$ and, at each isolated crossing of these functions or zero of a nonconstant condition on $X$, the floor and the next integer whenever nonnegative. Between successive crossings every comparison needed for merging the intervals stays fixed. This also covers the final unbounded interval. Running \texttt{node verify\_audit.mjs} gives
+\[
+\begin{array}{c|rrrrrr}
+ r&0&1&2&3&4&5\\\hline
+ \text{records}&19&17&19&17&17&18\\
+ \text{tests}&43&39&37&38&38&36
+\end{array}
+\]
+All 231 tests pass, covering $4\le\ell\le2k$. B supplies $\ell=3$, proving the theorem. \end{proof}
+
+\section{Super Edge-magic Quadrilateral Books}
+\begin{theorem}
+Let $B_m$ consist of an edge $uv$ and $m$ internally disjoint paths $ua_ib_iv$, $m\ge5$. A super edge-magic labeling exists precisely for even $m$ or $m\equiv5\pmod8$.
+\end{theorem}
+This answers the conjecture in~\cite{book} for $m\geq5$.
+
+\begin{proof} The finite tables used below are included in \texttt{checks/book4\_2001}. Write $p=2m+2$, $q=3m+1$. A bijection on the vertices using $1,\ldots,p$ extends to a bijection on vertices and edges with a constant sum on each edge and its ends precisely when the endpoint sums form an interval of length $q$. Indeed, subtract the sums from $p+q+s_0$ where $s_0$ is the minimum endpoint sum.
+
+Let $H$ be the sum of the labels on $u$ and $v$. Each vertex contributes twice to the sum of all endpoint sums, with $u,v$ contributing another $m-1$ times each. Hence $p(p+1)+(m-1)H=\frac{q}{2}(2s_0+q-1)$, or equivalently
+\[
+ 2(m-1)(H-2m-3)=(3m+1)(2s_0-m-6).
+\]
+For odd $m$ the final factor is odd, so $v_2(3m+1)\ge v_2(2(m-1))$. The residues $1,3,7$ modulo eight all fail this test.
+
+We use the same polynomial identity in the two constructions below. If a progression has first term $A$, length $N$ and positive difference $d$ dividing $D$, then
+\[
+ (1-z^D)\sum_{i=0}^{N-1}z^{A+id}
+ =(z^A-z^{A+dN})\sum_{j=0}^{D/d-1}z^{jd}.
+\]
+This follows by multiplying the geometric sum by $1-z^d$. When the exponents on the right are affine functions $as+b$ of a parameter $s$, we record $z^{as+b}$ as $w^az^b$. Equality of the resulting Laurent polynomials implies equality after setting $w=z^s$. We can then cancel $1-z^D$, proving equality of the original multisets with multiplicities.
+
+Suppose first that $m$ is odd.
+Put $m=8t+5$, initially $t\ge5$. Label $u,v$ by $x=5t+5,y=14t+10$. With zero-based indices put
+\[
+ c=(1,2,3,4,4,6,6,7,8,8,8,9,9,10,11,12).
+\]
+For $1\le d\le t-2$ use pairs $(it+c_i+d,jt+c_j+d)$ as ordered page interiors for
+\[
+ (i,j)=(15,3),(6,12),(9,14),(0,7),(5,2),(1,11),(4,8),(10,13).
+\]
+Write $t=2s+r$, $r=0,1$. Delete the following values of $d$ from just the first two blocks.
+\[
+\begin{array}{c|cc}
+ r &(15,3)&(6,12)\\\hline
+ 0&s-1,s&s-1,s,s+1\\
+ 1&s-1,s,s+1&s,s+1
+\end{array}
+\]
+Append the 26 ordered pairs in \texttt{repairs[r]} of \texttt{verify.mjs}, interpreting $[a,b]$ as $as+b$. This gives $8(t-2)-5+26=m$ pages.
+
+Apply the identity with $D=2$. For a page $(a,b)$ count vertex labels $a,b$ and sums $x+a,a+b,y+b$, using step two only for the middle sum. Add $x,y$ and the sum $x+y$, subtract the five deletions and add the repairs. Subtract the respective target progressions
+\[
+ [1,16t+12]\qquad\text{and}\qquad[5t+6,29t+21].
+\]
+Accumulating integer coefficients by exponent pairs in the verification program leaves both tables empty for each parity. The resulting magic sum is $45t+34$. The five smaller cases are directly verified from \texttt{oddSmall}.
+
+Now suppose that $m$ is even.
+For $6\le m\le34$ even, \texttt{verify.mjs} checks the fifteen explicit assignments. For $m=12s+r$, $s\ge3$, $r=0,2,\ldots,10$, we use the blocks \texttt{evenGroups} in \texttt{even\_audit.mjs} based on \cite{even}, Theorem 5. In the residue $4$ the table uses $(9-i)/2$ in place of $(i-9)/2$ in the corresponding term of (19) and includes $v_4=2m$. Verification uses the actual table, independently of the printed formula. Reverse decreasing progressions before summing. We now use the same identity with $D=6$. All steps have absolute value $1,2,3$ or $6$. The same exponent-pair calculation gives zero residuals for both the vertex interval and the consecutive endpoint sums in each residue. This proves the assertion for even $m$ and completes the proof.
+\end{proof}
+
+\section{Wheels}
+\begin{theorem}
+The wheel with rim $C_n$ admits distinct nonnegative integer labels with every attained edge difference occurring exactly twice if and only if $n\ge4$.
+\end{theorem}
+\begin{proof}
+The outstanding class attributed to Barrientos and Hevia in \cite{survey} is $n\equiv3\pmod4$, $n>3$. Put zero at the hub and translate all labels to nonnegative integers at the end. An alternating permutation of $0,\ldots,d$ obtained by taking the least then the greatest remaining entry repeatedly has consecutive absolute differences $d,d-1,\ldots,1$.
+
+For $n=2h$, use that permutation of $0,\ldots,h-1$ shifted by $2h$ as $a_1,\ldots,a_h$. Follow it on the rim by its negatives in the same order. Spokes give two copies of each $a_i$, internal edges two copies of each smaller difference $1,\ldots,h-1$ and the two joining edges give $a_h+a_1$.
+
+For $n=2h+1$, $h\ge2$, use rim order
+\[
+ 2,a_1,\ldots,a_h,-a_h,\ldots,-a_1,\qquad a_1=4,\quad a_h=3.
+\]
+When $h\ge3$, take the intervening entries as $8h+8w$ for the alternating permutation of $0,\ldots,h-3$. Each $a_i$ occurs twice on spokes. The difference 2 occurs once on a spoke and once between 2 and 4. Both $3,-3$ and $-4,2$ give 6. Each remaining difference comes in a reflected pair. For $h=2$ this difference is 1. Otherwise the inner differences are $8,16,\ldots,8(h-3)$, below all intervening entries. The end differences are at least $8h-4$ and respectively $4,5$ modulo eight. Hence all required pairs are distinct. In $K_4$ the extreme difference is unique, ruling out $n=3$.
+\end{proof}
+
+\section{The Cube}
+
+In a labeling of type $(1,1,1)$ we label the vertices, edges and faces bijectively with consecutive integers starting at one. The weight of a face is the sum of its own label and the labels on its boundary vertices and edges. We require the vertices to receive the smallest labels and the face weights to form an arithmetic progression of difference three.
+\begin{proposition}
+The cube has a super $3$-antimagic labeling of type $(1,1,1)$.
+\end{proposition}
+\begin{proof}
+This is the $n=4,d=3$ prism case of \cite{cube}. Identify vertices with three-bit integers, joining strings differing in one bit. In order from 0 to 7 assign $8,7,3,6,4,1,5,2$. In edge order
+\[
+ 01,02,04,13,15,23,26,37,45,46,57,67
+\]
+assign $14,9,10,16,18,20,19,11,12,17,15,13$. The six rows below include the outer face and list the sums of incident labels separately.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Vertices & Vertex sum & Edge sum & Face label & Weight\\\midrule
+0246&20&55&26&101\\
+1357&16&60&22&98\\
+0145&20&54&21&95\\
+2367&16&63&25&104\\
+0123&24&59&24&107\\
+4567&12&57&23&92\\\bottomrule
+\end{tabular}
+\end{center}
+The labels exhaust $1,\ldots,26$ with the first eight on vertices. All six squares belong to one face class and their weights are $92,95,98,101,104,107$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{sy} M. A. Seoud and M. Z. Youssef, \href{https://combinatorialpress.com/article/ars/Volume\%20065/volume-65-paper-14.pdf}{On harmonious graphs of order 6}, Ars Combin. \textbf{65} (2002), 155--176.
+\bibitem{book} R. Figueroa-Centeno, R. Ichishima and F. A. Muntaner-Batle, \href{https://doi.org/10.1016/S0012-365X(00)00314-9}{The place of super edge-magic labelings among other classes of labelings}, Discrete Math. \textbf{231} (2001), 153--168.
+\bibitem{even} M. Simanihuruk et al., \href{https://doi.org/10.1155/2021/8483926}{Even quadrilateral book construction} (2021), Theorem 5.
+\bibitem{survey} J. A. Gallian, \href{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf}{A dynamic survey of graph labeling}, version 29 (2026), pp. 20, 122, 180. The wheel attribution follows this survey.
+\bibitem{cube} M. Ba\v ca and M. Miller, \href{https://combinatorialpress.com/article/jcmcc/Volume\%20044/vol-044-paper\%2018.pdf}{On $d$-antimagic labelings of type $(1,1,1)$ for prisms}, JCMCC \textbf{44} (2003), 199--207.
+\end{thebibliography}
+
+\end{document}

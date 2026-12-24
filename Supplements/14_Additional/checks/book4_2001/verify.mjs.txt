@@ -1,0 +1,3 @@
+Both Laurent polynomial identities hold exactly.
+All 5 odd and 15 even small-order certificates checked.
+Raw graph replay checked all odd m=8t+5 through t=1000.

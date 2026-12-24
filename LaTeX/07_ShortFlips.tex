@@ -1,0 +1,279 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Short Flip Sequences and the Excess of Stable Cuts}{Short Flip Sequences and the Excess of Stable Cuts}
+
+\paperabstract{Starting with all vertices on one side of a cut, we flip one vertex at a time so that each flip increases the size of the cut. For every fixed $k\geq1$, we give a polynomial-time algorithm which finds a sequence of at most $\lfloor\frac{n}{2}\rfloor$ flips ending at a cut that cannot be improved by simultaneously moving at most $k$ vertices from each side. We prove that finding a shortest sequence ending at a stable cut is NP-hard even for connected simple bipartite graphs in which every degree is odd. We also prove that, for $n\geq\max\{6k-2,4k+4\}$, the minimum excess over half the number of edges among cuts of connected simple graphs of order $n$ that admit no such simultaneous improvement is exactly $k$.}{stable cut, local search, vertex cover, computational complexity}
+
+\section{Introduction}
+
+Let $G$ be a loopless multigraph with $n$ vertices and $m$ edges. The size of a cut $(X,Y)$ of $G$ is the number $e(X,Y)$ of edges with one end in each of $X$ and $Y$, counting multiplicities. A \emph{flip} moves one vertex to the other side of the cut. A cut is \emph{stable} if no flip increases its size. Starting at $(V(G),\varnothing)$, we consider sequences of flips each of which strictly increases the size of the cut. Such a sequence is \emph{maximal} if it ends at a stable cut. Let $s(G)$ be the minimum length of a maximal sequence.
+
+Cowen and West~\cite{cw} asked how few flips suffice to reach a stable cut. By considering a maximum cut, Kaul and West~\cite[p.~3 of the preprint]{kw} proved that $s(G)\leq\lfloor\frac{n}{2}\rfloor$. They asked how to find such a short sequence efficiently and how hard it is to determine $s(G)$.
+
+For a positive integer $k$, a \emph{$k$-switch} moves at most $k$ vertices from each side to the other side simultaneously. We call a cut \emph{$k$-switch-stable} if no $k$-switch increases its size. Even a $1$-switch may move two vertices. For example, if each side of a cut of $C_4$ consists of two consecutive vertices, the cut is stable, but exchanging the ends of a crossing edge increases its size from two to four.
+
+We show that for every fixed $k$ we can find, in polynomial time, a maximal sequence of length at most $\lfloor\frac{n}{2}\rfloor$ whose last cut is $k$-switch-stable. On the other hand, deciding whether $s(G)\leq K$ is NP-complete even for connected simple bipartite graphs of odd degrees. On these graphs every stable cut is $1$-switch-stable.
+
+Tuza~\cite[Problem~38]{Tuza} asked how large an excess over $\frac{m}{2}$ can be guaranteed by improving $k$-switches starting from an arbitrary cut of a connected graph. Since each improvement increases the size by at least one, the procedure always terminates. Conversely, a $k$-switch-stable cut may itself be the initial cut. Thus it suffices to determine the minimum excess of a $k$-switch-stable cut. For connected simple graphs of order $n\geq\max\{6k-2,4k+4\}$, we prove that this minimum is $k$. In particular, for fixed $k$, no positive linear excess can be guaranteed. Thus the largest constant $c(k)$ for which an excess of $c(k)n$ is guaranteed in Tuza's problem is zero.
+
+\section{The Gain of a Switch and Short Flip Sequences}
+
+For $S\subseteq V(G)$, let $e(S)$ be the number of edges in $G[S]$ and $d_S(v)$ the number of edges from $v$ to $S$. Given a cut $(X,Y)$, let $t(v)$ and $h(v)$ be the numbers of edges from $v$ to the opposite side and to its own side, respectively. Put $d(v)=t(v)-h(v)$. Then
+\begin{equation}\label{sum}
+ D:=\sum_{v\in V(G)}d(v)=4e(X,Y)-2m,
+\end{equation}
+since each crossing edge contributes two and each other edge contributes minus two.
+
+\begin{lemma}\label{gain}
+For $A\subseteq X$ and $B\subseteq Y$, the increase in the size of the cut obtained by moving all the vertices in $A\cup B$ is
+\begin{equation}\label{gain-formula}
+ -\sum_{v\in A\cup B}d(v)+2e(A,B)-2e(A)-2e(B).
+\end{equation}
+Consequently, the following statements hold.
+\begin{enumerate}[label=\rm(\roman*)]
+\item A cut is stable if and only if $d(v)\geq0$ for every vertex $v$.
+\item In a simple graph, a stable cut is $k$-switch-stable if every crossing edge has an end $v$ with $d(v)\geq2k$.
+\item In a simple graph of odd degrees, every stable cut is $1$-switch-stable.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The gain of flipping $v$ alone is $-d(v)$. In summing these gains, we count each edge with both ends moved twice, although its status does not change. Correcting the contributions of these edges gives~\eqref{gain-formula} and hence (i).
+
+For (ii), suppose $|A|,|B|\leq k$ and let $r$ be the number of vertices $v\in A\cup B$ with $d(v)\geq2k$. Each edge between $A$ and $B$ meets one of these vertices, each of which is incident with at most $k$ such edges. Thus $2e(A,B)\leq2kr\leq\sum_{v\in A\cup B}d(v)$. For (iii), every $d(v)$ is odd and hence positive. If $A$ and $B$ are both singletons, their two vertices contribute at least two to the sum and $e(A,B)\leq1$. The remaining cases follow from stability.
+\end{proof}
+
+\begin{lemma}\label{order}
+Let $(X,Y)$ be a stable cut with $d(x)>0$ for every $x\in X$. Then flipping the vertices of $X$ in any order gives a maximal sequence starting at $(V(G),\varnothing)$.
+\end{lemma}
+\begin{proof}
+Immediately before moving $x$, the set $S$ of vertices already moved is contained in $X\setminus\{x\}$. The gain of this flip is
+\[
+ d_{V(G)}(x)-2d_S(x)\geq d_Y(x)-d_X(x)=d(x)>0.
+\]
+The final cut is $(Y,X)$, which is stable by hypothesis.
+\end{proof}
+
+\begin{theorem}\label{algo}
+For every fixed positive integer $k$, given an $n$-vertex loopless multigraph by its edge list, one can find in polynomial time a sequence of at most $\lfloor\frac{n}{2}\rfloor$ improving flips from the trivial cut to a $k$-switch-stable cut.
+\end{theorem}
+\begin{proof}
+We first compute an auxiliary cut. Starting with the trivial cut, perform $k$-switches that strictly increase the lexicographically ordered pair
+\[
+ \big(e(X,Y),-\min\{|X|,|Y|\}\big).
+\]
+There are at most $(m+1)(\lfloor\frac{n}{2}\rfloor+1)$ possible values. At each iteration there are $O(n^{2k})$ choices of $A,B$, and~\eqref{gain-formula} can be evaluated in $O(n+m)$ time for each choice.
+
+At termination the cut is $k$-switch-stable. Let $X$ be a smaller side, breaking a tie arbitrarily. By \textbf{Lemma~\ref{gain}}(i), every $x\in X$ has $d(x)\geq0$. If $d(x)=0$, flipping $x$ preserves the size of the cut and decreases the size of a smaller side, a contradiction.
+
+We now start again at the trivial cut and output just the vertices of $X$ in any order. By \textbf{Lemma~\ref{order}}, all $|X|\leq\lfloor\frac{n}{2}\rfloor$ flips strictly improve the cut, and their last cut is the one computed above up to interchanging the two sides.
+\end{proof}
+
+If only stability is required, it suffices to use single flips in the auxiliary search. A scan of all edges and vertices then tests all possible moves in $O(n+m)$ time per iteration. The length bound is best possible for complete graphs, since the sizes of the two sides of a stable cut differ by at most one.
+
+\section{Optimizing the Number of Moves}
+\begin{lemma}\label{odd}
+If all degrees of $H$ are odd, then $s(H)$ is the minimum size of a shore of a stable cut.
+\end{lemma}
+\begin{proof}
+After $L$ flips the initially empty shore has at most $L$ vertices. Conversely, in a stable cut odd degree forces strict crossing majority everywhere. \textbf{Lemma~\ref{order}} can therefore be applied to either shore.
+\end{proof}
+
+\begin{theorem}
+Deciding $s(H)\le K$ is NP-complete even for connected simple bipartite graphs $H$ in which every degree is odd.
+\end{theorem}
+\begin{proof}
+A certificate is a list of at most $\min(K,|E(H)|)$ flips, since each flip adds at least one crossing edge. Each gain and final stability can be checked directly. We reduce from Vertex Cover~\cite{karp}. Delete isolates and handle edgeless inputs separately. Let $G$ be the resulting graph of order $n$ with at least one edge. Fix an integer $C\geq2$ and put $r_v=Cd_G(v)$, $f=\max_v r_v$ and $F=f+1$. We shall use $C=2$ for the reduction. Construct $H$ as follows.
+\begin{enumerate}
+\item Take vertices $a_0,\ldots,a_f$. For each $v$ create a vertex $x_v$ joined to $a_1,\ldots,a_{r_v}$ and to a partner $p_v$. Give $p_v$ two private leaves.
+\item For each edge $uv$ create $C$ distinct vertices with common neighborhood $\{x_u,x_v,a_0\}$. Denote their set by $B_{uv}$.
+\item Attach $L_i$ private leaves to $a_i$, choosing one of $F+3n+1$ and $F+3n+2$ to make its degree odd.
+\end{enumerate}
+Every $x_v$ has degree $2r_v+1$ and all other degrees are odd. The graph is bipartite. One part consists of $a_0$, all $x_v$, the leaves at the vertices $p_v$ and the leaves at $a_1,\ldots,a_f$. Moreover, $a_1$ is adjacent to every $x_v$, some $x_v$ is adjacent to all of $a_1,\ldots,a_f$, and any vertex in a set $B_{uv}$ joins $a_0$ to the same component. Thus $H$ is connected. When $C=2$, there are $F=O(n)$ vertices $a_i$, each with $O(n)$ leaves, and $2|E(G)|$ vertices in the sets $B_{uv}$. Hence $H$ is simple and has order $O(n^2)$.
+
+We claim, writing $\tau$ for the vertex cover number, that
+\begin{equation}\label{identity}
+ s(H)= F+n+2\tau(G).
+\end{equation}
+Given a vertex cover $S$ of $G$, put $a_0,\ldots,a_f$ and the vertices $x_v$ with $v\in S$ in $X$. Put every $p_v$ opposite $x_v$, every leaf opposite its neighbor and all the sets $B_{uv}$ in $Y$. Each vertex in $B_{uv}$ has $a_0$ and at least one of $x_u,x_v$ in $X$. Each $x_v$ has $r_v$ neighbors among $a_1,\ldots,a_f$ in $X$, another $r_v$ in the sets $B_{uv}$ in $Y$, and its remaining neighbor $p_v$ on the opposite side. Each $a_i$ has more than $n$ leaves and at most $n$ neighbors on its own side. The two leaves at $p_v$ ensure stability there. Thus the cut is stable and $|X|=F+n+2|S|$.
+
+Conversely, take a stable cut with $|X|$ minimum. By the upper bound, $|X|\leq F+3n$. Every $a_i$ belongs to $X$, since otherwise its leaves alone would give $|X|>F+3n$. Put $S=\{v:x_v\in X\}$ and let $u$ denote the number of edges of $G$ with neither end in $S$. Each $p_v$ and its two leaves contribute at least one vertex to $X$. For $v\in S$, the $r_v$ neighbors among $a_1,\ldots,a_f$ already give the largest possible number of neighbors of $x_v$ in $X$. Hence $p_v\in Y$, so $x_v$ and the two leaves at $p_v$ all lie in $X$.
+
+If neither end of an edge $vw$ belongs to $S$, every vertex of $B_{vw}$ has two neighbors in $Y$ and therefore lies in $X$. Adding one endpoint of each such edge to $S$ gives a vertex cover of size at most $|S|+u$. Consequently
+\[
+ |X|\geq F+n+2|S|+Cu\geq F+n+2(|S|+u)\geq F+n+2\tau(G).
+\]
+\textbf{Lemma~\ref{odd}} now gives~\eqref{identity}. In particular, $G$ has a vertex cover of size at most $k$ if and only if $s(H)\leq F+n+2k$.
+\end{proof}
+
+By \textbf{Lemma~\ref{gain}}(iii), the same decision problem remains NP-complete if we require the last cut to be $1$-switch-stable. The allowed moves in the sequence are still single flips.
+
+\section{The Excess of a Stable Cut under Simultaneous Switches}
+
+Throughout this section, $G$ is a connected simple graph of order $n\geq2$ and $(X,Y)$ is a $k$-switch-stable cut. Let $Z=\{v:d(v)=0\}$. Every $z\in Z$ has $t(z)=h(z)\geq1$ by connectedness. No crossing edge has both ends in $Z$, since moving its two ends would give a gain of two by~\eqref{gain-formula}.
+
+We first bound the number of vertices in $Z$ all of whose crossing neighbors have small values of $d$. The contribution of each such vertex to the bound depends on its degree within its own side.
+
+\begin{lemma}\label{charging}
+Let $U$ be a set of vertices on one side of the cut with $0<d(v)<2k$ for every $v\in U$. Let $W$ be a subset of $Z$ on the other side such that all crossing neighbors of each vertex in $W$ belong to $U$. Then
+\begin{equation}\label{strong}
+ |W|+\big|\{z\in W:h(z)>d_W(z)\}\big|\leq2\sum_{v\in U}\left\lfloor\frac{d(v)}{2}\right\rfloor .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $v\in U$ let $W_v=N(v)\cap W$. If $G[W_v]$ has an independent set of size greater than $\lfloor\frac{d(v)}{2}\rfloor$, choose such a set $I$ of size $\lfloor\frac{d(v)}{2}\rfloor+1\leq k$. Moving $v$ and the vertices of $I$ gives a gain of $2|I|-d(v)>0$ by~\eqref{gain-formula}. Thus $\alpha(G[W_v])\leq\lfloor\frac{d(v)}{2}\rfloor$.
+
+Every graph $H$ has an independent set of size at least $\sum_{x\in V(H)}\frac{1}{1+d_H(x)}$. Indeed, repeatedly choose a vertex of minimum degree and delete it together with its neighbors. If the chosen vertex has current degree $r$, each of the $r+1$ deleted vertices had original degree at least $r$. Their contributions sum to at most one, and the chosen vertices form an independent set.
+
+Applying this bound to $G[W_v]$ and summing over $v\in U$, we obtain
+\[
+ \sum_{v\in U}\left\lfloor\frac{d(v)}{2}\right\rfloor
+ \geq\sum_{v\in U}\sum_{z\in W_v}\frac{1}{1+d_{W_v}(z)}
+ \geq\sum_{z\in W}\frac{t(z)}{1+d_W(z)}.
+\]
+Here $z$ occurs in exactly $t(z)$ of the sets $W_v$, and $d_{W_v}(z)\leq d_W(z)\leq h(z)=t(z)$. Thus each term of the last sum is at least $\frac12$. If $z$ has a neighbor on its own side outside $W$, then $d_W(z)\leq t(z)-1$, and the term is at least one. This proves~\eqref{strong}.
+\end{proof}
+
+\begin{theorem}\label{excess}
+Let $k\geq1$ and $n\geq6k-2$. Every $k$-switch-stable cut of a connected simple graph with $n$ vertices and $m$ edges has size at least $\frac{m}{2}+k$. For every $n\geq\max\{6k-2,4k+4\}$, equality holds for some such graph and cut.
+\end{theorem}
+\begin{proof}
+Suppose that the cut has size less than $\frac{m}{2}+k$. By~\eqref{sum}, $D<4k$, and since $D$ is even, $D\leq4k-2$. Hence at most one vertex $w$ has $d(w)\geq2k$. If it exists, assume $w\in X$. For $S\in\{X,Y\}$, put
+\[
+ U_S=\{v\in S:0<d(v)<2k\},\quad p_S=|U_S|,\quad
+ L_S=\sum_{v\in U_S}\left\lfloor\frac{d(v)}{2}\right\rfloor,\quad
+ D_S=\sum_{v\in U_S}d(v).
+\]
+Since $d(v)\geq1$ on $U_S$, we have $p_S+L_S\leq D_S$ and $2L_S\leq D_S$.
+
+If $w$ does not exist, every crossing neighbor of a vertex in $X\cap Z$ belongs to $U_Y$. Hence $|X\cap Z|\leq2L_Y$ by \textbf{Lemma~\ref{charging}}. Similarly, $|Y\cap Z|\leq2L_X$. Thus
+\[
+ n\leq p_X+p_Y+2L_X+2L_Y\leq\frac{3}{2}D\leq6k-3,
+\]
+a contradiction.
+
+Now suppose that $w$ exists. Put $W=X\cap Z$. As before, all crossing neighbors of vertices in $W$ belong to $U_Y$. Since $w\in X\setminus W$, each neighbor of $w$ in $W$ contributes to the second term in~\eqref{strong}. Thus $|W|+d_W(w)\leq2L_Y$. On the other side, all crossing neighbors of vertices in $(Y\cap Z)\setminus N(w)$ belong to $U_X$, so this set has size at most $2L_X$. The remaining vertices in $Y\cap Z$ number at most
+\[
+ t(w)=d(w)+h(w)\leq d(w)+p_X+d_W(w).
+\]
+Adding these bounds and using $D_X+D_Y=D-d(w)$ gives
+\begin{align*}
+ n&\leq 1+d(w)+2p_X+p_Y+2L_X+2L_Y\\
+  &\leq 1+d(w)+2(D_X+D_Y)
+   =1+2D-d(w)\leq6k-3.
+\end{align*}
+This contradiction proves the lower bound.
+
+For equality, put one vertex $x$ in $X$ and one vertex $y$ in $Y$. Add $a$ further vertices to $X$ and $b$ further vertices to $Y$. Choose the parameters as follows.
+\[
+\begin{array}{c|cccc}
+ n&a&b&r&s\\ \hline
+ 2N+2&N&N&k&k\\
+ 2N+3&N+1&N&k&k-1
+\end{array}
+\]
+Join each added vertex to the opposite one of $x,y$. Among the added vertices in $X$ choose a matching of size $r$ and join each unmatched vertex in $X$ to $x$. Do the same in $Y$ with a matching of size $s$ and the vertex $y$. Add the edge $xy$ if $n$ is odd. Since $N\geq2k+1$, the matchings exist and at least one added vertex is adjacent to both $x$ and $y$. Thus the graph is connected.
+
+Each added vertex has one neighbor on either side. Writing $\epsilon=1$ for odd $n$ and $\epsilon=0$ for even $n$, we have
+\[
+ d(x)=b+\epsilon-(a-2r)=2k,\qquad
+ d(y)=a+\epsilon-(b-2s)=2k.
+\]
+Every crossing edge meets $x$ or $y$. Hence \textbf{Lemma~\ref{gain}}(ii) gives $k$-switch-stability, and~\eqref{sum} gives excess $k$.
+\end{proof}
+
+Together with \textbf{Theorem~\ref{algo}}, \textbf{Theorem~\ref{excess}} shows that the bound $\frac{m}{2}+k$ can also be attained or exceeded using at most $\lfloor\frac{n}{2}\rfloor$ improving single flips from the trivial cut.
+
+Even for connected bipartite graphs a balanced $k$-switch-stable cut can have bounded excess. Take two disjoint complete bipartite graphs with parts $A_0,B_1$ and $A_1,B_0$, each part of size $2k$. Put $A_0,A_1$ on one side of the cut and $B_0,B_1$ on the other. Choose $a\in A_0$ and $b\in B_0$, and add $2q$ common neighbors of $a,b$, placing $q\geq1$ on each side. The graph is bipartite with one part $A_0\cup B_0$. Each original vertex has $d(v)=2k$ and each new vertex has $d(v)=0$. By \textbf{Lemma~\ref{gain}}(ii) and~\eqref{sum}, this cut is $k$-switch-stable and has excess $4k^2$.
+
+\Needspace{23\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{cw} L.~J. Cowen and D.~B. West, Greedy vertex partition of a graph, Problem 382, \emph{Discrete Math.} \textbf{257} (2002).
+\bibitem{kw} H. Kaul and D.~B. West, \href{https://dwest.web.illinois.edu/pubs/flip.pdf}{Long local searches for maximal bipartite subgraphs}, \emph{SIAM J. Discrete Math.} \textbf{22} (2008), 1138--1144. \href{https://doi.org/10.1137/060666615}{doi:10.1137/060666615}.
+\bibitem{karp} R.~M. Karp, Reducibility among combinatorial problems, in \emph{Complexity of Computer Computations}, Plenum, 1972, 85--103.
+\bibitem{Tuza} Zs. Tuza, \href{https://www.brics.dk/LS/01/1/BRICS-LS-01-1.pdf}{\emph{Unsolved Combinatorial Problems, Part I}}, BRICS LS-01-1, 2001, Problem 38.
+\end{thebibliography}
+
+\end{document}

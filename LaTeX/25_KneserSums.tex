@@ -1,0 +1,175 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{On the Chromatic Sum of Kneser Graphs}{On the Chromatic Sum of Kneser Graphs}
+
+\paperabstract{We disprove the proposed formula for the chromatic sum of $KG(m,k)$ for every $k\geq5$ and $m\geq2k+1$. In particular, we give a three-coloring of $KG(11,5)$ of sum $833$, whereas the proposed value is $840$. We also show that the minimum average color in $KG(2k+r,k)$ tends to $\frac{3}{2}$ uniformly for $r\geq1$ with $r=o(\sqrt{k})$.}{Kneser graph, chromatic sum, intersecting family}
+
+\section{A Competing Three-coloring}
+The vertices of $KG(m,k)$ are the $k$-subsets of an $m$-element set, with disjoint pairs adjacent. Let $\Sigma$ denote the minimum sum of the colors over proper colorings by positive integers. Problem~1 in~\cite{AT} asks whether $\Sigma(KG(m,k))$ equals
+\[
+ g(m,k)=\binom{m+1}{k+1}-\frac{k-1}{2k+2}\binom{2k}{k}.
+\]
+One obtains this sum by assigning color one to a full star (all sets containing a prescribed point) and continuing on the remaining ground set with color indices increased by one. At $m=2k$ the graph is a matching and the local sum is $\frac{3}{2}\binom{2k}{k}$. At each preceding stage, every vertex contributes one and every vertex outside the star contributes its new color as well. This gives $g(m,k)=\binom{m}{k}+g(m-1,k)$ and hence the displayed formula.
+
+\begin{theorem}
+For $k\geq5$ and $m\geq2k+1$,
+\[
+ \Sigma(KG(m,k))\leq g(m,k)-\frac{k-4}{2k}\binom{2k-2}{k-1}.
+\]
+\end{theorem}
+\begin{proof}
+First take $m=2k+1$. Partition the ground set into $A,B$ of sizes $3,2k-2$ and choose $b\in B$. Give a vertex $X$ the following color.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Color & Condition\\ \midrule
+1 & $|X\cap A|\geq2$\\
+2 & $|X\cap A|=0$, or $|X\cap A|=1$ and $b\in X$\\
+3 & $|X\cap A|=1$ and $b\notin X$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Color one is intersecting inside $A$. Two members of color two either both contain $b$ or have at least $2k-1$ points of $B$ counted with multiplicity. Members of color three each use $k-1$ points of $B\setminus\{b\}$, a set of size $2k-3$. Thus every class is intersecting.
+
+Put $T=\binom{2k-2}{k-1}$. Exactly half of the $(k-1)$-subsets of $B$ contain $b$, so the three sizes are
+\[
+ n_1=3\binom{2k-2}{k-2}+\binom{2k-2}{k-3},\quad
+ n_2=\binom{2k-2}{k}+\frac{3T}{2},\quad n_3=\frac{3T}{2}.
+\]
+Writing $N=\binom{2k+1}k$ and $F=\binom{2k}{k-1}$, the star sum is $F+5(N-F)/2$. Its excess over $n_1+2n_2+3n_3$ is
+\[
+ \frac{3n_1+n_2-n_3-3F}{2}=\frac{k-4}{2k}T.
+\]
+Here we used $F=\binom{2k-2}{k-3}+2\binom{2k-2}{k-2}+T$ and $\binom{2k-2}{k}=\binom{2k-2}{k-2}=\frac{k-1}{k}T$. For larger $m$ remove $m-2k-1$ stars first. Both remaining colorings undergo the same shift, so the saving is unchanged.
+\end{proof}
+For $k=5$ the sizes are $196,161,105$. Thus $\Sigma(KG(11,5))\leq833<840=g(11,5)$.
+
+\section{The Asymptotic Average Color}
+The large bipartite subgraphs of Kneser graphs studied in~\cite{FF} suggest coloring two intersecting families at a time. The following observation allows us to repeat this argument on the remaining vertices.
+
+\begin{lemma}\label{average}
+Let $G$ be a nonempty vertex-transitive graph. If two disjoint independent sets cover a fraction $1-\epsilon>0$ of its vertices, then
+\[
+ \frac{\Sigma(G)}{|V(G)|}\leq \frac{3}{2}+\frac{2\epsilon}{1-\epsilon}.
+\]
+\end{lemma}
+\begin{proof}
+For any nonempty set $U$ of uncolored vertices, average the images of the two sets under all automorphisms of $G$. By transitivity each vertex occurs in the same number of images of their union. Some image therefore covers at least $(1-\epsilon)|U|$ vertices of $U$. Use the next two colors on the intersections with $U$, giving the smaller color to the larger intersection.
+
+Starting with $N=|V(G)|$, after $j$ pairs of colors at most $\epsilon^jN$ vertices remain. Since at least one vertex is colored at each stage, the procedure terminates. Within each pair the average color, after subtracting two for each preceding pair, is at most $\frac{3}{2}$. Each preceding pair adds two precisely to the vertices left uncolored after it. Thus the sum is at most $\frac{3}{2}N+2\sum_{j\geq1}\epsilon^j N$, as desired.
+\end{proof}
+
+\begin{proposition}
+Let $r\geq1$ with $r=o(\sqrt{k})$ and $N=\binom{2k+r}{k}$. Then
+\[
+ \frac{\Sigma(KG(2k+r,k))}{N}=\frac{3}{2}+O\left(\frac{r}{\sqrt{k}}\right)
+\]
+with an absolute implicit constant.
+\end{proposition}
+\begin{proof}
+The graph is regular of positive degree. Counting edges incident with an independent set shows that it has size at most $N/2$. Thus at least half the vertices have color at least two.
+
+Partition the ground set into sets $A,B$ as equally as possible. Take the family of $k$-sets containing more than half of $A$, and likewise for $B$. Each family is intersecting, and they are disjoint since $k<(2k+r)/2$. Every remaining $k$-set $X$ satisfies
+\[
+ k-\frac{|B|}{2}\leq |X\cap A|\leq\frac{|A|}{2}.
+\]
+This interval has length $\frac{r}{2}$. For each possible value of $|X\cap A|$, the number of choices is at most the product of the two central binomial coefficients of orders $|A|,|B|$, which is $O(2^{2k+r}/k)$ by Stirling's formula. Also
+\[
+ \binom{2k+r}{k}=\binom{2k}{k}\,2^r\prod_{j=1}^r\left(1-\frac{j}{2(k+j)}\right)
+ =\Omega\left(\frac{2^{2k+r}}{\sqrt{k}}\right),
+\]
+since the logarithm of the product is $-O(r^2/k)$ for $r\leq\sqrt{k}$. The two families therefore miss a fraction $\epsilon=O(r/\sqrt{k})$ of all vertices. Permutations of the ground set act transitively, so \textbf{Lemma~\ref{average}} gives the result when $\epsilon=o(1)$.
+\end{proof}
+
+For fixed $r\geq1$, we thus obtain a limiting average of $\frac{3}{2}$. The formula for $g$ gives $g(2k+r,k)/N\to 2-2^{-r-1}$, since $\binom{2k}{k}/N\to2^{-r}$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{AT} M. Alishahi and A. Taherkhani, \href{https://arxiv.org/abs/0802.1936}{A note on chromatic sum}, arXiv:0802.1936, version 2 (2009).
+\bibitem{FF} P. Frankl and Z. F\"uredi, \href{https://www.sciencedirect.com/science/article/pii/0095895686900845}{Extremal problems concerning Kneser graphs}, J. Combin. Theory Ser. B (1986).
+\end{thebibliography}
+
+\end{document}

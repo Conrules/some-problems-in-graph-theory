@@ -1,0 +1,15 @@
+physical 2 1 82 9 bipartite False PASS
+physical 2 1 98 10 bipartite True PASS
+physical 3 3 384 21 bipartite False PASS
+physical 3 3 438 22 bipartite True PASS
+physical 4 6 1204 37 bipartite False PASS
+physical 4 6 1246 38 bipartite True PASS
+physical 5 10 2814 57 bipartite False PASS
+physical 5 10 2964 58 bipartite True PASS
+physical 6 15 5808 81 bipartite False PASS
+physical 6 15 5896 82 bipartite True PASS
+physical 7 21 10514 109 bipartite False PASS
+physical 7 21 10808 110 bipartite True PASS
+physical 8 28 17882 141 bipartite False PASS
+physical 8 28 18028 142 bipartite True PASS
+PASS reduced instances 859

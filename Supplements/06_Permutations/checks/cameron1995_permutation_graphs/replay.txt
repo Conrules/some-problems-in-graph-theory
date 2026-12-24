@@ -1,0 +1,13 @@
+2 permutations 2 good at n>=8 0 weighted moment 0.5
+3 permutations 6 good at n>=8 0 weighted moment 0.4166666666666667
+4 permutations 24 good at n>=8 0 weighted moment 0.40625
+5 permutations 120 good at n>=8 0 weighted moment 0.4010416666666667
+6 permutations 720 good at n>=8 0 weighted moment 0.39644097222222224
+7 permutations 5040 good at n>=8 0 weighted moment 0.3927641369047619
+8 permutations 40320 good at n>=8 10930 weighted moment 0.3898712642609127
+exact E[(1/2)^T] 10 0.38568162060288524 limit 0.36787944117144233
+exact E[(1/2)^T] 20 0.3769473084904375 limit 0.36787944117144233
+exact E[(1/2)^T] 50 0.37153900460131056 limit 0.36787944117144233
+exact E[(1/2)^T] 100 0.3697141378209574 limit 0.36787944117144233
+exact E[(1/2)^T] 200 0.3687979775470304 limit 0.36787944117144233
+PASS 46232 permutations moment test; 36 good permutations direct fibre count

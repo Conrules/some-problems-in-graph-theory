@@ -1,0 +1,406 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\begin{document}
+
+\paperheading{Induced Subgraphs and Unions of Critical Graphs}{Induced Subgraphs and Unions of Critical Graphs}
+
+\paperabstract{For $k\geq4$, we prove that every graph of order $n\geq1$ contained in a $k$-critical graph is an induced subgraph of a $k$-critical graph of order at most $c_kn$. This answers a question of Stiebitz. Our bound takes into account the maximum order of an induced bipartite subgraph. We also give a deterministic construction with an order bound of $k+O(n\log(2+\log n))$. As an application, we answer a question of Erd\H{o}s on the maximum chromatic number $f(k,\ell)$ of the union of a $k$-critical graph and an $\ell$-critical graph. For $k,\ell\geq3$ with $(k,\ell)\neq(3,3)$, we prove that $f(k,\ell)=(k-1)(\ell-1)$. In particular, $f(4,4)=9$. We construct a graph in which a coloring extends precisely when it satisfies at least one of a given family of pairs of color requirements. We use this construction to attain the bound with two edge-disjoint critical graphs.}{critical graph, induced subgraph, graph coloring, union of graphs, independent set}
+
+\section{Introduction}
+
+All graphs are finite and simple. A graph $G$ is \emph{$k$-critical} if $\chi(G)=k$ and every proper subgraph of $G$ is $(k-1)$-colorable. We write $[s]=\{1,\ldots,s\}$ and $N_G[v]=N_G(v)\cup\{v\}$. All colorings are proper.
+
+Greenwell and Lov\'asz, and independently M\"uller, characterized the proper subgraphs of $k$-critical graphs. For $k\geq4$, a graph $H$ is such a subgraph if and only if $H$ is $(k-1)$-colorable and, for each $uv\in E(H)$, there is a $(k-1)$-coloring of $H-uv$ giving $u$ and $v$ the same color. See Jensen and Toft~\cite[Section~5.10]{JT} and Stiebitz, Schweser and Toft~\cite[Theorem~4.22]{SST}.
+
+If $\chi(H)\leq k-2$, we may give $u,v$ a new color. Toft showed that such an $H$ is contained in a $k$-critical graph of order at most $2\V{H}+d_k$~\cite[Section~5.10]{JT}. In 1987, Stiebitz~\cite{S} asked whether a linear bound holds in general~\cite[Problem~5.10]{JT}.
+
+Let $b(H)$ be the maximum order of an induced bipartite subgraph of $H$.
+
+\begin{theorem}\label{host}
+Let $k\geq4$ and let $H$ be a graph of order $n\geq1$ contained in some $k$-critical graph. Put $\epsilon=1$ if $H$ has an isolated vertex and $\epsilon=0$ otherwise. Set $N=n+\epsilon$ and $\beta=b(H)+\epsilon$. Then $H$ is an induced subgraph of a $k$-critical graph $G$ with
+\begin{equation}\label{size}
+ \V{G}\leq k-1+
+ \begin{cases}
+  9N-4\beta & \text{if } k=4,\\
+  \bigl(8+\lceil\log_2\min\{N,k-4\}\rceil\bigr)N-2\beta & \text{if } k\geq5.
+ \end{cases}
+\end{equation}
+If $\chi(H)\leq k-2$, then $\V{G}\leq k-1+6N$ suffices.
+\end{theorem}
+
+In 1994, Erd\H{o}s asked for the maximum $f(k,\ell)$ of $\chi(R\cup B)$ over all $k$-critical graphs $R$ and $\ell$-critical graphs $B$, with no restriction on their intersection. Jensen and Toft~\cite[Section~9.11, p.~160]{JT} observed that $f(k,\ell)\leq(k-1)(\ell-1)+1$ for $k,\ell\geq2$. Indeed, if $R$ and $B$ meet at $v$, color $R-v$ and $B-v$ with $k-1$ and $\ell-1$ colors, respectively. Use ordered pairs of colors, filling in missing coordinates arbitrarily, and give $v$ a new color. For disjoint graphs $\chi(R\cup B)=\max\{k,\ell\}$.
+
+Jensen and Toft noted that $f(3,3)=5$, since $K_5$ is the union of two $5$-cycles. They asked whether $f(4,4)=10$. We show that $f(4,4)=9$.
+
+\begin{theorem}\label{main}
+For $k,\ell\geq3$, $f(k,\ell)=(k-1)(\ell-1)$ except that $f(3,3)=5$. For $\min\{k,\ell\}\in\{1,2\}$, $f(k,\ell)=\max\{k,\ell\}$. Two edge-disjoint critical graphs attain each bound.
+\end{theorem}
+
+Suppose $1\leq k\leq\min\{2,\ell\}$. Then $R$ is a vertex or an edge. An $\ell$-coloring of $B$ extends to the union unless both ends of an edge of $R$ lie in $B$. In that case give one end a new color and use $\ell-1$ colors on the rest of $B$. Disjoint complete graphs attain the bound.
+
+By symmetry it remains to show that $f(q+1,r+1)=qr$ for $q\geq2$ and $r\geq3$. For the lower bound, we replace each vertex of an $r$-partite graph by a red $K_q$ and each edge by all blue edges between the corresponding cliques. If the neighborhoods of the ends of an original edge miss a common color in some $r$-coloring, we can give this color to the ends of any one of the corresponding blue edges after deleting it. This is precisely the coloring needed in the proof of \textbf{Theorem~\ref{host}}.
+
+\section{Induced Subgraphs of Critical Graphs}\label{sec:host}
+
+We use the following observation for both critical graphs in \textbf{Theorem~\ref{main}}.
+
+\begin{lemma}\label{retain}
+Let $J$ be a graph with $\chi(J)>s$ and let $F$ be a subgraph of $J$ without isolated vertices. If $J-e$ is $s$-colorable for each $e\in E(F)$, then $J$ has an $(s+1)$-critical subgraph containing $F$.
+\end{lemma}
+\begin{proof}
+Take a minimal subgraph $G$ of $J$ with $\chi(G)>s$. Deleting one vertex and giving it a new color shows that $\chi(G)=s+1$. Each edge $e$ of $F$ belongs to $G$, since otherwise $G\subseteq J-e$. Thus $G$ contains $F$.
+\end{proof}
+
+\subsection{Extending a coloring}\label{relation}
+
+Let $U$ be a set of vertices. A pair $(v,a)\in U\times[s]$ prescribes color $a$ at $v$. To force a monochromatic edge we shall require two compatible prescriptions to hold simultaneously. The following result also allows the prescribed colors to differ.
+
+\begin{theorem}\label{pair}
+Let $s\geq3$ and let $L,R$ be disjoint nonempty sets of indices. For each $i\in L\cup R$ fix $(v_i,a_i)\in U\times[s]$, and let $D\subseteq L\times R$. There is a graph $J$ containing $U$ as an independent set and a disjoint clique $P=\{p_1,\ldots,p_s\}$ such that, with $p_i$ colored $i$, a map $f:U\to[s]$ extends to an $s$-coloring of $J$ if and only if
+\[
+ f(v_i)=a_i\quad\text{and}\quad f(v_j)=a_j
+ \quad\text{for some }(i,j)\in D.
+\]
+Putting $m=|L|+|R|$ and $h=|\{i:a_i\ne1\}|$, we can take
+$|V(J)|\leq |U|+s+(s+1)m+2h$.
+\end{theorem}
+
+The bound does not depend on the number of compatible pairs. Repeated occurrences of a prescription on one side can be merged by taking the union of their sets of compatible indices on the other side.
+
+\begin{proof}
+Giving a vertex the list $S\subseteq[s]$ means joining it to all $p_j$ with $j\notin S$. Since the colors of $P$ are fixed, these edges give exactly the indicated restriction.
+
+For each $i\in L$ add a vertex $x_i$ with list $\{1,2\}$, and for each $i\in R$ add one with list $\{1,3\}$. We call $x_i$ a \emph{marker} and say that $i$ is selected if $x_i$ has color $1$. For $(i,j)\in (L\times R)\setminus D$ add the edge $x_ix_j$. Since the two lists meet only in $1$, these edges forbid precisely the simultaneous selections of incompatible indices.
+
+We force a selection on each side. On a side of size $p$, denote the color other than $1$ on the lists by $d$, and put $\{a,b\}=\{1,2,3\}\setminus\{d\}$. Add a path $z_1\ldots z_p$ and join its vertices bijectively to the $x_i$ on that side. Give its internal vertices the list $\{a,b,d\}$. For $p\geq2$, give $z_1$ the list $\{a,d\}$ and give $z_p$ the list $\{a,d\}$ if $p$ is even and $\{b,d\}$ otherwise. For $p=1$ give the only vertex the list $\{d\}$.
+
+With no selection, color $d$ is unavailable on the path. Alternating $a,b$ from $z_1$ gives the wrong color at $z_p$, and a single vertex has no available color. With exactly one selection, use $d$ at the neighbor of the selected vertex. Each remaining subpath can be colored alternately from its original end. These two assertions suffice since we need only realize one compatible pair.
+
+For each index $i$, we next obtain a vertex $y_i$ with two possible colors $a_i$ and $b_i$ such that $y_i$ has color $a_i$ precisely when $i$ is selected. Write $\{1,d\}$ for the list at $x_i$. Put $b_i=d$ if $a_i=1$ and $b_i=1$ otherwise. If $a_i=1$, take $y_i=x_i$. If $a_i=d$, add a neighbor $y_i$ of $x_i$ with the same list. Otherwise make a triangle on $x_i,y_i$ and a new vertex with respective lists $\{1,d\},\{1,a_i\},\{d,a_i\}$. When $x_i$ has color $1$, the vertex $y_i$ must take $a_i$. When $x_i$ has color $d$, the third vertex must take $a_i$ and $y_i$ takes $1$. Both choices extend, and at most $2h$ new vertices are used.
+
+Choose $c_i\in[s]\setminus\{a_i,b_i\}$. Add a clique $T_i$ of order $s-1$ complete to $v_i$. Give one vertex $w_i$ of $T_i$ the list $\{a_i,c_i\}$ and join it to $y_i$. Give the remaining vertices the list $[s]\setminus\{a_i\}$. If $i$ is selected, $w_i$ must take $c_i$, so $T_i$ uses all colors except $a_i$ and $v_i$ must take $a_i$. Conversely, if $f(v_i)=a_i$, use $c_i$ at $w_i$ and the other $s-2$ colors different from $a_i,c_i$ on the rest of $T_i$. If $f(v_i)\ne a_i$ and $i$ is unselected, use $a_i$ at $w_i$ and the colors outside $\{f(v_i),a_i\}$ on the rest.
+
+Every extension therefore selects a compatible pair satisfying both prescriptions. Given such a pair, select just its two indices and use the colorings above. In addition to $U$ and $P$ we used $m$ vertices $x_i$, $m$ path vertices, at most $2h$ vertices to obtain the $y_i$, and $(s-1)m$ vertices in the cliques.
+\end{proof}
+
+\subsection{Selecting the ends of an edge}\label{choose}
+
+We apply \textbf{Theorem~\ref{pair}} with all prescribed colors equal to $1$. In this case we can share the cliques used for repeated vertices. We can also reduce their orders when the colors of some vertices in the prescribed colorings are restricted.
+
+\begin{lemma}\label{embed}
+Let $s\geq3$ and let $F$ be a graph of order $N\geq2$ without isolated vertices. Let $X\subseteq V(F)$ and let $c$ be a coloring of $F[X]$ with colors in $\{2,\ldots,s\}$. Suppose that for each edge $e=uv$ there is an $s$-coloring $\varphi_e$ of $F-e$ such that
+\begin{equation}\label{witness}
+ \varphi_e(u)=\varphi_e(v)=1,\qquad
+ \varphi_e(x)\in\{1,c(x)\}\quad(x\in X).
+\end{equation}
+Orient the edges of $F$ so that every vertex of color $3$ in $X$ is a source and every vertex of color $2$ in $X$ is a sink. Let $m$ be the sum of the numbers of vertices of positive outdegree and of positive indegree. Put $Y=V(F)\setminus X$ and $y=|Y|$. Then $F$ is an induced subgraph of an $(s+1)$-critical graph $G$ with
+\begin{equation}\label{order}
+ \V{G}\leq s+N+2m+|X|+
+ \begin{cases}
+  2m_Y &\text{if }s=3,\\
+  (s-1)y &\text{if }s\geq4,
+ \end{cases}
+\end{equation}
+where $m_Y$ counts only the vertices in $Y$ in the definition of $m$. If $s\geq4$ and $y\geq s-3$, we may replace $(s-1)y$ by $(3+\lceil\log_2(s-3)\rceil)y$.
+\end{lemma}
+
+Such an orientation exists. Order the vertices in $X$ of color $3$ first and those in $X$ of color $2$ last, and direct every edge forward.
+
+\begin{proof}
+Take $U=V(F)$. For each vertex $v$ of positive outdegree use one left index at $v$, and for each vertex of positive indegree use one right index there. Write $L_v,R_v$ for their respective markers whenever present. A left index at $u$ and a right index at $v$ are compatible precisely when $u\to v$ is an arc. Use the clique $P$, the $m$ markers and the two paths from the proof of \textbf{Theorem~\ref{pair}}. We modify only the cliques enforcing color $1$.
+
+If $v$ has a list $D$ containing $1$, a single clique $T$ of order $|D|-1$ suffices for any group of its markers provided some $j\in D\setminus\{1\}$ differs from their unselected colors. Indeed, join $v$ to all of $T$, give one vertex $w$ the list $\{1,j\}$ and join it to the chosen markers. Give the other vertices the list $D\setminus\{1\}$. If any of these markers is selected then $w$ takes $j$ and $T$ uses all of $D\setminus\{1\}$. For the converse, if $v$ has color $1$, give $w$ color $j$. If $v$ has color $i\ne1$ and none of the markers is selected, give $w$ color $1$. In either case the remaining $|D|-2$ colors complete $T$.
+
+For $v\in X$, give $v$ the list $D=\{1,c(v)\}$ and take $j=c(v)$ with all its markers. This is possible by the orientation, and $T$ consists of just one vertex. For $v\in Y$, use $D=[s]$. If $s\geq4$, take $j=4$ with all its markers. If $s=3$, use a separate clique of order two for each marker, taking $j=3$ for $L_v$ and $j=2$ for $R_v$.
+
+Restore the edges of $F$ and denote the resulting graph by $J$. In an $s$-coloring of $J$, the two paths give selected markers $L_u,R_v$. Thus $uv\in E(F)$, whereas both $u$ and $v$ have color $1$, a contradiction. For an edge $e$ directed from $u$ to $v$, select just $L_u,R_v$. The edge $L_uR_v$ is absent. The two paths can be colored as above, and~\eqref{witness} and the observation about $T$ allow us to extend $\varphi_e$ to $J-e$.
+
+By \textbf{Lemma~\ref{retain}}, $J$ contains an $(s+1)$-critical graph $G$ containing $F$. As no edges were added within $V(F)$, we have $G[V(F)]=F$. Counting $P$, $F$, the markers, the paths and the cliques $T$ gives~\eqref{order}.
+
+For the remaining bound we show how to share cliques among vertices of $Y$.
+
+Assume $s\geq4$ and put $B=s-3\leq y$. We shall leave just one color of $S=\{4,\ldots,s\}$ available at each $v\in Y$, so that a triangle suffices for $T$. The color left at $v$ may depend on $\varphi_e$.
+
+Partition $Y$ into $\lceil\frac{y}{B}\rceil$ sets whose sizes differ by at most one. Each size $b$ satisfies $\frac{B}{2}\leq b\leq B$. Indeed, if there are $p\geq2$ sets, then $y\geq(p-1)B+1$, so $\lfloor\frac{y}{p}\rfloor\geq\lfloor\frac{B+1}{2}\rfloor$. For each set form a rooted binary tree by repeatedly splitting a nonsingleton set into two parts whose sizes differ by at most one. At the root add a clique of order $B-b$. At a nonroot node of size $t$ with parent of size $u$ add a clique of order $u-t$. A clique of order zero is empty. Give these vertices the list $S$ and join each of them to all vertices in its set and to all vertices of the cliques at its strict ancestors.
+
+The cliques on the path to a leaf $\{v\}$ form a clique of order $B-1$. Moreover, we may color the new cliques for any assignment of colors to $Y$, respecting all edges incident with the cliques. Indeed, at the root we may choose $B-b$ colors of $S$ unused on its set. If the $u$ colors left at a node of size $u$ include all colors of $S$ used on its set, then at most $t$ of them occur on a child of size $t$. Use $u-t$ of the others on the clique at this child. This preserves the required property, and cliques at incomparable nodes have no edges between them.
+
+For $v\in Y$ join the triangle $T$ also to the cliques on the path to $\{v\}$. Give $w$ the list $\{1\}\cup S$ and its two companions the list $[s]\setminus\{1\}$. Join $w$ to all markers of $v$. If $j$ is the one remaining color of $S$, this is precisely the preceding construction with $D=\{1,2,3,j\}$. For each $\varphi_e$ we first color the tree cliques and then the triangles. Thus the same proof applies to $J$ and $J-e$.
+
+Put $d=\lceil\log_2 B\rceil$. We claim that a tree on $b$ points uses at most $bd$ clique vertices. This is clear for $B=1$. Otherwise each split of a set of size $u$ contributes $u$ vertices to its two children, so the first $d-1$ levels of splits cost at most $(d-1)b$. If $b\leq2^{d-1}$, all leaves have been reached and the root costs $B-b\leq b$. If $b>2^{d-1}$, the $2^{d-1}$ sets at depth $d-1$ have size one or two, with exactly $b-2^{d-1}$ of size two. Thus the last splits and the root together cost $2(b-2^{d-1})+B-b\leq b$. Adding the $3y$ vertices of the triangles proves the last assertion of \textbf{Lemma~\ref{embed}}.\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{host}}]
+Put $s=k-1$. If $H$ is itself $k$-critical, take $G=H$. Otherwise $H$ is $s$-colorable. For each $e=uv\in E(H)$, an $s$-coloring of the given critical graph with $e$ deleted gives $u,v$ the same color, which we may take to be $1$.
+
+If $H$ has isolated vertices, add one vertex adjacent precisely to them and call the resulting graph $F$. Otherwise put $F=H$. The added star is disjoint from the nontrivial components of $H$. For an old edge deletion color the star properly. For a new edge deletion give its ends color $1$ and the other leaves color $2$, and color the nontrivial components of $H$ properly. Thus $F$ has order $N$, has no isolated vertices and admits the required colorings with $X=\varnothing$.
+
+If $\chi(H)\leq s-1$, color $F$ with colors in $\{2,\ldots,s\}$. For each edge deletion change only the colors of its ends to $1$. Apply \textbf{Lemma~\ref{embed}} with $X=V(F)$ and $m\leq2N$ to obtain $\V{G}\leq s+6N$. If $s=3$, all vertices are sources or sinks, so $m=N$ and \eqref{order} gives $\V{G}\leq3+4N$. In either case~\eqref{size} follows from $\beta\leq N$.
+
+Suppose now that $\chi(H)=s$. We have $b(F)=\beta$, since a largest induced bipartite subgraph contains every isolated vertex of $H$. Order one part of such a subgraph of $F$ first and the other part last, and direct all edges forward. The vertices of these two parts are sources or sinks, so $m=m_Y\leq2N-\beta$. For $s=3$, \eqref{order} gives $3+N+4m\leq3+9N-4\beta$. In particular, taking the two largest classes of a $3$-coloring gives $\beta\geq N-\lfloor\frac{N}{3}\rfloor$, so $3+5N+4\lfloor\frac{N}{3}\rfloor$ vertices suffice. For $s\geq4$ we have $y=N\geq s$. With $X=\varnothing$, the last assertion of \textbf{Lemma~\ref{embed}} gives
+\[
+ \V{G}\leq s+N+2(2N-\beta)+(3+\lceil\log_2(s-3)\rceil)N.
+\]
+Since $s-3=k-4\leq N$, this is~\eqref{size}. In particular, $\lceil\log_2(s-3)\rceil\leq s-4$ gives $\V{G}\leq s+(s+4)N-2\beta$.
+\end{proof}
+
+\section{Independent Blow-ups and the Lower Bound}\label{lower}
+
+An \emph{independent blow-up} of a graph $H$ is obtained by replacing each vertex $v$ by a nonempty independent set of copies of $v$, and joining two vertices in distinct sets if and only if the corresponding vertices of $H$ are adjacent. Only the set of vertices with more than one copy matters in the following lemma.
+
+\begin{lemma}\label{blow}
+Let $s\geq3$ and let $F$ be an independent blow-up of $H$. Let $S$ be the set of vertices of $H$ with at least two copies. For $uv\in E(H)$, form $H_{uv,S}$ by deleting the vertices in $\{u,v\}\setminus S$ from $H$ and adding one vertex adjacent precisely to the remaining vertices in $N_H(u)\cup N_H(v)$. Then $F$ is a proper induced subgraph of an $(s+1)$-critical graph if and only if $H$ and all the graphs $H_{uv,S}$ are $s$-colorable.
+
+In particular, every independent blow-up of $H$ has such an embedding if and only if for each $uv\in E(H)$ there is an $s$-coloring of $H$ in which some color is missing on $N_H(u)\cup N_H(v)$.
+\end{lemma}
+\begin{proof}
+By the characterization in the introduction and \textbf{Theorem~\ref{host}}, it is necessary and sufficient that $F$ and all its single-edge contractions be $s$-colorable. Indeed, coloring the contracted graph amounts to giving the ends of the deleted edge the same color. The embedding is proper since $F$ is $s$-colorable. If $F$ is empty, we can take $K_{s+1}$.
+
+An independent blow-up preserves the chromatic number, since we may color all copies alike and recover the original graph by taking one copy of each vertex. Contracting an edge between copies of $u$ and $v$ leaves another copy of an end precisely when that end belongs to $S$. The contracted vertex sees all remaining copies of the neighbors of either end. Thus the contracted graph is an independent blow-up of $H_{uv,S}$.
+
+For the last assertion, take two copies of each vertex. The new vertex of $H_{uv,V(H)}$ needs a color missing on the two neighborhoods. Conversely, such a coloring extends to this vertex, and deleting any of the original vertices preserves colorability. If $H$ is edgeless all the required graphs are edgeless.
+\end{proof}
+
+\begin{lemma}\label{replace}
+Let $H_0$ be a graph without isolated vertices satisfying the last condition in \textbf{Lemma~\ref{blow}} with $s$ colors. Let $U$ be an independent set of $H_0$ and let $d\geq0$ be an integer. Replace each vertex of $U$ by a clique of order $d+1$, joining all its vertices to the old neighbors. The resulting graph $H$ satisfies the same condition with $s+d$ colors and $\alpha(H)=\alpha(H_0)$.
+\end{lemma}
+
+\begin{proof}
+Keep one original vertex in each clique and give the other $d$ vertices the colors $s+1,\ldots,s+d$, one each. This works for every $s$-coloring of $H_0$ since $U$ is independent. For an edge of $H$ coming from $uv\in E(H_0)$, use the coloring for $uv$. The missing color is absent also at $u$ and $v$, since they are adjacent. Hence it is still missing on the two neighborhoods in $H$. For an edge inside the clique replacing $u$, choose any neighbor $v$ of $u$ in $H_0$. The same argument applies since $N_{H_0}[u]\subseteq N_{H_0}(u)\cup N_{H_0}(v)$. Finally, $H$ contains $H_0$ and an independent set uses at most one vertex of each clique.
+\end{proof}
+
+\begin{lemma}\label{square}
+Let $t\geq3$ and put $n=3t-1$. There is a tripartite graph $H_0$ of order $n^2$ without isolated vertices satisfying the last condition in \textbf{Lemma~\ref{blow}} with three colors and $\alpha(H_0)=nt$.
+\end{lemma}
+
+\begin{proof}
+On $\mathbb Z_n$ join two residues in a graph $A$ if their difference lies in $D=\{t,\ldots,2t-1\}$. Since $D=-D$ in $\mathbb Z_n$, this is well defined. Any $t$ consecutive residues are independent in $A$. Let $V(H_0)=\mathbb Z_n^2$. Join two pairs if their entries are adjacent in $A$ in both coordinates and differ by $\pm t$ in at least one coordinate. In particular, $(x,y)$ is adjacent to $(x+t,y+t)$.
+
+For any edge of $H_0$, choose a coordinate in which its ends differ by $\pm t$. After a translation and possibly interchanging the ends, their entries are $0,t$. The sets
+\[
+ N_A(0)=\{t,\ldots,2t-1\},\qquad
+ N_A(t)=\{2t,\ldots,3t-2,0\},\qquad
+ \{1,\ldots,t-1\}
+\]
+are independent and partition $\mathbb Z_n$. Color each pair according to the set containing its entry in the chosen coordinate. This is a proper coloring and neither end has a neighbor of the third color.
+
+The pairs with first coordinate in $\{0,\ldots,t-1\}$ form an independent set of size $nt$. For the reverse inequality, let $I$ be an independent set. Since $3t\equiv1\pmod n$, we may list the rows in the order $0,t,2t,\ldots,(n-1)t$ modulo $n$. Put $S_i=\{y:(it,y)\in I\}$ and $s_i=|S_i|$ for $i\in\mathbb Z_n$.
+If $it$ and $jt$ are adjacent in $A$, then $S_j$ is disjoint from $S_i+t$, whence
+\begin{equation}\label{rows}
+ s_i+s_j\leq n.
+\end{equation}
+For consecutive rows, $S_{i+1}$ is disjoint from $S_i+D$. If $S_i$ is nonempty, then $|S_i+D|\geq\min\{n,s_i+t-1\}$. Indeed, starting with $S_i+t$, taking the union with the translate by $1$ increases the size by at least one until all residues occur. After $t-1$ such operations we obtain $S_i+D$. Hence
+\begin{equation}\label{adjrows}
+ s_i+s_{i+1}\leq2t\quad\text{whenever both rows meet }I.
+\end{equation}
+
+If every $s_i\leq2t$, then~\eqref{adjrows} holds also for a pair containing an empty row. Summing around the cycle gives $2|I|\leq2nt$. Suppose now that some $s_i>2t$. By~\eqref{rows}, the first coordinates of all such rows form an independent set in $A$. We may translate these coordinates into $\{0,\ldots,t-1\}$ with $s_0>2t$. Indeed, first translate one of them to $0$. All have representatives in $[-t+1,t-1]$. The largest and smallest differ by at most $2t-2$, so their difference is less than $t$ by independence. Now translate the smallest to $0$.
+
+Since $3t\equiv1\pmod n$, every index $i$ with $s_i>2t$ is now a multiple of three in $\{0,\ldots,n-1\}$. Group the indices into the pair $(0,1)$ and the $t-1$ triples $(3j-1,3j,3j+1)$, $1\leq j\leq t-1$. The pair contributes at most $n$ by~\eqref{rows}. If $s_{3j}>2t$, both neighboring rows are empty by~\eqref{adjrows}, and the triple contributes at most $n$. Otherwise the first two rows together contribute at most $2t$ by~\eqref{adjrows} or the bound on each individual row. The last row has first coordinate $j+t\in D$, so $s_{3j+1}\leq n-s_0<t$ by~\eqref{rows}. Again the triple contributes at most $3t-1=n$. Thus $|I|\leq nt$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in \textbf{Theorem~\ref{main}}]
+Put $t=q+1$ and $n=3t-1$. In \textbf{Lemma~\ref{square}}, replace each vertex with first coordinate in $\{0,\ldots,t-1\}$ by a clique of order $r-2$. By \textbf{Lemma~\ref{replace}}, the resulting graph $H$ satisfies the coloring condition with $r$ colors and
+\[
+ \V{H}=n^2+(r-3)nt=n(rt-1),\qquad \alpha(H)=nt.
+\]
+Let $F$ be the independent blow-up of $H$ with $q$ copies of each vertex. Put $M=\V{F}=qn(rt-1)$. By \textbf{Lemma~\ref{blow}}, $F$ is an induced subgraph of an $(r+1)$-critical graph $B$. We call its edges blue.
+
+In fact we can take $\V{B}\leq r+9M$. For each edge of $F$, lift the coloring from \textbf{Lemma~\ref{replace}} for the corresponding edge of $H$ to all copies. Give the ends of the deleted edge the missing color $i\in[3]$ and then interchange colors $1$ and $i$ throughout. This gives~\eqref{witness} with $X$ consisting of all copies of the new vertices in \textbf{Lemma~\ref{replace}}, since each of these vertices keeps its fixed color in $\{4,\ldots,r\}$ unless recolored $1$. Thus $y=qn^2$. For $r\geq4$, \textbf{Lemma~\ref{embed}} with $m\leq2M$ gives at most $r+6M+(r-2)qn^2\leq r+9M$ vertices, since $(r-2)n\leq3(rt-1)$. For $r=3$, order the rows with first coordinates in $[0,t-1]$ first and those in $[t,2t-1]$ last, and direct all edges forward. The first and last sets are independent, so $m\leq2M-2qnt$ and~\eqref{order} gives $\V{B}\leq3+9M-8qnt$.
+
+Make the $q$ copies of each vertex of $H$ into a red clique. To order the cliques, label the vertices of $H$ by $(x,j,y)$, where $(x,y)$ is the original vertex and $j$ runs from $1$ to $r-2$ if $0\leq x<t$, and is $1$ otherwise. In lexicographic order, consecutive vertices are nonadjacent. Indeed, their first coordinates are equal or consecutive, and at a change of $j$ in the same row the last coordinate goes from $n-1$ to $0$, so the two vertices do not replace the same vertex.
+
+Join successive red cliques in this order by single red edges forming a matching, which is possible since $q\geq2$. Add a vertex $z$ outside $B$ and join it by red edges to all vertices of the cliques not covered by the matching. Let $J$ be the resulting red graph. In a $q$-coloring of $J$, each clique must use the color of $z$ at an end of a matching edge. Each matching edge can account for at most one clique and there is one fewer such edge than cliques. Thus $\chi(J)>q$.
+
+For an edge $e$ inside a red clique, we color $J-e$ as follows. Give $z$ color $1$ and use the other $q-1$ colors on that clique, giving the ends of $e$ the same color. In each other clique use color $1$ at the end of the matching edge leading towards the clique containing $e$. Give the remaining vertices of that clique distinct colors from $\{2,\ldots,q\}$. Each matching edge has just one end of color $1$ since the matching edges are disjoint, and no neighbor of $z$ has color $1$.
+
+By \textbf{Lemma~\ref{retain}}, $J$ has a $(q+1)$-critical subgraph $R$ containing all the red cliques. Thus $R$ and $B$ are edge-disjoint and $\V{R\cup B}\leq r+9M+1$. An independent set in their union meets each red clique at most once and the corresponding vertices of $H$ form an independent set. Since $t=q+1$,
+\[
+ M-(qr-1)\alpha(H)=qn(rt-1)-(qr-1)nt=n(t-q)=n>0.
+\]
+Thus $qr-1$ independent sets cannot cover $V(F)$. Hence $\chi(R\cup B)\geq qr$. For $q=r=3$ we have $t=4$ and $n=11$. The two graphs have $M=363$ common vertices and their union has at most $4+9M-8qnt=2215$ vertices.
+\end{proof}
+
+\section{The Upper Bound for Unions of Critical Graphs}\label{upper}
+
+Suppose to the contrary that $\chi(G)>qr$, where $G=R\cup B$, $R$ is $(q+1)$-critical and $B$ is $(r+1)$-critical. We call the edges of $R$ red and those of $B$ blue. Then $V(G)$ cannot be partitioned into $r$ sets each inducing a $q$-colorable subgraph, since we could use a different set of $q$ colors on each part.
+
+\begin{lemma}\label{same}
+We have $V(R)=V(B)$ and $E(R)\cap E(B)=\emptyset$. Let $uv\in E(B)$ and let $d$ be an $r$-coloring of $B-uv$. Then $u$ and $v$ belong to the same color class $T$ of $d$. Moreover, $R[T]$ is $q$-colorable and every $q$-coloring of $R[T]$ gives $u$ and $v$ the same color.
+\end{lemma}
+
+\begin{proof}
+Since $\max\{q+1,r+1\}\leq qr$, $R$ and $B$ meet. If at most one red edge has both ends in $V(B)$, then $r+1$ colors suffice for $G[V(B)]$. Indeed, if such an edge exists, we may give one end a color of its own and use $r$ colors on the rest of $B$. The proper subgraph $R-V(B)$ of $R$ takes $q$ new colors, contradicting $q+r+1\leq qr<\chi(G)$. By symmetry, at least two blue edges have both ends in $V(R)$.
+
+Since $B$ is not $r$-colorable, $d(u)=d(v)$. Extend $d$ arbitrarily to $V(G)\setminus V(B)$. At least one blue edge with both ends in $V(R)$ remains in $B-uv$. Hence each color class of $d$ misses a vertex of $R$ and can be colored with $q$ colors using only the red edges. Here we regard vertices outside $R$ as isolated in the red graph.
+
+The only blue edge with both ends in the same class is $uv$. Thus every $q$-coloring of the red graph on $T$ gives $u$ and $v$ the same color, for otherwise all $r$ classes would induce $q$-colorable subgraphs of $G$. It follows that $uv$ is not red and both ends belong to $V(R)$, since we could change the color of an isolated vertex. As $B$ has no isolated vertices, $V(B)\subseteq V(R)$. Interchanging $R$ and $B$ gives the reverse inclusion.
+\end{proof}
+
+We next show how a coloring of $R-w$ behaves on the blue neighborhoods of the neighbors of $w$.
+
+\begin{lemma}\label{move}
+Let $w\in V(G)$ and let $c$ be a $q$-coloring of $R-w$. For each $u\in N_G(w)$, all vertices of $N_B[u]\setminus\{w\}$ have color $c(u)$.
+\end{lemma}
+
+\begin{proof}
+Let $v\in N_B(u)\setminus\{w\}$ and let $d$ and $T$ be as in \textbf{Lemma~\ref{same}} for $uv$. If $w\notin T$, then $c(u)=c(v)$ by restriction to $T$. In particular, this holds whenever $wu$ is blue, since $wu$ remains in $B-uv$. This part of the argument also holds with red and blue interchanged.
+
+Suppose that $w\in T$. Then $wu$ is red and $N_R(w)\subseteq T$. Indeed, for each $a\in N_R(w)\setminus\{u\}$, apply the preceding argument to the red path $uwa$ and the $r$-coloring of $B-u$ given by $d$. We obtain $d(a)=d(w)$.
+
+If $c(u)\neq c(v)$, then $c$ colors $G[T\setminus\{w\}]$ properly, since $uv$ is the only blue edge in $T$. We move $w$ to another class of $d$. Choose $b\in N_B(w)$. Since $r\geq3$, there is a class $A$ other than $T$ missing $b$. Take a $q$-coloring $h$ of $R-b$. For each $z\in A\cap N_B(w)$ the blue path $bwz$ gives $h(z)=h(w)$ by the first paragraph. Since $w$ has no red neighbor in $A$, use $h$ on $A$ and give $w$ any color other than $h(w)$. All $r$ parts now induce $q$-colorable subgraphs of $G$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in \textbf{Theorem~\ref{main}}]
+Fix $uv\in E(B)$ and let $d$ and $T$ be as in \textbf{Lemma~\ref{same}}. Put $X=N_R(u)\cap T$. Since $uv$ is not red, $v\notin X$. We move $X$ from $T$ to any other class $A$ of $d$. Since $u$ is isolated in $R[T\setminus X]$, we may change its color in a $q$-coloring of $R[T\setminus X]$ to separate $u$ and $v$. As $uv$ is the only blue edge in $T$, this gives a $q$-coloring of $G[T\setminus X]$.
+
+Let $c$ be a $q$-coloring of $R-u$. Neither $A$ nor $X$ contains a blue edge. Moreover, for each $p\in X$, we have $N_R(p)\subseteq T$ by applying the first paragraph of the proof of \textbf{Lemma~\ref{move}} to $d$ on $B-u$ and the red edge $up$. Hence every edge $pz$ with $p\in X$ and $z\in A$ is blue. Applying \textbf{Lemma~\ref{move}} to the red edge $up$ and the blue edge $pz$, we obtain $c(p)=c(z)$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+ vertex/.style={circle,fill=black,inner sep=0pt,minimum size=4.1pt},
+ blueedge/.style={draw=teal,line width=1.05pt},
+ rededge/.style={draw=ember,line width=1.05pt,dashed}]
+ \draw[fill=black!3,draw=muted,rounded corners=3pt] (0,0) rectangle (3.8,1.5);
+ \draw[fill=water,draw=teal,rounded corners=3pt] (4.65,0) rectangle (11,1.5);
+ \draw[teal,densely dotted] (7.85,.08)--(7.85,1.42);
+ \node at (1.9,1.17) {$T\setminus X$};
+ \node at (6.25,1.17) {$X$};
+ \node at (9.42,1.17) {$A$};
+ \foreach \i/\x in {v/.85,u/2.95,p/6.25,z/9.42}
+   \node[vertex,label={[label distance=0pt]below:$\i$}] (\i) at (\x,.64) {};
+ \draw[blueedge] (v)--(u) (p)--(z);
+ \draw[rededge] (u)--(p);
+ \node at (1.9,-.35) {Give $u,v$ distinct colors};
+ \node at (6.25,-.35) {Use $\pi\circ c$};
+ \node at (9.42,-.35) {Use $c$};
+\end{tikzpicture}
+\caption{The two classes after moving $X=N_R(u)\cap T$. The dashed edge is red and the solid edges are blue. For every blue edge $pz$ with $p\in X$ and $z\in A$, we have $c(p)=c(z)$.}
+\label{fig:move}
+\end{figure}
+
+Since $q\geq2$, we may take a fixed-point-free permutation $\pi$ of $[q]$. Use $c$ on $A$ and $\pi\circ c$ on $X$, as in Figure~\ref{fig:move}. Since $\pi(c(p))\neq c(z)$ for every edge $pz$ between the two sets, $G[A\cup X]$ is $q$-colorable. Thus all $r$ parts induce $q$-colorable subgraphs of $G$, a contradiction.
+\end{proof}
+
+\section{A Uniform Order Bound}\label{uniform}
+
+We now bound the order of the critical graph when $k$ varies with $n$. All logarithms in this section are natural.
+
+\begin{theorem}\label{small}
+Let $k\geq4$ and let $H$ be a graph of order $n\geq1$ contained in a $k$-critical graph. Then $H$ is an induced subgraph of a $k$-critical graph of order at most $k+O(n\log(2+\log n))$, where the implicit constant is absolute.
+\end{theorem}
+
+In Section~\ref{choose}, the cliques on a tree allow every assignment of colors to its leaves. For each edge $e$, however, we need only extend one coloring $\varphi_e$. We shall assign a distinct index to each color class other than the class of color $1$, as follows.
+
+\begin{lemma}\label{assign}
+Let $U$ be a set of $b$ elements, where $1\leq b\leq N$ and $N\geq2$. Suppose we are given at most $N^2$ pairs $(A,\mathcal C)$, where $A\subseteq U$, $1\leq |A|\leq2$, and $\mathcal C$ is a family of disjoint nonempty subsets of $U\setminus A$. There are $b$ partitions $\pi_1,\ldots,\pi_b$ of $U$ with $O(b\log(2+\log N))$ parts in total such that for each pair we can assign distinct indices to the members of $\mathcal C$. If $C$ is assigned $j$, no part of $\pi_j$ meets both $A$ and $C$.
+\end{lemma}
+
+\begin{proof}
+Construct $\pi_b,\ldots,\pi_1$ in this order. Before constructing $\pi_t$, each pair has at most $t$ unassigned sets. This holds initially by disjointness. We choose $\pi_t$ so that for each pair with exactly $t$ unassigned sets, one of them misses all the parts meeting $A$. Assign $t$ to one such set for each of these pairs. This leaves at most $t-1$ unassigned sets for every pair.
+
+If $\sqrt t<4\log(2N)$, take parts of size at most $\lceil\frac{t}{2}\rceil$, all but possibly one of this size. The parts meeting $A$ contain at most $2(\lceil\frac{t}{2}\rceil-1)<t$ elements outside $A$. Thus they miss at least one of the $t$ disjoint sets.
+
+Otherwise put $a=\max\{4,\lceil\frac{8b}{t\log t}\rceil\}$. We construct a map $U\to[a]$ and use its nonempty fibers as parts. For a pair with $t$ unassigned sets $C_1,\ldots,C_t$, count the maps for which the image of $A$ meets the image of every $C_i$. Once the map on $A$ is fixed, at most $a^{|C_i|}-(a-2)^{|C_i|}$ maps on $C_i$ are possible. By disjointness, the number of maps counted for this pair is at most
+\[
+ a^b\prod_{i=1}^t\bigl(1-(1-\frac{2}{a})^{|C_i|}\bigr)
+ \leq a^b\exp\bigl(-t(1-\frac{2}{a})^{\frac{b}{t}}\bigr)
+ \leq a^b e^{-\sqrt t}.
+\]
+The first inequality follows from $1-x\leq e^{-x}$ and the arithmetic-geometric mean inequality, since $\sum_i|C_i|\leq b$. For the second, $a\geq4$ implies $\log(1-\frac{2}{a})\geq-\frac{4}{a}$, so $(1-\frac{2}{a})^{\frac{b}{t}}\geq\exp(-\frac{4b}{at})\geq\frac{1}{\sqrt{t}}$.
+
+The total count, with multiplicities, is less than $a^b$ since $N^2e^{-\sqrt t}<1$. Assign the elements of $U$ one at a time. At each assignment choose the image minimizing the number of counted maps extending the partial map. The $a$ choices partition the current collection, so each assignment reduces the count to at most $\frac{1}{a}$ of its previous value. After $b$ assignments the count is zero, as required.
+
+To count the extensions for a given pair, first fix the images of the remaining elements of $A$. If $A$ uses $d$ images and $C_i$ has $u$ elements whose images are still unspecified, its contribution is $a^u$ if its image already meets that of $A$, and $a^u-(a-d)^u$ otherwise. Multiply over $i$, allow all images on the other unassigned elements and sum over the choices for $A$.
+
+For $t<16\log^2(2N)$ we used at most $1+\frac{2b}{t}$ parts, and otherwise at most $4+\frac{8b}{t\log t}$. Summing over $1\leq t\leq b$, the first range contributes $O(b\log(2+\log N))$ by the harmonic sum, and the second contributes $O(b\log(2+\log b))$ by integration.\qedhere
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{small}}]
+As in the proof of~\eqref{size}, we may assume $\chi(H)=s=k-1$, so $s\leq N$. We may also assume $s\geq7$ by~\eqref{size}. Keep $F$, the clique $P$, the markers and the two paths of Section~\ref{choose}. We replace the cliques $T$ as follows.
+
+Partition $V(F)$ into sets of size $\lfloor\frac{s}{2}\rfloor$, allowing a smaller last set. For each such set $U$ of size $b$ and each edge $e=uv$ meeting $U$, put $A=U\cap\{u,v\}$. Let $\mathcal C$ consist of the nonempty color classes of $\varphi_e$ on $U$ other than the class of color $1$. Apply \textbf{Lemma~\ref{assign}} to these pairs.
+
+For each set $U$ add a separate clique of order $s$ sharing just the vertex $p_1$ with $P$. Label $b+1$ of its other vertices $h,j_1,\ldots,j_b$. Lists in this paragraph refer to the colors at the indicated vertices of this clique. Join every $v\in U$ to all vertices of this clique except $p_1,j_1,\ldots,j_b$. Add a vertex $w_v$ with list $\{1,h\}$ adjacent to all markers of $v$. For each part $D$ of $\pi_i$ add one vertex with list $\{h,j_i\}$ adjacent to both $v$ and $w_v$ for every $v\in D$.
+
+If a marker of $v$ is selected, $w_v$ must have color $h$. For each $i$, the vertex corresponding to the part of $\pi_i$ containing $v$ must then have color $j_i$. This leaves only color $1$ at $v$.
+
+Conversely, for $\varphi_e$ select just the two markers for the directed edge $e$ as before. If $e$ misses $U$, put $A=\emptyset$ and assign distinct indices to the nonempty classes on $U$ other than color $1$ arbitrarily. In either case give each assigned $j_i$ the color of its class. Give $h$ a color outside $\{1,2,3\}$ unused on $U$, possible since $b+3<s$, and complete the clique. Give $w_v$ color $h$ for $v\in A$ and color $1$ otherwise. For $D\in\pi_i$ meeting $A$, use color $j_i$ on the corresponding vertex. This color is absent on $D$ by the assignment, or on all of $U$ if $i$ was unused. For every other part use color $h$. Thus the extension is proper.
+
+Thus the two paths force adjacent vertices of color $1$ in any $s$-coloring, whereas every $\varphi_e$ extends after deleting $e$. By \textbf{Lemma~\ref{retain}} we obtain the required critical graph. There are $O(1+\frac{N}{s})$ cliques of order $s$, so these cliques, the paths, the markers and the vertices $w_v$ together use $O(N)$ vertices. Summing \textbf{Lemma~\ref{assign}} over the sets $U$ and using $N\leq2n$ proves the bound.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{3}
+\bibitem{JT} T.~R.~Jensen and B.~Toft, \Doi{10.1002/9781118032497}{Graph Coloring Problems}, Wiley, 1995, Sections~5.10 and~9.11, pp.~104 and~160.
+\bibitem{S} M.~Stiebitz, \Doi{10.1007/BF02579307}{Subgraphs of colour-critical graphs}, \emph{Combinatorica} \textbf{7} (1987), 303--312.
+\bibitem{SST} M.~Stiebitz, T.~Schweser and B.~Toft, \Doi{10.1007/978-3-031-50065-7}{Brooks' Theorem: Graph Coloring and Critical Graphs}, Springer, 2024, Section~4.4.
+\end{thebibliography}
+\end{document}

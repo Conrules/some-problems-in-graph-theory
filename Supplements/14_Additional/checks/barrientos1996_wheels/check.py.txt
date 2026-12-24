@@ -1,0 +1,2 @@
+PASS: all odd rim orders 5..1001, every edge difference exactly twice, span<32h
+PASS: all even rim orders 4..1000, every difference exactly twice

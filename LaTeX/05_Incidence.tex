@@ -1,0 +1,224 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\newcommand{\bcc}{P.~J. Cameron (ed.), \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf}{\emph{BCC Problem List}}, British Combinatorial Committee.}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+
+\paperheading{Straight Lines, Witt Designs and the Moscow--Soicher Graph}{Straight Lines, Witt Designs and the Moscow-Soicher Graph}
+
+\paperabstract{We answer three questions on finite incidence structures. In a drawing of the projective plane of order three, at most nine lines can be straight. We attain this bound and prove uniqueness of the straight arrangement up to projectivity and relabeling. We also show that $126$ is the least number of seven-subsets of a $23$-set, any two meeting in one or three points, that forces extension to the Witt design. Finally, we describe the Moscow--Soicher graph in terms of lines and hyperovals of the plane of order four and construct a $Q$-poset with full row rank and level sizes $1,56,441,672$. The proofs of the extension threshold and the rank assertion use finite computations.}{projective plane, Witt design, incidence structure, distance-regular graph}
+
+\section{Drawing the Plane of Order Three}
+Gropp \cite[BCC17.1]{bcc} asks for the greatest number of straight lines in a drawing of $\PG(2,3)$. We mean an incidence drawing with distinct point labels and distinct supporting lines for the straight lines. A curve must pass through exactly its prescribed points among the labels. Additional crossings away from the labels are allowed. This is the convention suggested by the usual drawing of the Fano plane with one curved line.
+
+\begin{theorem}
+The maximum number of straight lines in a drawing of $\PG(2,3)$ is nine. Up to relabeling and a real projective transformation the straight arrangement and its thirteen marked points are unique.
+\end{theorem}
+\begin{proof}
+Represent the thirteen points by nonzero triples from $\{-1,0,1\}^3$ up to simultaneous negation. Use the same triples in the real projective plane. The nine equations
+\[
+ x=0,\quad y=0,\quad z=0,\quad x\pm y=0,\quad x\pm z=0,\quad y\pm z=0
+\]
+have exactly the desired incidences because all left sides have absolute value at most two. The real points are distinct, since proportional representatives with entries from $\{-1,0,1\}$ can differ only in sign. Choose $x+4y+16z=0$ as the line at infinity, which avoids every marked point by the largest nonzero term. Use an affine abscissa distinct on the thirteen points. A polynomial graph interpolating the four required points for a missing line can avoid the other nine by adding a generic multiple of the product of the four corresponding linear factors.
+
+We need an inequality that applies to both nine and ten straight lines. Select any nine or ten straight lines in a drawing. Every pair meets at its prescribed marked point, so the multiplicities of real intersections agree with the finite incidence counts. If $t_j$ counts intersections of multiplicity $j\ge2$, the projective arrangement has $V=\sum t_j$, $E=\sum jt_j$ and $V-E+F=1$. It is not a pencil, and each face has at least three sides. Thus $3F\le2E$ gives Melchior's inequality in this instance,
+\[
+ t_2\ge3+t_4.
+\]
+If ten lines are selected, a double point requires two omitted lines, so $t_2\leq\binom32=3$. At most twelve points lie on the three omitted lines, so $t_4\geq1$, a contradiction.
+
+For nine selected lines, suppose that the four omitted lines are concurrent. Every point lies on zero, one or four of these lines, so $t_2=0$. If exactly three are concurrent, then the fourth meets them in three distinct points. Thus $t_2=3$, and the union of the omitted lines has size $1+3\cdot3+1=11$, giving $t_4=2$. Both cases contradict the inequality. Hence no three omitted lines are concurrent. In the finite dual plane they form a projective frame. Any two such frames are equivalent, since we can use the first three points as a basis and rescale the basis so that the fourth has coordinates $(1,1,1)$. We may therefore use the finite labels in our construction.
+
+The real quadruple points are noncollinear since each pair lies on a distinct selected line. Make them the coordinate vertices. Besides the three axes, the six lines then have equations
+\[
+ y=a_i x,\quad z=b_j x,\quad z=c_k y\qquad(i,j,k\in\{0,1\}),
+\]
+with nonzero distinct coefficients in each pair. Index the two signs in each family by $0,1$ as in the finite model. The four triple incidences give
+\[
+ b_0=a_0c_0=a_1c_1,\qquad b_1=a_0c_1=a_1c_0 .
+\]
+The second pair of equalities gives $\frac{a_1}{a_0}=\frac{c_1}{c_0}$. By the first pair the product of the two ratios is one. Since the two lines in each family are distinct, both ratios are $-1$, and hence $b_1=-b_0$. A diagonal change of coordinates makes $a_0=c_0=1$, recovering the construction. Every marked point lies on at least two selected lines, so all are fixed. 
+\end{proof}
+
+\section{Forcing a Witt Design}
+A Steiner system $S(t,k,v)$ is a family of $k$-sets on $v$ points in which each $t$-set lies in exactly one block. Rowlinson \cite[BCC17.3]{bcc} asks how many compatible blocks force extension to $S(4,7,23)$.
+
+\begin{theorem}\label{threshold}
+Let $\mathcal F$ consist of distinct seven-subsets of a 23-set with any two meeting in one or three points. If $|\mathcal F|\ge126$ then some $S(4,7,23)$ on the same set contains $\mathcal F$. There is a nonextendible family of size 125.
+\end{theorem}
+
+We embed the given blocks in a binary self-dual code. The only obstruction to the desired intersection condition in such a code is a pair of weight-eight words meeting in six coordinates. We use an independence bound to exclude all but one code when there are at least $126$ blocks.
+
+\subsection{A completion in dimension 24}
+Adjoin a common coordinate $*$ to every member of $\mathcal F$ and treat the resulting eight-sets as binary vectors. They are mutually orthogonal, since distinct supports meet in two or four points. The span, even after adding the all-ones vector $\mathbf1$, is doubly even by
+\[
+ \wt(u+v)=\wt(u)+\wt(v)-2|\operatorname{supp}(u)\cap\operatorname{supp}(v)|.
+\]
+This span lies in a doubly even self-dual code $C$. Indeed, on the even-weight space, $q(x)=\wt(x)/2\bmod2$ polarizes to the dot product, whose radical there is $\langle\mathbf1\rangle$. The form descends to a nondegenerate quadratic space of dimension 22. It is split because three copies of the extended Hamming $[8,4,4]$ code yield a totally singular 11-space after taking the quotient. Identify our totally singular subspace with a subspace of this $11$-space of the same dimension. By Witt's extension theorem this isometry extends to the whole space. The inverse image of the $11$-space is a totally singular $11$-space containing the given subspace. Lifting gives a self-orthogonal 12-space, hence a self-dual code.
+
+The classification of binary self-dual codes \cite{ps,db} gives nine doubly even types of length 24 up to coordinate permutation. We use the database order of \cite{db}. The verifier generates all $2^{12}$ words for each representative, checks dimension and double evenness, and distinguishes the types by counting weight-four words and recording the component sizes of the graph joining coordinates in a common weight-four word. In particular, types 7 and 8 have 42 weight-four words each, but their component sizes are $(8,8,8)$ and $(8,16)$.
+
+\subsection{An independence bound}
+Fix a coordinate $i$. Let $X_i$ be the weight-eight words containing $i$ and join $x,y\in X_i$ if $\wt(x+y)=4$. The only possible intersections of distinct supports are $2,4,6$. Edges correspond exactly to intersection six, so the augmented family is independent in this graph. For each non-Golay type and all 24 choices of $i$, the verifier establishes that every component is regular. In a component of positive degree $d$, counting edges from an independent set $I$ gives $d|I|\le d(|V|-|I|)$. Thus each nonsingleton contributes at most $\lfloor |V|/2\rfloor$, and each isolate contributes one.
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Type&1&2&3&4&5&6&7&8\\\midrule
+$|X_i|$&213&221&229&237&165&245&197&197\\
+Maximum of the summed bounds&106&110&115&118&82&125&99&99\\\bottomrule
+\end{tabular}
+\end{center}
+For the table we enumerate the row sums of each generator matrix over $\F_2$, retain the words of weight eight containing $i$ and test each pair by the weight of its sum. A breadth-first search gives the components. For each component we check regularity before applying the bound. Taking the largest sum over the $24$ coordinates avoids any assumption of coordinate transitivity.
+
+With at least 126 members the completion must therefore be type 9, the extended Golay code. Its 759 words of weight eight have pairwise intersection at most four since the minimum weight is eight. The equality $759\binom85=\binom{24}5$ makes their supports an $S(5,8,24)$. Take the blocks through $*$ and delete $*$ to obtain the required system.
+
+\subsection{Sharpness}
+In type 6 at coordinate zero the conflict graph has five isolated vertices and thirty cubic bipartite components of order eight. Select all isolates and the side containing the least list index in each component, using the row-sum order in the supplement. This gives 125 compatible words. Closure of the selected set under binary linear combinations gives all 4096 words of type 6. The file \texttt{witness125.txt} lists the resulting seven-sets.
+
+Suppose a completion exists. Fix a block of the completed design and let $a_j$ count other blocks meeting it in $j$ points. Only $0\le j\le3$ are possible. The number of blocks through a fixed $j$-set is $\binom{23-j}{4-j}/\binom{7-j}{4-j}$ for $0\leq j\leq4$, by counting four-sets containing it. For a point, a pair and a triple this gives $77,21,5$, respectively. Counting subsets in the fixed block gives
+\[
+ \sum a_j=252,\quad \sum j a_j=532,\quad a_2+3a_3=420,\quad a_3=140.
+\]
+The last two equations give $a_2=0$, and the first two then give $a_1=112$ and $a_0=0$. Thus distinct blocks meet in one or three points. The 253 augmented blocks would all be orthogonal to the 125 selected words and hence lie in their self-dual span. Only 245 octads through coordinate zero are available there. This contradiction proves \textbf{Theorem~\ref{threshold}}.
+
+\section{A Geometric Description of the Moscow--Soicher Graph}
+Martin \cite[BCC16.17]{bcc} asks for a description in $\PG(2,4)$ and the existence of a $Q$-poset. We first give a definition using the plane alone.
+
+A hyperoval is a six-set with no three collinear. The 168 hyperovals of $\PG(2,4)$ fall into three classes of size 56 under even intersection \cite[\S9.2]{cameron}. Fix one class $\mathcal H_0$. Use as vertices the pairs $(L,H)$ where $L$ is a line, $H$ is a hyperoval outside $\mathcal H_0$, and $L\cap H=\varnothing$. For $S=L\cup H$ let
+\[
+ M(S)=\{B:\ B\text{ is a line or belongs to }\mathcal H_0,\quad |B\cap S|=3\}.
+\]
+Join two pairs if their sets $M(S)$ have 43 common members.
+
+\begin{theorem}
+This graph is isomorphic to the Moscow--Soicher graph.
+\end{theorem}
+\begin{proof}
+Each hyperoval has 15 secants and six exterior lines, giving $112\cdot6=672$ pairs. In Soicher's model \cite{soicher,bcc} puncture the extended binary Golay code twice. The 77 words of weight six form the hexads of the Witt system $S(3,6,22)$, arising from octads through both removed points. Choose a distinguished point $\infty$ among the remaining 22. The hexads through $\infty$ are the lines of the plane augmented by $\infty$, and the others comprise $\mathcal H_0$ by the Witt construction \cite{cameron}.
+
+Vertices of Soicher's graph are complementary pairs of weight-eleven words. Choose the unique representative $S$ avoiding $\infty$. For two hexads their difference lifts to a codeword zero at both removed coordinates. Self-duality therefore gives the same parity for $|S\cap B|$ for all hexads $B$. Summing over the 21 augmented lines gives $5|S|=55$, so the common parity is odd.
+
+Let $n_i$ count lines meeting $S$ in $i$ points. Counting lines, incidences and pairs gives
+\[
+ n_1+n_3+n_5=21,\quad n_1+3n_3+5n_5=55,\quad 3n_3+10n_5=55.
+\]
+Consequently $(n_1,n_3,n_5)=(5,15,1)$. Remove the unique contained line $L$. Every other line meets $L$ once and $S$ at most three times, so the remaining six-set $H$ is a hyperoval. For each $K\in\mathcal H_0$, $|S\cap K|$ is odd and $|L\cap K|$ even, placing $H$ outside $\mathcal H_0$. The line $L$ is uniquely determined by $S$, and the pair $(L,H)$ recovers $S$ by taking the union. Hence this is an injection between two sets of size $672$, and so is a bijection. Finally $\wt(S+B)=11$ for a hexad $B$ precisely when $|S\cap B|=3$. This is the incidence test in Soicher's adjacency rule.
+\end{proof}
+
+\section{A Full-rank Poset}
+For this distance-regular graph let $A$ be its adjacency matrix and let $E_0,\ldots,E_3$ denote the real eigenspaces for $110,26,2,-10$, of dimensions $1,55,385,231$. For a graded poset with the graph vertices at its top rank, let $W_i$ have rows indexed by rank $i$ and columns by vertices, with entry one for comparability. A $Q$-poset requires constant row sum at each rank and
+\[
+ E_i\subseteq\operatorname{row}(W_i)\subseteq E_0\oplus\cdots\oplus E_i .
+\]
+
+\begin{theorem}
+There is a $Q$-poset on this graph with full row rank at every level and equality on the right in all four inclusions.
+\end{theorem}
+\begin{proof}
+Start with a minimum, the 77 hexads, their 2310 unordered pairs intersecting in two points, and the 672 vertices. Order the middle levels by membership. A hexad lies under $S$ if it belongs to $M(S)$, a pair if both members do. Every hexad--vertex incidence has an intermediate pair, as verified by taking the union of the pair incidences at each hexad. These rules therefore define a graded poset.
+
+Let $W=W_1$ and $R=W_2$. Each row of $R$ is the entrywise product of the two corresponding rows of $W$. Exact integer multiplication gives row sums $480,336$ and the identities
+\[
+ WA=26W+60J,\qquad R(A-110I)(A-26I)(A-2I)=0,
+\]
+where $J$ is the all-ones matrix of the appropriate size. For $W$, subtracting $\frac{60}{110-26}J$ gives a matrix whose rows lie in $E_1$, since $JA=110J$. For $R$, the displayed polynomial vanishes on $E_0,E_1,E_2$ and is nonzero on $E_3$. Since $A$ is symmetric, its eigenspaces are orthogonal. The two row spaces therefore lie in $E_0\oplus E_1$ and $E_0\oplus E_1\oplus E_2$, of dimensions $56$ and $441$, respectively. Gaussian elimination modulo 101 gives ranks 56 and 441. Nonzero minors modulo 101 are nonzero over the reals, so these upper inclusions are equalities.
+
+Restrict to the 56 hexads and 441 pairs listed in \texttt{basis.json}. Each selected pair uses two selected hexads, the union test still covers every surviving incidence and the modular ranks remain 56 and 441. Since every top vertex has 55 incident hexads before the restriction, deleting only 21 leaves at least one incidence at each vertex. The bottom and top incidence matrices are the all-ones row and the identity. This proves the assertion.
+\end{proof}
+
+\paragraph{Certificate details.}
+The verifier orders hexads by ascending binary mask after deleting coordinates zero and one of the ninth database matrix, numbering from zero. It builds $A$ by comparing entries of $W^\mathsf{T}W$ to 43. For each listed eigenvalue $\lambda$ it forms $Q_\lambda=\prod_{\mu\ne\lambda}(A-\mu I)$ over the other three values, checks $Q_\lambda(A-\lambda I)=0$, and divides $\operatorname{tr} Q_\lambda$ by $\prod_{\mu\ne\lambda}(\lambda-\mu)$ to recover multiplicities. The symmetric matrix $A$ is diagonalizable. Each factor has absolute row sum at most 220, so even $672\cdot220^4$ is below signed 64-bit capacity. The program \texttt{certificates/replay.py} is supplied with the Python and NumPy routines for checking the two finite computations and the geometric incidences.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{bcc}\bcc\ Problems 15.13, 16.17, 17.1 and 17.3.
+\bibitem{ps} V. Pless and N. J. A. Sloane, \href{https://doi.org/10.1016/0097-3165(75)90042-4}{On the classification and enumeration of self-dual codes}, J. Combin. Theory Ser. A \textbf{18} (1975), 313--335.
+\bibitem{db} M. Harada and A. Munemasa, \href{https://www.math.is.tohoku.ac.jp/~mharada/research/codes/sd2.htm}{Database of binary self-dual codes}, length 24, Type II, \texttt{24-II.magma}.
+\bibitem{cameron} P. J. Cameron, \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/pps/pps9.pdf}{Projective and polar spaces}, Chapter 9, The geometry of the Mathieu groups.
+\bibitem{soicher} L. H. Soicher, \href{https://doi.org/10.37236/1220}{Yet another distance-regular graph related to a Golay code}, Electron. J. Combin. \textbf{2} (1995), N1.
+\end{thebibliography}
+
+\end{document}

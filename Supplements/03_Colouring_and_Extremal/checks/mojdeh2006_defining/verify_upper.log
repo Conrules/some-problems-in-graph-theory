@@ -1,0 +1,2 @@
+PASS: r=3 and 5+4t,7+4t for all t>=0 by period-4 local certificate; direct forcing checks through r=207
+PASS: independent even upper r=4+4t,6+4t, one double-pinned column

@@ -1,0 +1,197 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{A Counterexample to Woodall's Conjecture on Longest Cycles}{A Counterexample to Woodall's Conjecture on Longest Cycles}
+
+\paperabstract{Woodall conjectured that deleting the vertices of any longest cycle from a $k$-connected non-Hamiltonian graph decreases its independence number by at least $k$. We disprove this for $k=2$. For every $n\geq174$ we construct a $2$-connected graph $G$ of order $n$ with a longest cycle $C$ of order $88$ such that $\alpha(G-V(C))=\alpha(G)=n-88$. We first construct a graph with a longest path between two prescribed vertices. We then use two copies of this graph and duplicate vertices outside the resulting cycle.}{longest cycle, independence number, vertex deletion}
+
+\section{Introduction}
+Write $\alpha(G)$ for the maximum cardinality of an independent set and $c(G)$ for the maximum order of a cycle. All graphs are finite and simple. In 1989 Woodall \cite{W} proposed that for a $k$-connected non-Hamiltonian graph, $k\ge2$, every longest cycle $C$ satisfies
+\begin{equation}\label{conj}
+ \alpha(G-V(C))\le\alpha(G)-k.
+\end{equation}
+The choice of cycle matters. Liu, Yang and Zeng \cite[Theorem 1.2]{LYZ} proved that some cycle contains $k$ independent vertices together with all their neighbors. Adding those vertices to a maximum independent set outside that cycle gives the desired inequality for that choice. Their Corollary 1.4 settles the separate longest-path conjecture in the same problem list.
+
+\begin{theorem}\label{counter}
+For every $n\geq174$ there is a $2$-connected simple graph $H$ of order $n$ and size $2n-88$ with a cycle $C$ satisfying
+\[
+ |V(C)|=c(H)=88,\qquad
+ \alpha(H-V(C))=\alpha(H)=n-88.
+\]
+\end{theorem}
+
+Our starting point is the construction of Du and Zhan \cite[Section 2]{DZ} for the ST conjecture on longest paths with specified ends. Their example has a vertex of degree three off the path. We replace its role by two links and lengthen four path segments. This makes every vertex outside the path have degree two, which will allow us to duplicate these vertices without creating a longer cycle.
+
+\section{A Path with Specified Ends}
+Start with an $x$--$y$ path $P$ split in order into eleven consecutive blocks $D_0,\ldots,D_{10}$ of sizes
+\[
+ (1,1,8,3,8,3,8,3,8,1,1).
+\]
+Thus $D_0=\{x\}$, $D_{10}=\{y\}$ and $|V(P)|=45$. In what follows a \emph{link} between two vertices means a path of length two with a new internal vertex used only for this link. Positions inside each block are numbered from one in path order.
+
+\begin{enumerate}
+\item In each long block $D_i$, $i\in\{2,4,6,8\}$, link positions two and four. Link each of the other six positions separately to $x$ for $i=2,6$ and to $y$ for $i=4,8$. We call the latter links terminal links.
+\item In each of $D_3,D_5,D_7$ link the first and last positions.
+\item Link the centers of the odd-indexed blocks in the three pairs
+$\{1,5\},\{1,9\},\{3,7\}$. The center of a singleton is its only vertex.
+\end{enumerate}
+Call the resulting graph $B$. The $4\cdot7+3+3=34$ new vertices form an independent set and each vertex of $P$ has at least one neighbor in this set. The graph has order $79$.
+
+\begin{lemma}\label{path}
+Every simple $x$--$y$ path in $B$ has at most $45$ vertices.
+\end{lemma}
+\begin{proof}
+Fix such a path $Q$. For this proof include each internal link vertex in its block if both ends of the link lie in that block. At a long block $Q$ can use the two path edges leaving it and at most one terminal link, since the designated terminal is an endpoint of $Q$. Two visits would require four exits or entrances. Thus $Q$ visits each long block at most once. It uses at most eight vertices there. Indeed, a spanning path of the nine-vertex block must have its two leaves as endpoints. Position three and the internal link vertex would then both have to use their two incident edges, forming a four-cycle.
+
+Each enlarged three-position block has only three edges to the outside, so is also visited at most once. It contributes at most four vertices, or at most three when both original path edges to other blocks are used: its internal graph is a four-cycle with opposite entry and exit vertices. Singletons are visited at most once.
+
+Consequently $Q$ gives a simple $0$--$10$ path $R$ in the graph of Figure~\ref{aux}, by compressing each visited block and suppressing internal vertices of the terminal and center links. Each such link used by $R$ contributes one extra vertex to $Q$.
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=1cm]
+\foreach \i in {0,...,10}{\coordinate (p\i) at (\i,0);}
+\draw[thick,ink] (p0)--(p10);
+\foreach \i/\j/\h in {0/2/.77,0/6/1.75,4/10/1.75,8/10/.77}
+ \draw[accent,very thick] (p\i) .. controls +(.2,\h) and +(-.2,\h) .. (p\j);
+\foreach \i/\j/\h in {1/5/-.80,1/9/-1.85,3/7/-1.12}
+ \draw[orange!75!black,thick,dashed] (p\i) .. controls +(.2,\h) and +(-.2,\h) .. (p\j);
+\foreach \i in {0,...,10}{\node[draw=ink,circle,fill=white,inner sep=0pt,minimum size=5.5mm,font=\small] at (p\i) {\i};}
+\foreach \i in {2,4,6,8}{\node[draw=ink,fill=ink,text=white,inner sep=0pt,minimum size=5.5mm,font=\small] at (p\i) {\i};}
+\end{tikzpicture}
+\refstepcounter{figure}\label{aux}
+\par\small\textbf{Figure \thefigure.} The four long blocks are squares. Terminal links run above the path and center links below it. Crossings do not represent vertices.
+\end{center}
+
+If $R$ misses a long block, then $Q$ uses at most $3\cdot8$ vertices in long blocks, two terminals, $3\cdot4+2$ vertices in odd blocks and at most $2+3$ extra vertices from links. The sum is $45$. Assume henceforth that $R$ visits all four long blocks. Write $i$--$j$ for an auxiliary edge.
+
+We first show that $R$ cannot contain the edge $3$--$7$. Its use would remove one ordinary path edge at each of 3 and 7. The two affected long blocks would need terminal links. Since each terminal is used once, the affected indices are either $2,8$ or $4,6$. In the first case 4 and 6 retain both ordinary edges, making the cycle $3,4,5,6,7,3$. In the second case 4 loses its edge to 3 and 6 loses its edge to 7. This forces the entire path $0,6,5,4,10$, omitting 2 and 8.
+
+Next suppose that $R$ contains $1$--$5$.
+Suppose first that it replaces $5$--$6$. Then $0$--$6$ is necessary, so 2 retains both ordinary edges. Since $3$--$7$ has been excluded, 3 must meet 4. Together with $4$--$5$ this makes the cycle $1,2,3,4,5,1$.
+
+If instead $4$--$5$ is absent, then $4$--$10$ is necessary. Hence 8 retains both ordinary edges and 9 must meet 1. Vertex 1 now uses both center links, so 2 must meet 0 and 3. This forces the entire path $0,2,3,4,10$, again missing long blocks.
+
+It remains to count the vertices when $1$--$9$ is the only possible center link.
+Without any center link, the two terminals and four long blocks appear in some order separated by five gaps. Each gap contains either a terminal link or one odd block. Each terminal link therefore omits one odd block, losing at least the one vertex gained by the link. Each visited odd block contributes at most its original size.
+
+Finally suppose $1$--$9$ is used. Edge $0$--$1$ would rule out $0$--$2$ and force $1$--$2$, giving degree three at 1. The same argument excludes $9$--$10$. Both terminals therefore use links. Of the five gaps, two are terminal links, one contains $1$--$9$, and two each contain one three-position block. Precisely one three-position block is omitted, compensating for the three extra link vertices. Thus $|V(Q)|\le45$ in every case.
+\end{proof}
+
+\section{From a Longest Path to a Longest Cycle}
+
+We first determine exactly how many vertices outside a longest cycle need to be duplicated. Duplicating $v$ means adding an independent copy with the same neighborhood.
+
+\begin{lemma}\label{duplicate}
+Let $C$ be a longest cycle of length at least four in $G$. Suppose $I=V(G)\setminus V(C)$ is independent and every vertex in $I$ has degree two. Form a multigraph $L$ on $V(C)$ by adding, for each $v\in I$, an edge joining its two neighbors. Suppose $L$ has no isolated vertices. Then the minimum number of duplications of vertices in $I$ needed to obtain a graph $H$ with $\alpha(H)=\alpha(H-V(C))$ is the number of tree components of $L$ whose vertex sets are independent in $G$. Every such duplication preserves $2$-connectivity and the fact that $C$ is a longest cycle.
+\end{lemma}
+\begin{proof}
+After deleting any vertex, the surviving part of $C$ is connected and each surviving vertex outside $C$ has a neighbor on it. A cycle using two copies of the same vertex must be the four-cycle on these copies and their two common neighbors, since all four vertices already have two incident cycle edges. Every longer cycle therefore projects to a simple cycle of the same order in $G$.
+
+For an independent set $A\subseteq V(C)$, let $e_L(A)$ count the edges of $L$ with at least one end in $A$. An independent set meeting $V(C)$ in $A$ may contain precisely those vertices of $I$ corresponding to edges avoiding $A$. Thus
+\[
+ \alpha(G)=|I|+\max_A\bigl(|A|-e_L(A)\bigr).
+\]
+If a tree component has independent vertex set $A$, then $e_L(A)=|A|-1$. Since a duplication adds a parallel edge to $L$, at least one duplication in each such component is necessary.
+
+Conversely, duplicate one edge in each of these components by copying its corresponding vertex. In the resulting multigraph, consider any independent set $A$ on the cycle. In each component with a vertex outside $A$, take a spanning tree rooted at such a vertex. The vertices of $A$ in this component have distinct parent edges. Any component contained in $A$ is no longer a tree, so has at least as many edges as vertices. Summing over the components gives at least $|A|$ incident edges. By the displayed equality applied to $H$, this suffices. Further duplications preserve the inequality.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{counter}}]
+Take two copies of $B$ identifying only the two copies of $x$ and the two copies of $y$. Denote the graph by $H_0$. The two copies of $P$ form a cycle $C$ of order $2\cdot45-2=88$. A cycle internal to one copy has order at most $79$. Any cycle meeting both interiors changes copies at $x$ and $y$, so consists of two paths covered by \textbf{Lemma~\ref{path}}. Hence $c(H_0)=88$.
+
+There are $68$ vertices outside $C$, each of degree two. In the multigraph $L$ of \textbf{Lemma~\ref{duplicate}}, the terminal links form two stars centered at $x$ and $y$. Each contains two leaves consecutive on $C$, for instance positions five and six of an incident long block. The other components in each copy of $B$ are the four single edges inside the long blocks, the three single edges inside $D_3,D_5,D_7$, the path on the centers of $D_5,D_1,D_9$ in this order, and the edge between the centers of $D_3,D_7$. Each of these nine components has independent vertex set in $H_0$.
+
+By \textbf{Lemma~\ref{duplicate}}, it suffices to duplicate $2\cdot9=18$ vertices. This gives a graph of order $88+68+18=174$. Make another $n-174$ copies of any vertex outside $C$. The resulting graph has $88+2(n-88)=2n-88$ edges and $\alpha(H)=\alpha(H-V(C))=n-88$. It is non-Hamiltonian since $c(H)=88<n$, and it violates~\eqref{conj} with $k=2$.
+\end{proof}
+
+Alternatively, duplicating all $68$ vertices gives an example of order $224$. For this example the accompanying \texttt{graph.json} lists the edges, cycle and independent set. The standard-library Python script \texttt{verify.py} reconstructs the links, checks the graph after each possible single-vertex deletion and enumerates the $32\,350$ simple $x$--$y$ paths of the original 79-vertex graph. Their maximum order is 45. The bound in \textbf{Lemma~\ref{path}} holds independently of this enumeration.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{W} D. R. Woodall, \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf\#page=8}{Independence numbers in non-Hamiltonian graphs}, BCC12.17, British Combinatorial Conference (1989), Conjecture 1.
+\bibitem{LYZ} Z. Liu, C. Yang and Q. Zeng, \href{https://arxiv.org/abs/2612.12632}{Paths and cycles through independent sets and their neighbours}, arXiv:2612.12632 (2026).
+\bibitem{DZ} R. Du and X. Zhan, \href{https://arxiv.org/abs/2612.21926}{The ST conjecture on longest paths and its revised version}, arXiv:2612.21926 (2026).
+\end{thebibliography}
+
+\end{document}

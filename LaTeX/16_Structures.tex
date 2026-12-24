@@ -1,0 +1,161 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Hamiltonian Diagonals, Critical Graphs and Exhaustive Orientations}{Hamiltonian Diagonals, Critical Graphs and Exhaustive Orientations}
+
+\paperabstract{We prove that every graph of order $n\geq4$ and minimum degree at least $\frac{n+1}{2}$ contains a Hamiltonian cycle with a diagonal of span $\lfloor\frac{n}{2}\rfloor$. We also construct infinitely many $K_9$-free $10$-critical graphs with fewer than $5n-10$ edges. Finally, we prove that every $k$-critical graph of girth at least $k$ is exhaustive. Applying this result to the Mycielskians of odd cycles gives infinitely many triangle-free exhaustive graphs with no cover orientation.}{Hamiltonian graph, diagonal, critical graph, orientation}
+
+\section{A Longest Diagonal}
+A diagonal of a Hamiltonian cycle has maximum possible span if the shorter arc between its ends has $\lfloor n/2\rfloor$ edges. H\"aggkvist's question BCC13.6~\cite{bcc} concerns the following degree threshold.
+\begin{theorem}
+Let $G$ be a simple graph of order $n\geq4$ and minimum degree at least $\frac{n+1}{2}$. For odd $n$ any prescribed vertex can be an endpoint of a longest diagonal of a Hamiltonian cycle. For even $n$ the cycle can contain any prescribed edge and the diagonal can be incident with one of its ends.
+\end{theorem}
+\begin{proof}
+Let $v_0,\ldots,v_{2k-1}$ be the vertices of a cycle in cyclic order. We first make an observation that applies in both cases. Group the opposite vertices $v_i,v_{i+k}$ into $k$ cyclically ordered pairs. For any set $S$ let $f_S$ and $e_S$ count the pairs contained in $S$ and disjoint from $S$, respectively. Counting the vertices of $S$ gives $f_S-e_S=|S|-k$.
+
+Suppose $A,B$ each contain at least $k+1$ vertices. Up to exchanging $A,B$, some pair contained in $A$ is followed by a pair meeting $B$. Otherwise $f_A\leq e_B$ and $f_B\leq e_A$, contrary to $f_A+f_B>e_A+e_B$. We may choose $i$ so that $v_i,v_{i+k}\in A$ and $v_{i+1}\in B$.
+
+For $n=2k+1$ delete the prescribed $x$. By Dirac's theorem~\cite{dirac} the remaining graph has a Hamiltonian cycle $v_0,\ldots,v_{2k-1}$, with indices read cyclically. Indeed, deleting $x$ leaves minimum degree at least $k$. Taking $A=B=N(x)$ gives $v_i,v_{i+k},v_{i+1}\in A$ for some $i$. Insert $x$ between $v_i,v_{i+1}$. The edge $xv_{i+k}$ now has span $k$.
+
+For $n=2k+2\geq6$ delete the ends $x,y$ of the prescribed edge. The remaining minimum degree is at least $k$. On a Hamiltonian cycle there, the neighbor sets of $x,y$ each have size at least $k+1$. After a possible exchange of names, $v_i,v_{i+k}$ see $x$ and $v_{i+1}$ sees $y$. Insert $x,y$ in this order after $v_i$. The two arcs between $x$ and $v_{i+k}$ now both have length $k+1$, so $xv_{i+k}$ is the required diagonal. For order four the graph is complete.
+\end{proof}
+The restriction $n\geq4$ ensures a genuine chord. A triangle has no edge outside its cycle.
+
+\section{A Family of Sparse Critical Graphs}
+A graph is $k$-critical if it has chromatic number $k$ and every proper subgraph is $(k-1)$-colorable. We address the concrete $k=10$ question in Sch\"onheim's BCC14.2~\cite{bcc}.
+
+\begin{theorem}
+For every $t\geq37$ there is a $K_9$-free $10$-critical graph with $27+9t$ vertices and $161+44t$ edges. In particular the proposed bound $5|V|-10$ fails.
+\end{theorem}
+\begin{proof}
+For two $k$-critical graphs $A,B$ delete $xy$ from $A$ and split $z\in B$ into two nonadjacent vertices, partitioning its neighborhood into two nonempty parts. Identify the split vertices with $x,y$. We first verify that if the split graph is $(k-1)$-colorable, the composition is $k$-critical. Indeed, any $(k-1)$-coloring of $A-xy$ assigns equal colors to $x,y$, whereas coloring the split graph requires distinct colors there, since identifying $x,y$ recovers $B$. Deleting an edge on the $A$ side permits unequal colors, by coloring $A$ with that edge deleted and retaining $xy$. Deleting an edge on the $B$ side permits equal colors by coloring the corresponding edge deletion in $B$ before splitting. In either case permute colors to glue the two sides. There are no isolates, so this also handles vertex deletions, and giving one endpoint of a deleted edge a fresh color proves $k$-colorability.
+
+Take both end graphs equal to $J=K_4\vee C_5\vee C_5$, with $\vee$ denoting complete join. This graph has order 14, size 81, clique number eight and chromatic number ten. Each factor is critical. For an internal edge deletion we may therefore save one color on the corresponding factor and use disjoint color sets on the others. For a deleted cross edge we remove its ends, saving one color in each of the two factors, and give the ends one shared new color.
+
+Starting at $J$, compose with $K_{10}$ by splitting off groups of four and five neighbors. A nine-coloring exists after splitting since each new vertex can use the color of a nonneighbor in the remaining $K_9$. This is the only nine-clique of that piece. No clique contains both a vertex of $A-\{x,y\}$ and a vertex of $B-z$, since no edge joins these two sets. At every subsequent step delete an edge of the unique nine-clique and repeat, so the old clique disappears and exactly one new clique is created. After $t$ steps delete an edge of the last nine-clique and close the construction with $J$, splitting off a single neighbor $w$ of $z$. Color $J-zw$ with nine colors and change the color of the split vertex adjacent only to $w$. This split creates no nine-clique, since any clique in the split graph maps injectively to a clique in $J$.
+
+Each intermediate step adds nine vertices and 44 edges, and the closing step adds 13 vertices and 80 edges. Thus $|E|-5|V|+10=36-t<0$ for $t\geq37$.
+\end{proof}
+
+\section{Exhaustive Graphs without a Cover Orientation}
+An unknown acyclic orientation is learned by querying individual edges. A graph is exhaustive if every deterministic strategy requires all edges in the worst case. An arc is dependent if another directed path joins its tail to its head. A cover graph admits an acyclic orientation with no dependent arc. Such an orientation forces all queries, since reversing any one edge preserves acyclicity. The REGS question~\cite{regs} asks about the converse for triangle-free graphs.
+
+\begin{lemma}
+Every $k$-critical graph of girth at least $k$, $k\geq3$, is exhaustive.
+\end{lemma}
+\begin{proof}
+Fix the strategy's first queried edge $uv$. Color the graph minus this edge with $k-1$ colors, naming the common color of $u,v$ one. Change $v$ to color $k$ and orient edges from lower to higher colors. An alternative path for a dependent arc must have at least $k-1$ steps by girth, hence it runs from color one to color $k$. The only edge of that type is $uv$ by the original coloring. Answer all queries according to this orientation. If the strategy leaves any other edge unqueried, reversing that edge gives a second acyclic orientation producing exactly the same answers. Hence every edge must be queried.
+\end{proof}
+
+\begin{theorem}
+For every odd $\ell\geq5$, $M(C_\ell)$ is triangle-free and exhaustive and has no cover orientation. In particular the Gr\"otzsch graph requires all twenty queries.
+\end{theorem}
+\begin{proof}
+Use cycle vertices $v_i$, clones $u_i$ adjacent to $v_{i-1},v_{i+1}$ and an apex $w$ adjacent precisely to the clones, with subscripts modulo $\ell$. This is triangle-free. Four colors suffice by copying a cycle coloring on the clones. In a three-coloring with $w$ colored three, recoloring each original vertex of color three with its clone's color would two-color the odd cycle.
+
+Here are three-colorings after each possible edge deletion up to symmetry. Give $w$ color three. Unless specified, a clone copies its original.
+\begin{itemize}
+\item Delete $wu_0$. Give $v_0,u_0$ color three and alternate one and two on $v_1,\ldots,v_{\ell-1}$.
+\item Delete $v_0v_1$. Give $v_0,v_1$ color three and $u_0,u_1$ color two. Alternate from one on $v_2,\ldots,v_{\ell-1}$, ending with one.
+\item Delete $v_0u_1$. Give $v_1$ color three and $u_1$ color one. Alternate from two on $v_2,\ldots,v_{\ell-1},v_0$, ending with one.
+\end{itemize}
+Since there are no isolated vertices, these edge deletions also give three-colorings after any vertex deletion. Thus $M(C_\ell)$ is $4$-critical and the lemma applies.
+
+It remains to exclude a cover orientation. In such an orientation the signs of a walk around any four-cycle sum to zero, taking $+1$ along an arc and $-1$ against it. Otherwise there is a directed cycle or a dependent arc. Write $r_i,x_i,y_i,z_i$ for signs along $v_iv_{i+1},v_{i-1}u_i,v_{i+1}u_i,u_iw$, respectively. Applying this observation to the four-cycles $v_{i-1}v_iv_{i+1}u_iv_{i-1}$ and $v_iu_{i+1}wu_{i-1}v_i$ gives
+\[
+ r_{i-1}+r_i+y_i-x_i=0,\qquad
+ x_{i+1}+z_{i+1}-z_{i-1}-y_{i-1}=0.
+\]
+Adding all equations gives $2\sum_i r_i=0$, impossible for odd $\ell$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{bcc} P.~J. Cameron (ed.), \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf}{BCC Problem List}, BCC13.6 and BCC14.2.
+\bibitem{dirac} G.~A. Dirac, Some theorems on abstract graphs, \emph{Proc. London Math. Soc.} (3) \textbf{2} (1952), 69--81.
+\bibitem{regs} O. Pikhurko, \href{https://dwest.web.illinois.edu/regs/aogame.html}{Acyclic orientation game}, REGS, 2010. See also M. Aigner, E. Triesch and Z. Tuza, \href{https://doi.org/10.1016/0012-365X(94)00281-M}{Searching for acyclic orientations of graphs}, \emph{Discrete Math.} \textbf{144} (1995), 3--10.
+\end{thebibliography}
+
+\end{document}

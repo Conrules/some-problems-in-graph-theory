@@ -1,0 +1,2 @@
+PASS graph n= 922 edges= 187580 old weight 2040 new upper 2039
+PASS scalar bound all integral (H,t) in [0,16]

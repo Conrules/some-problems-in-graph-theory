@@ -1,0 +1,203 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+
+\paperheading{Graph Labelings of Books, Joins and Disjoint Copies}{Graph Labelings of Books, Joins and Disjoint Copies}
+
+\paperabstract{Gallian and Jungreis asked whether $K_{1,n}\square P_3$ is harmonious. We answer their question affirmatively for every $n\geq1$. We also show that $K_{3,2,2}$ is harmonious but has no sequential labeling and that $P_4\vee P_4$ is not harmonious. These two nonexistence results use exhaustive enumeration. For every edge-graceful regular multigraph $G$ of positive even degree, we prove that the disjoint union of $k$ copies of $G$ is edge-graceful if and only if $k$ is odd. Finally, for each $a\geq3$ we construct a connected graph of order $2a+1$ and magic strength $\frac{a(a+1)}{2}$.}{graph labeling, book graph, edge-graceful labeling, magic strength}
+
+\section{Three-layer Books}
+Let $G$ be a graph with $q$ edges and at most $q$ vertices. A \emph{harmonious labeling} of $G$ is an injection $f\colon V(G)\to\Z/q\Z$ for which the sums $f(u)+f(v)$, $uv\in E(G)$, are pairwise distinct modulo $q$. A sequential labeling requires the sums, computed as integers on representatives in $[0,q-1]$, to be consecutive. We begin with Question~3 of Gallian and Jungreis~\cite{books}.
+
+\begin{theorem}
+For every $n\geq1$ the Cartesian product $K_{1,n}\mathbin{\square}P_3$ is harmonious.
+\end{theorem}
+\begin{proof}
+Write $U,V,W$ for the labels on the path of centers and $X,Y,Z$ for those on a page, with spokes in corresponding positions. Put $q=5n+2$, $s=U+V$, $t=V+W$. Instead of assigning vertex labels first, we prescribe the three spoke sums $(a,b,c)$ of each page. Its vertex labels are $(a-U,b-V,c-W)$ and its two internal sums are $a+b-s,b+c-t$, all modulo $q$.
+
+Use $2k$ regular pages with
+\[
+ (a,b,c)=(2j+d,B_d+k-1-j,C+2j+d),\quad d\in\{0,1\},\quad 0\leq j<k.
+\]
+They give intervals of length $2k$ starting at $0,C$ and intervals of length $k$ starting at $B_0,B_1$ for the spokes. Since the coefficient of $j$ in either internal sum is one, the four families of internal sums give intervals of length $k$ starting at $B_d+k-1+d-s$ and $C+B_d+k-1+d-t$.
+
+It remains to choose the centers and fill the unused residues with one or two further pages. We take all intervals below to be inclusive. For $n=2k+1$, $k\geq1$, take
+\[
+ (C,B_0,B_1)=(4k+2,6k+3,7k+4),\quad
+ (U,V,W)=(5k+3,4k+2,5k+2).
+\]
+The internal intervals start at $8k+4,9k+6,2k,3k+2$. Together with the spokes they leave precisely $s,t$ and the five sums of the page $(3k,3k+1,6k+2)$, whose internal sums are $7k+3,10k+6$. The regular vertex labels occupy
+\[
+ [5k+4,7k+3],\quad [2k+1,3k]\cup[3k+2,4k+1],\quad
+ [9k+7,10k+6]\cup[0,k-1].
+\]
+These disjoint intervals avoid all centers and the extra labels $(8k+4,9k+6,k)$. Thus the vertex labels are distinct, and the $5n+2$ edge sums exhaust the residues.
+
+For $n=2k+2$, $k\geq2$, take
+\[
+ (C,B_0,B_1)=(4k+4,6k+6,7k+7),\quad
+ (U,V,W)=(5k+5,4k+4,5k+4).
+\]
+The internal intervals start at $8k+8,9k+10,2k+1,3k+3$. Fill the gaps other than $s,t$ with the pages $(4k+3,3k+1,2k)$ and $(10k+11,6k+4,3k+2)$. Their internal sums are $8k+7,6k+5$ and $7k+6,10k+10$. The regular vertex labels occupy
+\[
+ [5k+7,7k+6],\quad[2k+2,3k+1]\cup[3k+3,4k+2],\quad
+ [9k+12,10k+11]\cup[0,k-1].
+\]
+The centers and the extra labels $(9k+10,9k+9,7k+8)$ and $(5k+6,2k,8k+10)$ are distinct and outside these ranges. This proves the assertion in the even case for $n\geq6$. For $n\in\{1,2,4\}$ direct addition gives each residue once for the following \emph{vertex} labels.
+\begin{center}\small
+\begin{tabular}{cll}
+\toprule
+$n$ & Centers & Pages\\
+\midrule
+1 & $(2,1,3)$ & $(5,0,6)$\\
+2 & $(8,0,3)$ & $(4,6,1),(5,9,2)$\\
+4 & $(12,4,17)$ & $(10,0,7),(11,1,8),(16,14,19),(5,15,20)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+\section{Two Finite Obstructions}
+\begin{proposition}
+The graph $K_{3,2,2}$ is harmonious but admits no sequential labeling.
+\end{proposition}
+\begin{proof}
+Use the part labels $A=\{5,11,15\}, B=\{0,1\}, C=\{2,9\}$. The sixteen sums are distinct modulo 16. Conversely, any sequential solution would be harmonious. For the modular enumeration, translation and multiplication by an odd unit allow $B=\{0,b\}$ with $b=1,2,4,8$ according to the gcd of the difference with 16. Enumerate the two-subsets $C$ outside $B$ and triples $A$ outside $F=B\cup C$. The four edges between $B$ and $C$ have sums in $B+C$, and the four edges at each $a\in A$ have sums in $a+F$. Since there are sixteen edges, keep a triple precisely if $B+C$ and the three translates $a+F$, $a\in A$, cover all residues. The checker \texttt{harmonious1988.py} finds exactly two solutions, both with $b=1$. They are the displayed example and $A=\{2,6,12\},C=\{8,15\}$. Since the normalization may change the integer sums, apply all eight odd units and all sixteen translations to each survivor and reduce labels to $[0,15]$. The minimum difference of largest and smallest integer sums is 17 in each orbit. A sequential labeling would require 15.
+\end{proof}
+
+\begin{proposition}
+In the join question surveyed in~\cite{survey}, the join $P_4\vee P_4$ is not harmonious.
+\end{proposition}
+\begin{proof}
+Here $q=22$. Translate so that one vertex of the first path has label zero. There are $\binom{21}3\binom{18}4=4\,069\,800$ ordered pairs of disjoint four-element sets $A,B$ with $0\in A$. The exhaustive check in \texttt{path\_join.py} retains the 22,560 pairs for which $A+B$ has size 16 modulo 22. On each part list its twelve linear orders up to reversal and keep their three-element sets of consecutive-pair sums whenever distinct. No retained pair has two such triples partitioning the complement of $A+B$. These are exactly the six sums still required.
+\end{proof}
+
+\section{Edge-graceful Disjoint Copies}
+An edge-graceful labeling bijects the edges with $[1,q]$ so that incident sums are distinct modulo the order $p$. The following addresses Conjecture~1 of Riskin and Weidman~\cite{rw}.
+\begin{theorem}
+If a nonempty loopless $2r$-regular multigraph $G$ is edge-graceful and $r\geq1$, then $kG$ is edge-graceful exactly for odd positive $k$.
+\end{theorem}
+\begin{proof}
+Write $p=|V(G)|$ and $q=|E(G)|=rp$. Each edge contributes its label twice to the sum of the vertex sums. Hence $q(q+1)\equiv\frac{p(p-1)}{2}\pmod p$. As $p$ divides $q$, this forces $p$ to be odd. Applying the same argument to $kG$ shows that $kp$, and hence $k$, is odd.
+
+For odd $k$ write each old label uniquely as $a_e+pb_e$, $1\leq a_e\leq p$, $0\leq b_e<r$. Decompose the graph into $r$ two-factors by orienting Euler tours and splitting each vertex into an in-copy and an out-copy. The resulting bipartite multigraph is $r$-regular and hence decomposes into $r$ perfect matchings. Identifying the two copies of each vertex makes every such matching a two-factor, since it gives one entering and one leaving edge at every vertex. Put $d=1$ for odd $r$ and $d=2$ otherwise. Mark $(r+d)/2$ factors positive and the rest negative. In copy $i=0,\ldots,k-1$ assign
+\[
+ f_i(e)=a_e+p(kb_e+t_e(i)),\quad
+ t_e(i)=\begin{cases}i&\text{on positive factors},\\ k-1-i&\text{on negative factors}.\end{cases}
+\]
+For each $e$, the values $kb_e+t_e(i)$ run through $[kb_e,kb_e+k-1]$, so the labels partition $[1,kq]$. Reducing a vertex sum modulo $p$ identifies the original vertex. At this vertex each positive factor contributes $2p$ to the difference between successive sums, and each negative factor contributes $-2p$. Thus the difference is $2dp$. Since $\gcd(2d,k)=1$, all $k$ sums are distinct modulo $kp$.
+\end{proof}
+
+\section{Magic Strength}
+Kong, Lee and Sun~\cite{magic} allow repeated positive integral edge weights and require all incident sums to agree. The magic strength minimizes the largest edge weight. They ask about a bound by the original order for a magic induced extension using the fewest added vertices.
+
+We give a family for which the strength grows quadratically in the order.
+
+\begin{theorem}
+For every integer $a\geq3$ there is a connected magic graph of order $2a+1$ and strength $\frac{a(a+1)}{2}$.
+\end{theorem}
+\begin{proof}
+Construct a graph $G$ as follows. Let $Y$ be a clique of order $a+1$ and $X$ an independent set of order $a$. Join one vertex $x\in X$ to just two vertices $y_1,y_2$ of $Y$, and join all other members of $X$ to all of $Y$. In any magic weighting with common sum $h$, subtract the total of the vertex sums on $X$ from that on $Y$. Each edge between the sets cancels, so
+\[
+ h=2\sum_{e\in E(G[Y])}w(e)\geq a(a+1).
+\]
+Since $x$ has degree two, one of its edges has weight at least $\frac{a(a+1)}{2}$.
+
+Give all clique edges weight one and the two edges at $x$ weight $\frac{a(a+1)}{2}$ each. For each $u\in X\setminus\{x\}$ give the two edges $uy_1,uy_2$ weights $\lfloor\frac{a}{2}\rfloor,\lceil\frac{a}{2}\rceil$. If $a$ is odd, interchange these weights at half of the $a-1$ vertices. Each $y_i$ now receives $\frac{a(a-1)}{2}$ from $X\setminus\{x\}$, and its total is $a(a+1)$.
+
+Between $X\setminus\{x\}$ and $Y\setminus\{y_1,y_2\}$ give a perfect matching weight $a+2$ and every other edge weight $a+1$. These edges contribute $(a-1)(a+1)+1=a^2$ to each of their ends. The remaining contribution at each end is $a$, as required. Since $a+2\leq\frac{a(a+1)}{2}$, the lower bound is attained.
+\end{proof}
+
+For $a\geq4$ the strength exceeds the order, starting with strength ten at order nine. As each graph is already magic, its minimum induced magic extension adds no vertices. This disproves the proposed bound even for such extensions.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{books} J.~A. Gallian and D.~S. Jungreis, \href{https://www.researchgate.net/profile/Joseph-Gallian/publication/265314475_Labeling_books/links/5a6ef7f1458515d407589df1/Labeling-books.pdf}{Labeling books}, \emph{Scientia} \textbf{1} (1988), 53--57.
+\bibitem{survey} J.~A. Gallian, \href{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf}{A dynamic survey of graph labeling}, \emph{Electron. J. Combin.}, DS6, version 29, 2026, harmonious and edge-graceful labellings.
+\bibitem{rw} A. Riskin and G. Weidman, \href{https://arxiv.org/abs/math/0605234}{On edge graceful labelings of disjoint unions of $2r$-regular edge graceful graphs}, 2006, Conjecture~1.
+\bibitem{magic} M.~C. Kong, S.-M. Lee and H.~S.~H. Sun, \href{https://combinatorialpress.com/article/ars/Volume%20045/volume-45-paper-14.pdf}{On magic strength of graph}, \emph{Ars Combin.} \textbf{45} (1997), 193--200, \S5.
+\end{thebibliography}
+
+\end{document}

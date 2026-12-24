@@ -1,0 +1,159 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{The Smallest Tree with Different\\Achromatic and Pseudoachromatic Numbers}{The Smallest Tree with Different Achromatic and Pseudoachromatic Numbers}
+
+\paperabstract{We prove that $23$ is the least order of a tree whose achromatic and pseudoachromatic numbers differ. Our computer-assisted proof excludes all $5\,623\,756$ unlabeled trees of order $22$ and all trees of smaller order. We give a necessary and sufficient condition for extending a coloring of the nonleaves to a pseudocomplete coloring. This allows us to restrict the search to the nonleaves.}{tree, complete coloring, achromatic number, pseudoachromatic number}
+
+\section{Introduction}
+A pseudocomplete $k$-coloring realizes every unordered pair of distinct colors on an edge. A complete coloring is a proper pseudocomplete coloring. Write $\psi_s,\psi$ for their respective maximum numbers of colors. Matsumoto and Ohno \cite{M} narrowed the minimum order of a tree with $\psi_s-\psi=1$ to 22 or 23. The upper bound was known \cite{H}.
+
+\begin{theorem}\label{main}
+Every tree of order at most 22 has $\psi_s=\psi$. There is a tree of order 23 with $\psi_s=7$ and $\psi=6$.
+\end{theorem}
+
+A tree with at most 21 edges cannot realize more than seven colors. At seven colors every one of the 21 pairs requires its own edge, so any pseudocomplete coloring with seven colors is proper. The only possible values of $\psi_s$ requiring a search are therefore $6,5,4,3$. A nontrivial tree always has a complete two-coloring.
+
+\section{Eliminating the Leaves}
+The reduction applies to any graph obtained by adjoining pendant vertices. Let $G$ be obtained from a graph $H$ by adding leaves, each with its only neighbor in $H$. Fix a coloring of $V(H)$ from a set of $k\geq2$ colors, allowing equal colors on adjacent vertices. Let $F$ be the graph on the colors whose edges are the pairs not realized on $E(H)$. For each color $i$ let $L_i$ be the number of added leaves whose neighbor has color $i$.
+
+\begin{lemma}\label{extend}
+The coloring of $H$ has a pseudocomplete extension to $G$ if and only if
+\[
+ |E(F[S])|\leq\sum_{i\in S} L_i
+ \qquad\text{for every subset $S$ of the colors.}
+\]
+If the coloring of $H$ is proper, the same condition characterizes the existence of a complete extension.
+\end{lemma}
+\begin{proof}
+Each missing pair inside $S$ needs a distinct leaf with parent color in $S$. Conversely join every missing pair to all leaves whose parent color is an endpoint of that pair. Any family of missing pairs with endpoint set $S$ has $\sum_{i\in S}L_i$ neighbors and size at most $|E(F[S])|$. Hall's theorem supplies distinct leaves. Color each assigned leaf with the other endpoint color and all unused leaves differently from their parents.
+\end{proof}
+
+For a tree of order at least three let $H$ be the subtree induced by its nonleaves. Every remaining vertex is a leaf with its neighbor in $H$. Thus \textbf{Lemma~\ref{extend}} applies with this choice of $H$, which we call the core.
+
+\section{Exhaustive Computation}
+Generate rooted trees recursively by multisets of rooted branches, ordering the branches by size and then by their index among previously generated trees of that size. Parentheses delimit the encoding of each root and its ordered children. For order $n$ only rooted trees of order at most $\lfloor n/2\rfloor$ are needed. At a unique centroid enumerate branch multisets of total order $n-1$ with every branch smaller than $n/2$. For two centroids join an unordered pair of rooted trees of order $n/2$ at their roots, allowing equal types. The centroid theorem makes these cases exhaustive and disjoint. Uniqueness follows recursively from the multiset encoding.
+
+For each tree test $k=6,5,4,3$ in decreasing order. At each $k$ first search for a complete coloring. If one is found, we stop. Otherwise we allow equal colors on adjacent vertices and search for a pseudocomplete coloring. If both tests fail, we proceed to the next value of $k$.
+
+To justify the stopping rule, merging two color classes of a pseudocomplete coloring preserves pseudocompleteness. Thus a failure at $k$ in the unrestricted test excludes every larger value. At $k=6$ there is one further possibility, namely that both parameters are seven. Since every pseudocomplete seven-coloring at these orders is proper, a success in the proper test at six still proves equality. A success only in the unrestricted test at six would require a separate test at seven. No such case occurs.
+
+Process core vertices in parent-before-child order, trying previously used colors and at most the next new color. Relabeling by first appearance preserves feasibility. Exclude the parent color only in proper mode. Two colors absent from the entire core could never realize their pair, so prune if the unprocessed core cannot bring the number of used colors to $k-1$. Also prune if more pairs are missing than there are unprocessed core vertices plus leaves, since each remaining parent edge or leaf edge realizes at most one pair. At completion apply \textbf{Lemma~\ref{extend}} to all subsets of colors. Before an exhaustive proper search the program tries sixteen greedy assignments. Only a proper assignment passing the lemma can bypass the exhaustive search.
+
+The accompanying C++17 source and two archived runs give the following counts. Each failure column counts trees reaching that test and failing to have a proper witness there. Every such failure was followed by failure of the corresponding unrestricted test.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Order & Trees & $k=6$ & $k=5$ & $k=4$\\\midrule
+20 & 823,065 & 8,214 & 359 & 19\\
+21 & 2,144,505 & 9,459 & 399 & 20\\
+22 & 5,623,756 & 10,840 & 442 & 21\\\bottomrule
+\end{tabular}
+\end{center}
+At order 22 the two seeds 17022 and 29015 give respectively 21,740,735 and 21,739,845 recursive search nodes. Neither finds a gap. The second run covers every order from three to 22. The remaining orders one and two are immediate. The lower bound depends on this exhaustive computation. The program \texttt{replay.py} reproduces the second run and checks the tree counts using a GNU C++17 compiler with assertions enabled.
+
+\section{The Upper Bound}
+For completeness we verify the example in \cite{H}. Take $x,y,z$ in a path and attach five disjoint two-edge arms at each of $x,z$. Call each intermediate vertex a stem. Give $x,y,z$ colors $0,0,1$. On each side color the stems $2,3,4,5,6$ in order. Give the corresponding leaves the colors obtained by shifting this cyclic list one place at $x$ and two places at $z$. The shifts realize the ten pairs within the list, the stems realize every pair between the list and the center colors, and $yz$ realizes $\{0,1\}$. Eight colors are impossible by edge count.
+
+In a proper complete seven-coloring there is just one repeated pair among 22 edges, so at most seven edges are incident with any color. The two degree-six centers must have different colors, say 0 and 1. No stem can use either color. Its own center forbids one, and using the other would give eight incidences in that color. The central vertex $y$ also avoids both, making the pair $\{0,1\}$ impossible.
+
+Finally use $0,2,1$ on $x,y,z$ and the following lists in corresponding arm order.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Center & Stems & Leaves\\ \midrule
+$x$ & $1,2,3,4,5$ & $0,3,4,5,2$\\
+$z$ & $0,2,3,4,5$ & $1,4,5,2,3$\\ \bottomrule
+\end{tabular}
+\end{center}
+These give a proper coloring realizing all fifteen pairs, as also checked by \texttt{witness23.py}. This proves \textbf{Theorem~\ref{main}}.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{M} N. Matsumoto and Y. Ohno, \href{https://doi.org/10.1016/j.dam.2026.05.020}{The achromatic number and the pseudoachromatic number of caterpillars}, Discrete Appl. Math. 391 (2026), 456--463.
+\bibitem{H} S. T. Hedetniemi, \href{https://doi.org/10.1007/978-3-319-31940-7_8}{My top 10 graph theory conjectures and open problems}, Graph Theory: Favorite Conjectures and Open Problems 1 (2016), Section 8.8.
+\end{thebibliography}
+
+\end{document}

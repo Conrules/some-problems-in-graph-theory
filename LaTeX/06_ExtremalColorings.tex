@@ -1,0 +1,453 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Pc}{\mathbb P}
+\begin{document}
+
+\paperheading{Connectivity, Symmetry and Extremal Colorings of Graphs}{Connectivity, Symmetry and Extremal Colorings of Graphs}
+
+\paperabstract{We study nine problems on connectivity, symmetry and extremal graph colorings. We prove that $P_4$ is the only forbidden induced subgraph for which the probability of connectedness has a limit strictly between zero and one, both for labeled graphs and for isomorphism classes. For regular graphs we prove a rational limit theorem for automorphism groups conditioned to contain a prescribed subgroup. We determine the positive integers $k$ for which the upper integer $k$-domination number of every graph is at most its upper integer $(k+1)$-domination number. We also show that every connected nonbipartite graph of maximum degree $\Delta\geq3$ admits a proper distinguishing coloring with at most $2\Delta-2$ colors.}{induced subgraph, graph automorphism, domination, distinguishing coloring}
+
+Unless otherwise stated, graphs are finite, simple and undirected. We first consider two counting questions of Cameron and a decision problem for graphs on surfaces. We then study defining sets, orthogonal edges of cubic graphs and two domination parameters. The last two sections concern line-distinguishing colorings and proper distinguishing colorings.
+
+\section{Connectedness with One Forbidden Induced Subgraph}
+For a nonempty graph $F$, let $\mathcal C$ consist of graphs containing no induced copy of $F$. Cameron's BCC15.8 \cite{Cam} asks when a uniformly chosen member of order $n$ has a limiting probability of connectedness strictly between zero and one. Uniformity can be on labeled graphs or on isomorphism classes.
+\begin{theorem}\label{forbidden}
+In either model the only such forbidden graph is $P_4$. In this case the probability is $\frac{1}{2}$ for every $n\geq2$.
+\end{theorem}
+We use the same estimate for both models. A class of graphs is hereditary if it is closed under taking induced subgraphs.
+
+\begin{lemma}\label{conv}
+For a hereditary class let $a_n$ be either the number of labeled graphs of order $n$ divided by $n!$ or the number of isomorphism classes of order $n$. Suppose that $a_n>0$ for all sufficiently large $n$ and that $\sum_{n\geq1}a_nx^n$ has radius of convergence zero. In the corresponding uniform model, the probability that both a graph and its complement are connected has upper limit one.
+\end{lemma}
+\begin{proof}
+Let $d_n$ count the graphs in the class for which the graph or its complement is disconnected, with the same normalization as $a_n$. Each such graph is a disjoint union or a join of two nonempty induced subgraphs. Thus
+\[
+ d_n\leq2\sum_{i=1}^{n-1}a_i a_{n-i}.
+\]
+For labeled graphs the factor $\binom{n}{i}$ choosing the two parts cancels against the factorials. We use only that the two induced subgraphs belong to the class. The class need not be closed under either operation.
+
+Suppose that $d_n\geq\epsilon a_n$ for $n\geq N$, with $\epsilon>0$. Put $K=\frac{2}{\epsilon}$ and choose $x>0$ so small that $4KP\leq1$, where $P=\sum_{1\leq i<N}a_ix^i$. For $m\geq N$ the partial sums $S_m=\sum_{i=1}^ma_ix^i$ satisfy $S_m\leq P+KS_{m-1}^2$, since every summand of the convolution has both indices at most $m-1$. Starting with $S_{N-1}=P$, induction gives $S_m\leq2P$. This contradicts the assumed radius of convergence and proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{forbidden}}]
+We apply \textbf{Lemma~\ref{conv}} to the class excluding $F$. This also covers classes outside the decomposable setting of~\cite{Bell}.
+
+If $F$ fails to be bipartite, co-bipartite or split, $\mathcal C$ contains the entire corresponding class. On two fixed balanced parts one can choose every crossing edge freely, giving $a_n\ge 2^{\lfloor n^2/4\rfloor}/n!$ in either model. The generating function then has radius zero, so the probability of connectedness cannot converge to a value strictly below one. It remains to consider $F$ which is simultaneously bipartite, co-bipartite and split. Since it is co-bipartite its vertices can be covered by two cliques, and since it is bipartite each such clique has size at most two. At order four it has a perfect matching and is one of $2K_2,P_4,C_4$, of which only $P_4$ is split. For $K_1$ the sample space is empty. For $K_2$ and its complement the only graphs in the class at each order are the empty graph and the complete graph, respectively. A $P_3$-free graph is a union of cliques, only one of which is connected at each order among all such graphs. The count tends to infinity in both models. Complementation gives limit one for $\overline{P_3}$.
+
+Finally, a connected $P_4$-free graph of order at least two has disconnected complement. To see this inductively, remove a spanning-tree leaf $v$ when $n\ge3$. The complement of the remaining graph has at least two components, pairwise completely joined in the graph. If the full complement were connected, each component would contain a non-neighbor of $v$. In one component there is also a neighbor, so by complement connectivity within it there are nonadjacent $x,y$ with $vx$ present and $vy$ absent. A non-neighbor $z$ of $v$ in another component gives the induced path $v,x,z,y$. The base case is immediate. Since $P_4$ is self-complementary, the complement map interchanges the two outcomes bijectively.
+\end{proof}
+
+\section{An Algorithm for Large Edge-Width Weightings}
+Let a cellular embedding in a closed surface be specified by a signed rotation system. We count edge occurrences on facial walks with multiplicity. Following Mohar and Thomassen \cite{Moh}, a positive weight vector is an LEW weighting if every facial walk weighs strictly less than every noncontractible cycle. The following theorem answers their Problem~5.1.10(a).
+\begin{theorem}
+Given a cellular embedding, one can decide in polynomial time whether it has an LEW weighting. If it does, one can find rational weights of polynomial bit length. The genus need not be fixed.
+\end{theorem}
+\begin{proof}
+We first describe how to find a lightest noncontractible cycle, if one exists. For positive rational weights, root a shortest-path tree $T$ successively at each vertex. Test all fundamental cycles for contractibility, retaining a lightest noncontractible one. To see that this suffices, root at a vertex $r$ on a shortest noncontractible cycle $C$. For each successive oriented edge $xy$ of $C$ form the loop $T[r,x]\,xy\,T[y,r]$. Their product represents $C$ in the fundamental group because intermediate paths cancel. Some loop is nontrivial, and its weight is at most that of $C$ by comparing the two paths to the corresponding arcs. Cancelling their common stem gives a noncontractible fundamental cycle of no greater weight. This also detects separating essential cycles, which a homology test could miss. Contractibility can be tested by cutting the triangulated map along a simple two-sided cycle and looking for a disc component (one boundary and Euler characteristic one). One-sided cycles are essential. These operations and the shortest-path searches take polynomial time.
+
+Put $m=|E|$. By common scaling, the finitely many strict inequalities are equivalent for feasibility to
+\[
+ w_e\ge1,\qquad (\chi_C-\chi_Q)w\ge1
+\]
+over all essential cycles $C$ and facial walks $Q$. Here $\chi$ records edge multiplicities. Reject a coordinate below one first. Otherwise choose a heaviest face and a lightest essential cycle. Their row separates the proposed vector if any row fails. Absence of such a cycle makes the second family vacuous.
+
+For $m>0$ minimize total weight in a nonempty feasible set. Bounded sublevel sets give an optimal vertex. The coefficients have magnitude at most two, so Cramer's rule and Hadamard's bound give coordinates at most $B=(2m+2)^m$. Twice that vertex has slack at least one in all original rows. Intersecting with $w_e\le4B+1$ still leaves a ball of radius $1/(4m+4)$ about it, since row norms are at most $2\sqrt m$. Strong separation and the ellipsoid method \cite{GLS} now give the assertion, with the edgeless case immediate. Infeasibility admits a Farkas certificate using at most $m+1$ rows by conic Carathéodory in augmented row space.
+\end{proof}
+The algorithm assumes a supplied embedding throughout. Problem 5.1.10(b), in which the embedding is unspecified, lies outside the theorem.
+
+\section{Automorphism Groups of Random Regular Graphs}
+Fix $d\ge3$ and a finite abstract group $H$. Let $G_n$ be uniform among labeled simple $d$-regular graphs on $[n]$, where $n$ tends to infinity through values for which $dn$ is even. In BCC17.13 Cameron \cite{Cam} asks for an analogue of the rational conditional limit for unrestricted random graphs.
+\begin{theorem}
+Writing $A=\{H\hookrightarrow\Aut G_n\}$, the limit of
+$\Pc(\Aut G_n\cong H\mid A)$ exists and is rational. This holds also under uniform sampling of isomorphism classes.
+\end{theorem}
+\begin{proof}
+\smallskip\noindent\textit{Automorphisms with large support.}
+Let $Y_s$ count automorphisms moving exactly $s$ vertices. We claim
+\[
+ \E Y_s\le C_d^s n^{-(d-2)s/4}\qquad (2\le s\le n).
+\]
+In a uniform pairing of $N=dn$ half-edges, simplicity has probability bounded away from zero \cite{BC}. On simplicity an automorphism lifts uniquely to half-edges by their corresponding ordered endpoints. Suppose its $s$ moved vertices form $c$ cycles, with $q$ edges to $r$ distinct fixed vertices. Then $q\ge2r$ since each such vertex sees a nontrivial orbit. The lift moves $t=ds+q\le2ds$ half-edges in at most $\ell=dc+q/2$ cycles. An invariant pairing pairs moved points only to moved points. Each moved cycle pairs antipodally to itself or to another cycle of the same length with a shift. For $l\le\ell$ actual cycles, the choice of paired cycles costs at most $2^l l^{l/2}$, and shifts cost at most $2^t$ by bounding each cycle length by two to that length. For even $t$ this gives probability at most
+\[
+ C^t t^{\ell/2}\frac{(N-t-1)!!}{(N-1)!!}
+ \le C_d^s s^{dc/2+q/4} n^{-(ds+q)/2}.
+\]
+Indeed the largest $t/2$ odd factors in the denominator have geometric mean at least $N/(2e)$ by comparison with $(N/2)!$. Odd $t$ is impossible.
+
+There are at most $n^s2^s/c!$ permutations, by ordered compositions into cycle lengths, $n^r/r!$ choices of adjacent fixed vertices and $(d!)^{s+r}$ possible lifts. With $a=d/2-1$, the resulting bound for fixed $c,r,q$ is
+\[
+ C_d^s n^{-as}s^{ac} n^{r-q/2}s^{q/4-r},
+\]
+using $1/j!\le e^{j+s/e}s^{-j}$ for $j=c,r$. The last two factors together are at most one, by $q\ge2r$ if $q/4\le r$, and by $s\le n$ otherwise. Now $c\le s/2$, and polynomially many parameter choices and conditioning on simplicity can be absorbed into $C_d^s$. This proves the claim.
+
+Let $M$ count vertices moved by at least one automorphism. Averaging support sizes over the group gives at least $M/2$ by orbit-stabiliser. Thus, for $\eta=(d-2)/8$, a geometric sum yields
+\[
+ \Pc(M\ge m)\le D_d^m n^{-\eta m},\qquad
+ \E[M^j{\bf1}_{M>B}]=O_{d,B,j}(n^{-\eta(B+1)})
+\]
+for fixed nonnegative $j,B$. In particular this estimate controls subgroup counts on exceptional graphs.
+
+\smallskip\noindent\textit{Subgroups with bounded support.}
+A type $K$ is a permutation group on its moved support of size $s$, up to conjugacy, allowing the trivial group on the empty set. Let $X_K$ count subgroups of type $K$ in $\Aut G_n$, and $Z_K$ be its normaliser in $S_s$. There are $(n)_s/|Z_K|$ embeddings as distinct subgroups, with falling factorial notation. List all invariant patterns of incident edges, using $r$ ordered external points with positive cross-degrees $b_i\le d$. Each sees a union of orbits. If $e$ is the internal edge count and $q=\sum b_i$, then $ds=2e+q$, $q\ge2r$, and $m=e+q$ edges have been specified. Require degree $d$ on the support. The list is finite for fixed $K$. Sum over all labeled patterns and multiply by $(n-s)_r/r!$ for the exterior choices, correcting the ordering.
+
+For fixed labels the residual degrees on the complement are $d-b_i$ at the indicated vertices and $d$ elsewhere. The bounded-degree enumeration formula \cite{BC} for degrees $d_i$ of even sum $D\to\infty$ gives the count
+\[
+ (1+o(1))\frac{(D-1)!!}{\prod_i d_i!}
+ \exp(-\nu/2-\nu^2/4),\qquad
+ \nu=\sum_i d_i(d_i-1)/D.
+\]
+The two exponential factors cancel asymptotically since both $\nu$ tend to $d-1$. Taking the ratio at sums $dn-2m$ and $dn$, then inserting the choices above, gives a contribution to $\E X_K$ asymptotic to
+\[
+ n^{s+r-m}\frac{(d!)^s\prod_i(d)_{b_i}}{d^m r! |Z_K|}.
+\]
+Thus each nonzero moment is asymptotic to a positive rational multiple of $n^{-\alpha_K}$ for an integer $\alpha_K\ge0$, as $m-s-r=as+q/2-r$. Moreover $h=(d+1)|H|$ specified vertices can form $|H|$ prescribed isolated cliques of order $d+1$ with probability $\Omega(n^{-C_0})$, $C_0=dh/2$, by the same count. Permuting these copies gives the regular action of $H$, hence this lower bound for $\Pc(A)$.
+
+\smallskip\noindent\textit{Recovering the conditional probabilities.}
+Choose fixed $B\ge h$ with $\eta(B+1)>C_0$. Keep the finite list of types of support at most $B$ whose groups contain $H$. Let $p_L$ denote the probability of full type $L$ and $t_{KL}$ the number of subgroups of $L$ of type $K$. Ordered by group size, $T=(t_{KL})$ is unit triangular. Since $X_K\le M^s$ for $s>0$ (and equals one for trivial $K$),
+\[
+ \E X_K=\sum_L t_{KL}p_L+o(n^{-C_0}).
+\]
+On $A$ with $M\le B$ the sum of subgroup counts is between one and a constant depending on $B$ and vanishes off $A$. The least exponent $\alpha$ of the nonzero moments is therefore at most $C_0$. Multiplication by $n^\alpha$ and inversion of $T$ now show that each scaled $p_L$ tends to a nonnegative rational, and at least one tends to a positive value. Summing over all retained types in the denominator and those isomorphic to $H$ in the numerator yields the claimed ratio.
+
+For the unlabeled model weight each labeled outcome by $|\Aut G_n|$. At least one third of the group moves at least $M/4$ vertices, by the average support bound. Hence the expected weight on $M>B$ is at most $3\sum_{s\ge(B+1)/4}\E Y_s=o(n^{-C_0})$ upon increasing $B$ first. Each retained $p_L$ is now weighted by the integer $|L|$, and the argument still applies.
+\end{proof}
+
+\section{Four-color Defining Sets on a Cycle of Triangles}
+Let $d(G,q)$ be the smallest number of vertices that can be assigned colors from a fixed palette of size $q$ so that exactly one proper coloring extends the assignment. Call the assigned vertices pins. Mojdeh \cite{Moj} asks for equality in the odd case of the following bound.
+\begin{theorem}
+For every odd $r\ge3$, $d(K_3\square C_r,4)=r+2$.
+\end{theorem}
+\begin{proof}
+Mojdeh's Theorem 3.1 gives the upper bound. For the converse, write the triangles as cyclic columns of three rows. The unpinned vertices induce a forest by Lemma C of \cite{Moj}. Indeed an induced unpinned cycle with the exterior frozen would be uniquely list-colorable with lists of size at least two, impossible for a cycle. In particular each column has a pin. With only $r$ pins the remaining $2r$ vertices would span at least $6r-4r$ edges. With $r+1$ pins there is one exceptional column $S$ with two pins, and otherwise ordinary columns with one pin each. Adjacent ordinary columns pin distinct rows to avoid a free square.
+
+A singleton list can always be forced next. Otherwise each remaining tree allows two colors at its root and extends greedily for either choice. Orient each unpinned edge towards the later vertex in a forcing order. Every vertex has at most one outgoing edge, pointing to its parent. Its nonparent neighbors display the three colors other than its own. Each tree has one root with no parent. The two free vertices in an ordinary column are called early and late according to their internal arrow. Ordinary columns form a path of such pairs with one edge between successive pairs. The free vertex in $S$ can attach to at most one end.
+
+Assign each column the sign of the permutation listing its row colors followed by its missing color. We show that signs alternate. Along an ordinary arrow $X\to Y$ between columns normalize $X=0123$ with pins in rows 0 of $X$ and 1 of $Y$. Row 2 of $X$ is late and needs color 3 from its other horizontal neighbor. Row 1 is early, so $Y_1$ is 2 or 3. Choosing 2 would require another 3 in the same preceding column, hence $Y_1=3$. The possibilities for $Y$ are $1302,2301,2310$. In $2301$ either choice of late vertex repeats a color among its internal and incoming neighbors. At a root this would force both free rows to receive the missing color 1 from the next column, also impossible. The other two words are odd. In a nonroot $Y$ the late row must receive the missing color from $X$ and the early color is consequently 1, the early color of $X$.
+
+Normalize $S=0123$ with row 0 free. Write $S,Y,Z$ in order from either end of the ordinary path. If $Y$ pins row 0, name row 1 early by simultaneous relabeling of rows and colors 1 and 2. Otherwise name its pin row 1. The following table records every possible \emph{even} $Y$ relative to $S$. A subscript on $Y$ or $Z$ denotes its row, indexed from zero.
+\begin{center}\small
+\begin{tabular}{@{}lllp{51mm}@{}}
+\toprule
+Relation & Root in $Y$ & Even $Y$ & Necessary information\\
+\midrule
+No free edge & No & None & $Y=3012$, early color 0\\
+No free edge & Yes & $2301$ & $Z_1=0$\\
+$S\to Y$ & No & None & \\
+$S\to Y$ & Yes & $1032$ or $3210$ & Early row 2, or early row 0 with $Z_2=0$, respectively\\
+$Y\to S$ & No & $1032$ & Early color 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, the local computation is as follows. For the pin-0 case, a nonroot has 2 missing and $Y_0\notin\{0,1\}$, giving $3012$. A root allows even words $2013,2301,3210$. For $S\to Y$ a nonroot misses the color of $S$ in its late row, forcing $2310$ or $1302$. For a root with late row 0, or when $Y\to S$, the possible even words are $1032,2013,2301$ since $Y_1\ne1,2$. A root with late row 2 allows $1203,3210,2301$ since $Y_1\ne0,1$. In each list the early row forces its neighbor in $Z$ to take the fourth color distinct from its own, the pin and its neighbor in $S$. Reject any word that requires this same color in the late row of $Z$ to supply the missing color at the late vertex. This gives exactly the table. A root may have a repetition among its four neighbors.
+
+If $S$ is isolated, the only possible even end is a root. From the opposite end early color 0 propagates to its preceding column $Z$ and occurs in the pin row of $Y$, giving $Z_0=0$ against $Z_1=0$. If $S$ attaches to $Y$, let $A$ be the opposite end. When $S$ is root, early color 0 propagates from $A$ to $Y$, excluding $1032$. With an interior ordinary root both end interfaces are odd by the table. With root at $A$, the arrow $S\to Y$ forces $A_0=3$, excluding the even pin-0 case. With root at $Y$, propagation from $A$ gives $Z_1=0$, contradicting either $Y_1=0$ or $Z_2=0$. Hence every interface changes sign, impossible for odd $r$.
+\end{proof}
+An independent certificate in \texttt{checks/mojdeh2006\_defining} uses 432 ordinary states (24 color words, three pin positions, two early rows and three choices for the late parent). It retains the last two states and length parity, tests the middle column's nonparent colors on appending a column, and checks both closing triples. The finite reachability search exhausts 10,972 states summed over starts without an odd accepting word. The upper-bound script also verifies a period-four construction.
+
+\section{Orthogonal Edges in Cubic Graphs}
+For a cubic graph $G$ of girth at least five and cyclic edge-connectivity at least four, form $G_e$ by deleting both endpoints of $e$ and joining the two remaining neighbors at each end. Call the inserted edges markers. Two edges are orthogonal if no proper three-edge-coloring places them on a common bichromatic cycle. Condition K at $e$ requires colorability of $G_e$ and orthogonality of its markers. A snark here is an uncolorable graph under the preceding structural hypotheses \cite{Brad}.
+\begin{proposition}
+A suppressed snark can have exactly one orthogonal pair. Conversely, even two edges satisfying Condition K do not force a graph to be a snark. Condition K on all five edges of a pentagon does force a snark.
+\end{proposition}
+\begin{proof}
+For the first assertion use the following graph on $0,\ldots,19$. Each entry $i/j$ specifies the undirected edge $\{i,j\}$.
+\[
+\begin{array}{rrrrrr}
+2/4&3/5&4/5&2/7&6/7&0/8\\
+2/9&8/9&1/11&9/11&10/11&0/12\\
+10/12&1/13&6/13&12/13&1/14&5/14\\
+6/15&10/15&14/15&0/16&3/17&7/17\\
+16/17&3/18&8/18&4/19&16/19&18/19
+\end{array}
+\]
+Suppress $1/13$. There are nine proper colorings up to color permutation, and the only orthogonal pair is $11/14,6/12$. For the second assertion take a cyclically ordered $C_{16}$ on $0,\ldots,15$ and add
+\[
+ 3/7,\quad9/15,\quad0/11,\quad1/8,\quad6/10,\quad
+ 2/13,\quad4/14,\quad5/12 .
+\]
+Alternating the cycle and using the third color on the matching gives a proper coloring. Suppression at either $6/7$ or $14/15$ gives six normalised colorings, all with separated markers.
+
+Here are exact verification rules for these finite claims. Remove each edge and check that the distance between its ends is at least four. For each deletion of at most three edges, at most one remaining component contains a cycle. For colorings prescribe colors $0,1,2$ in edge order at one vertex, then select a blank edge with the fewest unused colors at its two ends and recurse over all available colors. This gives one representative of every orbit since the initial three colors must be distinct. The first host has zero leaves corresponding to complete colorings. On each completed suppression coloring, delete each color in turn and mark every pair in every component of the remaining 2-factor. The unmarked pairs after all leaves are exactly the orthogonal ones. The supplied scripts in the two Bradley directories implement the exhaustive tests.
+
+Finally, in a putative coloring of the host the pentagon has multiplicities $2,2,1$. For its singly occurring color take the unique edge $uv$. The other four edges belong to a common alternating cycle through $u,v$. Delete $uv$ and interchange the two remaining colors along one of the two $u,v$ arcs of that cycle. At each end the two colors there now agree, so suppression gives a proper coloring with both markers on the shortened cycle. This violates Condition K.
+\end{proof}
+This addresses the existence and implication questions in Problems 9 and 10. A general structural criterion for uniqueness of an orthogonal pair remains outside these examples.
+
+\section{The Upper Integer Domination Number}
+For $k\geq1$, an integer $k$-dominating function gives vertices integer weights from 0 to $k$ with every closed neighborhood (a row) of weight at least $k$. Let $U_k$ be the maximum total weight of a pointwise minimal such function. Minimality means that each positive coordinate belongs to a tight row of weight $k$, by testing a decrease by one. This is the upper parameter in Question 18 of \cite{Hed}.
+\begin{theorem}\label{dom}
+The inequality $U_k\le U_{k+1}$ holds on every graph exactly for $k=1,2$. At each higher level a connected counterexample exists.
+\end{theorem}
+For the positive part we prove a statement for arbitrary families of subsets.
+
+\begin{lemma}\label{tight}
+Let $\mathcal H$ be a family of nonempty subsets of a finite set $V$. Suppose that $f:V\to\{0,\ldots,k\}$ is pointwise minimal subject to $\sum_{v\in H}f(v)\geq k$ for all $H\in\mathcal H$. If each set attaining equality contains at most two positive entries, then there is a pointwise minimal function for level $k+1$ which is at least $f$ at every vertex.
+\end{lemma}
+\begin{proof}
+Write $P=\{v:f(v)>0\}$. Among the subsets of $P$ meeting every tight set, choose an inclusion-minimal one $C$, and increase $f$ by one on $C$. Every tight set gains at least one unit. Every other set already has weight at least $k+1$ by integrality.
+
+For each $v\in C$, minimality of $C$ gives an old tight set meeting $C$ only at $v$. For $v\in P\setminus C$, minimality of $f$ gives an old tight set containing $v$. Since that set contains at most two members of $P$ and meets $C$, it too meets $C$ exactly once. These sets have new weight $k+1$, so no positive entry can be decreased.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{dom}}]
+For $k=1,2$ each tight closed neighborhood contains at most $k$ positive entries. Apply \textbf{Lemma~\ref{tight}} to the closed neighborhoods and a minimal function of weight $U_k$.
+
+Fix $k\ge3$, $K=k+1$, $p=k^2$, $m=p(k-1)$, $B=\binom mk$ and $M=(m+2B+10)K$. Partition $m$ core vertices $X$ into $p$ sets $B_g$ of size $k-1$. For $b=1,2$, every $g$ and $1\le j\le M$, introduce $y_{bgj},p_{bgj}$. Write $Y$ for all $y$ vertices and $P_b$ for the corresponding $p$ vertices of side $b$. Make $V_0=X\cup Y$ and $P=P_1\cup P_2$ separate cliques. Each $p_{bgj}$ is adjacent to $y_{bgj}$ and $B_g$. For every $k$-subset $A$ of $X$ put a vertex $r^b_A$ on each side adjacent to $A$ and all of $P_b$, forming sets $R_b$. Add two independent vertices with neighborhood $V_0$. These are all edges. The graph is connected. Weight one on $V_0$ alone is minimal at level $k$, with all $P,R_b$ rows tight, so $U_k\ge m+2pM$.
+
+For a minimal level-$K$ function $z$, put $v=z(V_0)$, $S_b=z(P_b)$, $S=S_1+S_2$, $T_b=z(R_b)$ and $x=z|_X$. We have $S_b\le K$. Otherwise a positive vertex of $P_b$ has no tight row within $P$ or $R_b$. Nor can an adjacent $V_0$ row be tight. For $v\ge K$ it already contains $V_0$ and this positive vertex. For $v<K$ the two extra vertices each need weight at least $K-v$. Thus all weight outside $X\cup Y$ is at most $(2B+4)K$. When $v\le K$ we are done. When $v>K$, the extra vertices have weight zero and a positive $y$ has only its own $p$ row as a witness. Consequently
+\[
+ z(y_{bgj})=[h_b-x(B_g)]_+,\qquad h_b=K-S-T_b,\qquad
+ P(h)=\sum_g[h-x(B_g)]_+,
+\]
+where $[a]_+=\max(0,a)$. Every $r^b_A$ row gives $h_b\le x(A)$, so $h_b\le\min(K,d)$ with $d=\min_{|A|=k}x(A)$.
+
+We claim $P(h_1)+P(h_2)\le 2p-1$. For $d\ge K$ at most $k-1$ core weights are at most one. Only blocks meeting these can contribute, since $2(k-1)\ge K$, giving at most $(k-1)K=p-1$ per side. For $1\le d<k$, only blocks meeting one of at most $k-1$ zeros contribute, at most $(k-1)d$ per side. For $d=0$ everything vanishes. For $d=k$ with a zero, the $k$th smallest weight is at least two, so again at most $k-1$ blocks contribute. Otherwise $d=k$ with all weights positive gives at most one per block, with a strict loss for any weight above one. If all core weights equal one and both sides contribute, then $S+T_b\le k$ for both sides. Yet $S_b=0$ would require all $B>k$ of its row vertices to be positive. Hence $S\ge2$, so $h_b\le k-1$ and neither side contributes, a contradiction. This proves the claim.
+
+The total weight is bounded by $(m+2B+4)K+(2p-1)M<m+2pM$ by the choice of $M$. The graph may depend on $k$.
+\end{proof}
+
+\section{Equal Multiple Domination Numbers in Bipartite Graphs}
+Write $\gamma_k$ for the least size of a set such that every vertex outside it has at least $k$ neighbors in it. The existence of a uniform threshold for strict increase is asked in \cite{Hed,Dom}. This differs from integer weights on closed neighborhoods.
+\begin{theorem}
+For each $m\ge3$ and fixed $g\ge4$ there are arbitrarily large connected bipartite graphs of minimum degree $m$, girth at least $g$, and $\gamma_3=\cdots=\gamma_m$. Thus no finite $f(k)$ forces $\gamma_k<\gamma_{f(k)}$ for fixed $k\ge3$, even under the corresponding minimum-degree restriction.
+\end{theorem}
+\begin{proof}
+Take $T_0=(100m)^{100}$, an integer $s_1\ge2T_0$ and $s_{i+1}=s_i^{30}$ for $1\le i<m$. Let $N$ grow through multiples of $s_m$. Independently partition a set $R$ of $N$ points uniformly into labeled blocks of size $s_i$ at each level $i$. Keep blocks from different levels distinct. We prove that with probability tending to one, for every $B\subset R$ at most $|B|$ blocks contain three or more of its points.
+
+Write $b=|B|$. For $b\ge N/T_0$ the total block count is at most $2N/s_1\le b$. For $3\le b<N/T_0$ put $T=N/b$. Levels with $s_i\ge120T$ have at most $b/60$ blocks in total. At most one level satisfies $T^{1/10}<s_i<120T$, and it contributes at most $b/3$ blocks meeting the condition. A violation therefore requires at least $a=\lceil3b/5\rceil$ such blocks on the remaining fine levels.
+
+For $a_i$ specified blocks in fine level $i$, the probability that all qualify is bounded by $w_i^{a_i}$, where $w_i=(bs_i/(N-b))^3$. Indeed, choose three distinct witnesses per block, distinct across the level. If $3a_i>b$ this is impossible. Otherwise the chance of a particular assignment is $(s_i)_3^{a_i}/(N)_{3a_i}$. Multiply by at most $b^{3a_i}$ choices. Independence across levels and summation over distinct blocks give
+\[
+ \Pc(\text{at least }a)\le\frac1{a!}
+ \left(\sum_{i\ \mathrm{fine}}\frac{N}{s_i}w_i\right)^a
+ \le(40m T^{-9/5})^a,
+\]
+since each summand is at most $8bT^{-9/5}$. With at most $(3T)^b$ choices for $B$, the failure bound becomes
+$[3(40m)^{3/5}T^{-2/25}]^b\le4^{-b}$.
+It tends to zero at fixed $b$. Summable domination proves the assertion.
+
+Join points to incident blocks in a bipartite graph. It is connected with probability tending to one. Indeed a disconnection in just the first two levels requires a common union of blocks of size $1\le b\le N/2$. The probability at size $b$ is at most
+\[
+ \frac{\binom{N/s_1}{b/s_1}\binom{N/s_2}{b/s_2}}{\binom Nb}
+ \le [e^\rho(b/N)^{1-\rho}]^b,\qquad
+ \rho=1/s_1+1/s_2\le1/8,
+\]
+with invalid binomials set to zero. Again apply summable domination. Every additional block attaches to these points.
+
+For girth, let $Z$ count cycles shorter than $g$. Use random bijections to $N$ labeled slots per level. A cycle of length $2\ell$ has a cyclic sequence of block levels $i_1,\ldots,i_\ell$ with neighbors distinct. Writing $c_i$ for their multiplicities, its contribution for this ordered sequence to the expected number is
+\[
+ \frac{(N)_\ell}{2\ell}
+ \prod_i\frac{(N/s_i)_{c_i}[(s_i)_2]^{c_i}}{(N)_{2c_i}}
+ \ \longrightarrow\ \frac1{2\ell}\prod_j(s_{i_j}-1).
+\]
+The factor $2\ell$ counts starting points on the point side and directions. Sum these limits for $2\le\ell<g/2$ over the admissible sequences to get $\lambda$. For fixed $r$ the disjoint ordered $r$-tuples of cycles contribute $\lambda^r+o(1)$ to $\E(Z)_r$ because concatenating the falling factorial counts changes their product by a factor $1+o(1)$. An overlapping tuple of distinct cycles has a union with $e\ge v+1$ edges on $v$ vertices. Each of finitely many level-marked types has $O(N^v)$ embeddings with probability $O(N^{-e})$ by the slot model. This contributes $o(1)$. Bonferroni's lower bound truncated at a sufficiently large fixed odd order now yields $\liminf\Pc(Z=0)>0$, since the corresponding partial sums approach $e^{-\lambda}>0$.
+
+All three requirements therefore hold simultaneously. The set $D$ of block vertices is $m$-dominating, and point degrees are exactly $m$. Any 3-dominating set $(D\setminus A)\cup B$, $B\subseteq R$, requires every block in $A$ to contain at least three points of $B$. Thus $|A|\le |B|$, proving the equalities. Taking $m\ge\max(k,f(k))$ disproves any proposed threshold.
+\end{proof}
+
+\begin{proposition}
+For a regular bipartite graph of degree $m\ge6$ without four-cycles the opposite strict inequality holds quantitatively,
+$\gamma_3<(139/140)\gamma_m$.
+\end{proposition}
+\begin{proof}
+Let the two parts have size $n$. Since the complement of an $m$-dominating set is independent, a perfect matching and the two parts give $\gamma_m=n$. Repeated use of Hall's theorem gives a spanning 6-regular subgraph $H$ without four-cycles. A 3-dominating set in $H$ is one in the original graph. Select right vertices independently with probability $p=3/7$. Retain all left vertices except those having at least three selected neighbors. Finally add every unselected right vertex with at least four deleted neighbors. Each deleted left vertex has three selected neighbors, and each right vertex left out has three retained neighbors.
+
+Write $r=\Pr(\mathrm{Bin}(6,p)\ge3)=60561/117649$. Conditional on a right vertex being unselected, its six neighbors are deleted independently with probability $s=\Pr(\mathrm{Bin}(5,p)\ge3)=6183/16807$. Indeed their other neighbor sets are disjoint by the absence of four-cycles. With $t=\Pr(\mathrm{Bin}(6,s)\ge4)$, the expected size is $n(1-r+p+(1-p)t)$. Direct substitution gives $r-p-(1-p)t>1/140$. Thus some realization has the required size.
+\end{proof}
+The difference between the two results reflects the degrees on the block side. In the plateau construction the block sizes grow very rapidly between levels, although all remain bounded independently of $N$.
+
+\section{Minimal Line-distinguishing Colorings in Chordal Graphs}
+A line-distinguishing coloring assigns vertex colors, allowing equality at adjacent vertices, so that the unordered endpoint colors identify every edge. Let $\lambda$ be the minimum palette size. A graph is $\lambda$-minimal if deletion of any edge lowers the parameter by one.
+\begin{theorem}
+Let $G$ be chordal of order $n$ and diameter three, with every edge in a triangle. It is minimal with $\lambda=n-1$ exactly when it consists of disjoint cliques $H,K$ of size at least three, one crossing edge $ab$ with $a\in H$, $b\in K$, and a nonempty independent set $L$ of vertices with neighborhood $\{a,b\}$.
+\end{theorem}
+\begin{proof}
+Sufficiency is Example 3 of Regonati and Zagaglia Salvi \cite{Reg}. Write $D$ for the graph whose edges are pairs with no common neighbor in $G$, called bad pairs. By their Proposition 4.1, $\lambda=n-1$ exactly when $D$ is nonempty and triangle-free and any two disjoint bad pairs have a matching of size two between them in $G$. Indeed merging one pair is possible precisely for a bad pair. Saving two colors requires a triple or two pairs, and the last two conditions exclude exactly those possibilities.
+
+Choose simplicial vertices $u,v$ at distance three. To justify the choice, in a breadth-first search from a diametral end, the predecessors of a last-layer component form a clique. Otherwise shortest paths between two nonadjacent predecessors, one through that component and one with interior in earlier layers, yield a chordless cycle. The chordal graph induced by component and predecessors has a simplicial vertex in the component, by the two nonadjacent simplicial vertices theorem in the noncomplete case. It remains simplicial in $G$. Repeat from that vertex. Put $H=N[u], K=N[v]$ and let $L$ be the rest. The cliques are disjoint and have size at least three. Any bad pair touching $L$ must contain $u$ or $v$ by the matching requirement against $uv$.
+
+The bad pairs cannot all contain $u$. Indeed, if all pairs in $G-u$ still have common neighbors therein, any deletion at $u$ leaves a subgraph requiring $n-1$ colors, impossible. Otherwise some pair $a,b$ has unique common neighbor $u$, forcing $N(u)=\{a,b\}$ by simpliciality. The edge $ab$ lies on no triangle of the connected chordal graph $G-u$, hence is a bridge (take a shortest cycle through it otherwise). If both sides have other vertices, one from each side away from $a,b$ gives a bad pair avoiding $u$. Thus one side, say that of $a$, is a singleton. Every vertex beyond $b$ must share a neighbor with $a$, so $b$ is universal, impossible. Symmetry and the bad pair $uv$ rule out every common center.
+
+Call a clique vertex active if it has a neighbor in the opposite clique. Write $H_0,K_0$ for the inactive vertices. No active vertex occurs in a bad pair. It shares a neighbor with every vertex in the two cliques by completeness and the triangle assumption, and $L$ was handled above. Each $c\in L$ meets both cliques. Indeed, if it misses $H$, then $uc$ is bad, and $hv$ would violate the matching test for any $h\in H_0\setminus\{u\}$. Thus $H_0=\{u\}$. A bad pair avoiding $u$ would then have to be $vc'$ with $c'\in L$. Equality $c'=c$ gives a triangle in $D$, and otherwise no matching connects $uc,vc'$. This contradicts the absence of a common center. Hence all bad pairs lie between $H_0,K_0$, both of size at least two.
+
+Suppose $H$ has two or more active vertices, so $|H|\ge4$. Each active $a$ has a private witness $c\in L$ with $N(c)\cap H=\{a\}$. Otherwise deleting $ua$ can create bad pairs only between $u$ and $K$. Pairs within $H$ retain common neighbors, $u$ has no external neighbors, and no $L$ vertex loses its last common neighbor with $u$. The new bad graph lies between $H_0$ and $K$, and edges within those cliques still supply every matching. This contradicts minimality.
+
+Choose two active vertices $a_1,a_2$ and delete $a_1a_2$. No new bad pair touches $L$. To see this, suppose $c\in L$ could lose common neighbor $a_j$ with $a_i$ for $\{i,j\}=\{1,2\}$. If $c$ meets $a_i$, their nonempty neighborhoods in $K$ intersect, since otherwise their edge together with two distinct neighbors there gives an induced square. If $c$ misses $a_i$, take a private witness $d$ of $a_i$. Then $cd$ is absent by the square $a_j,c,d,a_i$. A common neighbor $e$ of $c,d$ exists since neither belongs to a bad pair. On $a_j,c,e,d,a_i$, chordality forces both $ea_j$ and $ea_i$ (one alone leaves an induced square). Thus $e$ survives as a common neighbor.
+
+New bad pairs can only join $a_i$ to its sole $K$-neighbor, if unique. The two active vertices have nested $K$-neighborhoods, since incomparable ones induce a square using the clique edges. Therefore any two new pairs intersect. The new bad graph is bipartite between $H,K$, and any two disjoint bad pairs include an old pair whose $H$-endpoint lies in $H_0$. The matching inside the cliques avoids the deleted edge, another contradiction.
+
+Each clique thus has exactly one active vertex, giving $ab$. Every $c\in L$ meets $a,b$ by chordality applied to a path through the two cliques via $ab$ between its chosen neighbors (a missing chord leaves a square or pentagon). The triangle through $ab$ ensures $L\ne\varnothing$. Keeping only the asserted edges gives a spanning graph whose bad pairs are precisely $(H\setminus\{a\})\times(K\setminus\{b\})$. Its parameter is already $n-1$, so minimality excludes additional edges.
+\end{proof}
+
+\begin{proposition}
+Under the same assumptions except that the diameter is unrestricted and $G$ is connected with an edge, the only additional possibilities have diameter four. They consist of disjoint cliques $H,K$ of sizes at least three with no crossing edge, together with either one vertex meeting exactly two vertices on each side, or two adjacent vertices both meeting just the same one vertex on each side.
+\end{proposition}
+\begin{proof}
+At diameter at most two all pairs have common neighbors, forcing $n$ colors. For diameter at least three the argument above through the exclusion of bad pairs involving $L$ uses only that the simplicial ends are diametral at distance at least three. Thus all $c\in L$ meet both cliques, giving diameter at most four. At diameter four the cliques have no crossing edge and $L$ is nonempty. Two nonadjacent vertices of $L$ would yield a chordless cycle via shortest paths between them through the two cliques separately, so $L$ is complete.
+
+If $L=\{c\}$ then $c$ needs at least two neighbors per clique by the triangle condition. Retain exactly two on each side. The only bad pairs are the cross pairs except those four pairs both meeting $c$. This still requires $n-1$ colors. For $|L|\ge2$, the $H$-neighborhoods of $L$ are nested by chordality, and likewise on $K$, giving common neighbors $a,b$ respectively. Keep only the edges from $L$ to $a,b$ among the external edges of $L$, and retain just a spanning star inside $L$. Now the bad pairs are the cross pairs except $ab$, so again $n-1$ colors are necessary. Minimality forces equality in these reductions, and a complete star on at least two vertices has size two.
+
+Conversely, both listed graphs are chordal by clique elimination. Choose $u,v$ in the two cliques away from all attachments. In the one-vertex case deleting an edge from $c$ to a clique, or the edge joining the two attachments there, creates a bad pair of $c$ with a remaining attachment, incompatible with $uv$. For the two-vertex case deletion inside $L$ or from $L$ to a clique likewise creates a bad pair between $L$ and an attachment incompatible with $uv$. For any remaining deletion $xy$ inside one clique, assign $x,y$ different bad partners in the opposite clique. This is possible because at most one of $x,y$ can have only one available partner. The pairs lose their only possible matching. In each case the parameter drops. It drops by at most one since, when restoring the edge, a collision of color pairs involves just one old edge. Recolor an endpoint of the restored edge outside that old edge with a fresh color. Its incident edges now have distinct pairs, since two of its neighbors of the same color would have caused a collision at that endpoint.
+\end{proof}
+
+\section{Proper Distinguishing Colorings of Nonbipartite Graphs}
+A proper distinguishing coloring admits only the identity as a color-preserving automorphism. Its minimum palette size is $\chi_D$. Following Collins and Trenk \cite{CT}, Laflamme and Seyffarth \cite{LS} proved the bipartite bound with two exceptions and asked whether the value $2\Delta-1$ occurs in a connected non-bipartite graph.
+\begin{theorem}
+If $G$ is connected and non-bipartite with maximum degree $D\ge3$, then $\chi_D(G)\le2D-2$. Consequently, among all connected graphs of maximum degree $D\ge3$ the only exceptions to this bound are $K_{D-1,D}$ and $K_{D,D}$.
+\end{theorem}
+\begin{proof}
+We use induction on the order of $G$. In applying the induction hypothesis we shall also need the case of maximum degree two. A connected non-bipartite graph of maximum degree two is an odd cycle. Give one vertex a unique color and alternate two other colors along the remaining path. The two neighbors of the special vertex have different colors, so the coloring distinguishes.
+
+\medskip\noindent\textbf{Removing adjacent large twin classes.}
+Twins have identical open neighborhoods. A twin class is independent and two classes meeting by an edge are completely joined. Every class has size at most $D-1$, since a class of size $D$ saturates all its neighbors and would yield a complete bipartite component. Suppose two adjacent classes $S,T$ both have size $D-1$. Each has at most one further neighbor, say $p$ of $S$ and $q$ of $T$ when present. At least one exists. If both exist they are distinct by the degree bound, and nonadjacent since otherwise the whole graph is $K_{D,D}$. Each further neighbor is a singleton class since a twin would also meet the same large class. These pairs of classes are disjoint and have disjoint sets of further neighbors, by $2(D-1)>D$.
+
+Remove all such class pairs and add $pq$ whenever both ends exist. The result is simple, connected and of maximum degree at most $D$. It is non-bipartite, since any bipartition would extend across every deleted pair (put $S$ opposite $p$ and $T$ opposite $q$). By induction it has a proper distinguishing coloring with at most $2D-2$ colors. For two ends partition the palette of size $2D-2$ into equal halves, using on $S$ the half containing the color of $q$ and on $T$ that containing the color of $p$. Use each color once per class. With one end take any split avoiding that end's color in its adjacent class. This is proper. An automorphism preserves the collection of removed pairs and hence induces an automorphism of the reduced graph, which must fix it pointwise if colors are preserved. Each fixed end determines its removed pair and the adjacent class, whose colors separate its vertices, and likewise the other class. We may henceforth assume there are no such adjacent classes.
+
+\medskip\noindent\textbf{Extending a fixed set.}
+Use color 0 and $2D-3$ ordinary colors. We initialize a connected colored set $F$ of at least three vertices containing a root $r$ of color 0. All of $F$ will be fixed pointwise by any color-preserving automorphism fixing $r$. Later we ensure that $r$ itself is recognisable. Group the uncolored vertices by identical nonempty neighborhoods $H$ in $F$. For one group $P$ write $h=|H|,g=|P|$. Then $h\le D$, $g\le D-1$ as each vertex of $H$ has a neighbor in $F$. Giving $P$ distinct ordinary colors avoiding the colors on $H$ fixes the entire group and maintains connectivity. Prefer this whenever possible.
+
+A critical class $S$ consists of $D-1$ twins with $D$ common neighbors $B$. If wholly uncolored with $B\cap F\ne\varnothing$, process it before any ordinary group. It is exactly a group, since any $b\in B\cap F$ has all its uncolored neighbors in $S$. If $h\le D-1$, enough colors exist allowing 0. The only risk is $B\subseteq F$ with $D$ distinct colors. We exclude this at initialization. Thereafter the $B$ sets of distinct critical classes are disjoint by degree and no critical class meets another's $B$ by the reduction above. Thus processing one such class cannot affect another. When no priority step is pending, the entire neighborhood of each wholly uncolored critical class is uncolored. An ordinary step adds at most $D-1$ vertices. The only larger step below starts with $h=D-1$ and adds at most two extra vertices for $D\ge4$. No member of such a starting group can meet an uncolored critical class since it has at most one unfixed neighbor. Hence no step can fix all $D$ neighbors at once. A partially colored critical class has at most $D-2$ vertices left.
+
+The ordinary palette suffices when $h+g\le2D-3$. Of the remaining possibilities $h=D,g=D-1$ has just been handled. For $h=D,g=D-2$, the group consists of twins and allowing 0 suffices. We treat $h=g=D-1$ next for $D\ge4$.
+
+\medskip\noindent\textbf{The last large group.}
+Vertices of $P$ have at most one neighbor outside $H$, so $G[P]$ is a matching with isolates. If all are twins use distinct colors including 0 if necessary. Otherwise choose nonadjacent $a,b\in P$ with different extra neighbors, allowing absence. With an internal edge choose an end and a third vertex. Without one the choice follows from nonidentity of neighborhoods. Use the same ordinary color on $a,b$ and distinct other ordinary colors on the rest. This requires $D-2$ available colors. All except possibly $a,b$ are now fixed. They are distinguished already if their degrees differ, if only one of their extra neighbors is a particular fixed vertex, or if the two extra neighbors have different neighborhoods in the fixed set. In the remaining case these are distinct fresh vertices $x,y$ outside $P$. Give them different ordinary colors avoiding their colored neighbors. For $D\ge5$ each has at least $D-3\ge2$ choices. The extra colors separate $a,b$, then $x,y$ are fixed as their unique extra neighbors.
+
+For $D=4$, a matching edge in $P$ or different degrees already separate a suitable pair. If exactly two vertices share their extra neighbor, pair one with the third vertex. The remaining fixed vertex distinguishes the two extra neighbors. We are left with independent $P$ matched to three distinct fresh vertices $X$. If two have different fixed neighborhoods we are done. If any has fewer than three neighbors in $F$, it has at least two ordinary choices after coloring $P$ and can be paired with another having at least one. Otherwise all three have the same three neighbors $K$ in $F$. We have $K\cap H=\varnothing$ by the degree bound. Here give $P$ three distinct colors allowing 0. We call a triple \emph{inner} if it is one of the matched triples in this configuration, defined abstractly by disjoint triples $A,B,C,E$ with complete joins $A$--$B$ and $C$--$E$, and a matching $A$--$C$ saturating both triples. The inner triples are $A,C$. Their degrees are saturated. This is a structural property, independent of the coloring.
+
+\medskip\noindent\textbf{Choosing the root when $D\ge4$.}
+For $D\ge5$ choose $r$ in a twin class of size below $D-2$. Otherwise the quotient by twin classes has maximum degree one since $2(D-2)>D$, implying bipartiteness. For $D=4$ choose a singleton twin class outside all inner triples, whose existence is proved below. Give $r$ color 0 and all its neighbors distinct ordinary colors. With $F=N[r]$ the initial risk above cannot occur. If $B\subseteq F$ for a wholly uncolored critical class, then $r\notin B$ and $N(r)=B$, making $r$ a twin of that class. Every later vertex of color 0 lies in a twin class of size at least $D-2$ or, for $D=4$, in an inner triple. Hence $r$ is recognised and the construction distinguishes.
+
+To justify the degree-four choice suppose no such root exists. First, an inner vertex $a\in A$ can belong only to the inner triple $A$. In another representation its three common neighbors would have to be $B$. Indeed if they included its mate $c\in C$ and two vertices of $B$, the two other inner vertices would lie in $E$ and both would meet those two $B$ vertices, impossible as each $B$ vertex has only one edge outside $A$. The common neighbors of $B$ are $A$ plus at most one vertex $p$. If the new triple differs, it contains $p$ and two vertices of $A$. Their mates in $C$ have common neighborhood exactly $E$, so the mate of $p$ must be an additional common neighbor $q$ of $E$, outside $C$ because those vertices are saturated. The vertices $p,q$ are distinct and outside the four triples by degree. The edge $pq$ and these incidences give a saturated bipartite component on fourteen vertices, impossible.
+
+If a vertex of $B$ is inner, its three common neighbors include two vertices of $A$, whose common neighborhood is exactly $B$. Hence the inner triple must be $B$. Its three common neighbors must be $A$ since omitting a vertex of $A$ would force all three matching edges to that same vertex. If no vertex of $B$ is inner, each must have a twin, necessarily in $B$ by the same common-neighbor argument. All three are then twins. If they have an extra neighbor $p$, it is outside the four triples and has no twin. Indeed another neighbor of all of $B$ would be in $A$ and its matching neighbor in $C$ is saturated. Nor can $p$ be inner, since two of its common neighbors would lie in $B$ and its triple would contain two members of $A$, violating uniqueness. Thus $p$ would be a valid root. Without such $p$ the triple $B$ is a terminal class of degree three.
+
+Consequently any inner triple leads only to disjoint inner triples and terminal classes, with each inner triple incident to one complete join and one matching and a terminal class incident only to a complete join. All edges of those vertices have been accounted for. By connectivity the resulting chain or alternating even cycle covers $G$ and makes it bipartite. Hence there is no inner triple. If all twin classes have at least two vertices, their quotient has maximum degree two and is an odd cycle. Its classes all have size two by the degree bound. Color the cycle distinguishingly with three colors as above and replace each color by its own pair of colors, one per twin. This gives a distinguishing six-coloring directly.
+
+\medskip\noindent\textbf{Subcubic extension.}
+Let $D=3$. For $h=g=2$ use distinct colors, allowing 0 when necessary. Besides a critical pair, the only other case requiring 0 is $h=3,g=1$. Two observations govern later uses of 0.
+\begin{enumerate}[label=(\roman*)]
+\item A later 0 on a triangle has degree three with three different neighbor colors.
+\item A later 0 on a square belongs to some square in which its two neighbors have different colors.
+\end{enumerate}
+For $h=3,g=1$ these follow because all ordinary colors are present. For $h=g=2$ the two fixed neighbors have different ordinary colors if 0 is needed. They cannot be adjacent, since they would form a component of size two in $F$. Both have saturated degree. Thus a triangle through the new 0 requires an edge within $P$, giving the remaining ordinary color at its third neighbor. The four edges between $P,H$ give (ii). For a critical pair, 0 requires at least two fixed neighbors with different colors, again giving (ii). If its common neighborhood contains an edge, neither endpoint can lie in $F$ while the pair is wholly uncolored, since their only possible fixed neighbors are one another. The pair must be processed with just one fixed neighbor and needs no 0. This proves (i) as well.
+
+\medskip\noindent\textbf{Triangles.}
+The complete graph $K_4$ is immediate. Otherwise triangles in a subcubic graph occur singly or as a diamond sharing an edge, by degree. Take $r$ on a single triangle or at an outer vertex of a diamond. Give $r$ color 0 and its two triangle neighbors colors 1 and 2. A third neighbor, if present, meets neither of these two and receives 1. By (i) the root is uniquely recognised by degree two or by repetition on its neighborhood. The two neighbors of color 1 are distinguished by adjacency to the neighbor of color 2. Again $F=N[r]$, and a wholly uncolored critical pair with its three neighbors in $F$ would make $r$ a third twin, impossible.
+
+\medskip\noindent\textbf{Triangle-free graphs.}
+For girth at least five apply Cranston's theorem \cite{Cran}. Otherwise choose a square vertex $r$ with no two twins among its neighbors. Such a vertex exists after the initial reduction. If every square vertex saw a twin pair, both members of such a pair would have degree at least two (two leaves leave no room for the square). Both then lie on a square. A twin pair seen from one of them would give adjacent classes of size two, already removed.
+
+Let $J_r$ be the graph on the neighbors of $r$ in which adjacency means sharing a further neighbor. Give $r$ color 0. Make every edge of $J_r$ monochromatic. No later 0 can match this property with the same positive number of edges, by (ii). We specify the initial $F$ by the vertices assigned colors in each case. The color multisets outside $r$ of the neighbors having the same color will distinguish them. Common neighbors and the remaining individual neighbors are then determined.
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item If $J_r$ has one edge $ab$, the further common neighbor $s$ is unique, since two would force twins. The possible remaining neighbors $u,v$ of $a,b$ are distinct when present, and at most one is absent. Give $a,b$ color 1, $s,u$ color 2 and $v$ color 3, omitting absent vertices. Give a third neighbor of $r$, if any, color 2. It cannot meet $s,u,v$ by the definition of $J_r$.
+\item For a path $a,b,c$ in $J_r$ with exactly two edges, let $s,t$ be the distinct extra common neighbors for $ab,bc$. Give $a,b,c$ color 1 and $s,t$ colors 2 and 3. Give the remaining neighbor of $a$ color 2 and that of $c$ color 3 if present. These two are distinct since $ac$ is missing.
+\item If $J_r$ is complete and there is no common extra neighbor of all three, the three pairwise witnesses are distinct. Color $a,b,c$ with 1 and the witnesses for $ab,ac,bc$ with $0,2,3$. If the first witness has degree three, its third neighbor would have to see both other witnesses to make its own auxiliary graph complete. That would saturate a bipartite cube, impossible. Hence this initial 0 differs from $r$ by degree or auxiliary edge count.
+\item If $a,b,c$ share $s\ne r$, give them color 1 and $s$ color 2. Their remaining neighbors are all distinct when present and at most one is absent, since there are no twins among $a,b,c$. Give the two or three remaining vertices distinct colors from $2,3$ or $0,2,3$ respectively. For a new 0 at a remaining neighbor $u$ of $a$, the vertex $a$ is isolated in $J_u$ since $r,s$ are saturated by $a,b,c$ and $u$ sees neither $b$ nor $c$. Thus this 0 cannot be mistaken for $r$.
+\end{enumerate}
+In each case triangle-freeness excludes edges between vertices given the same color because they share a neighbor, except for the isolated third neighbor explicitly handled in case 1 and the extra zeros, which are nonadjacent to $r$. The outside multisets for equally colored neighbors of $r$ differ by the listed assignments. Every vertex of $F$ is therefore fixed once $r$ is. A wholly uncolored critical pair with all three neighbors in $F$ requires three leaves of $G[F]$. In case 1 the possible leaves use only 2 and 3, so the pair can be processed immediately. Cases 2 and 3 have at most two leaves. In case 4 the three leaves, if all present and attached to the same pair, saturate a bipartite graph formed by joining the degree-two sides of two copies of $K_{2,3}$ by a matching. This contradicts connected non-bipartiteness. The extension rules therefore apply in all cases.
+
+Finally, \cite{LS} gives the bipartite part. In a complete bipartite graph all vertices within a part are twins, and opposite parts must use disjoint palettes, giving the two exceptional values $2D-1$ and $2D$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{Cam} P.~J. Cameron, \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/pjcatbcc.html}{Peter Cameron's BCC problems}, BCC15.8 (1995) and BCC17.13 (1999).
+\bibitem{Bell} J.~P. Bell, E.~A. Bender, P.~J. Cameron and L.~B. Richmond, \href{https://doi.org/10.37236/1511}{Asymptotics for the probability of connectedness and the distribution of number of components}, \emph{Electron. J. Combin.} \textbf{7} (2000), R33.
+\bibitem{Moh} B. Mohar and C. Thomassen, \emph{Graphs on Surfaces}, Johns Hopkins University Press, 2001, \href{https://www.sfu.ca/~mohar/Book/BookProblems}{Problem 5.1.10}.
+\bibitem{GLS} M. Gr\"otschel, L. Lov\'asz and A. Schrijver, \href{https://doi.org/10.1007/978-3-642-97881-4}{\emph{Geometric Algorithms and Combinatorial Optimization}}, Springer, 1988.
+\bibitem{BC} E.~A. Bender and E.~R. Canfield, \href{https://doi.org/10.1016/0097-3165(78)90059-6}{The asymptotic number of labeled graphs with given degree sequences}, \emph{J. Combin. Theory Ser. A} \textbf{24} (1978), 296--307.
+\bibitem{Moj} D.~A. Mojdeh, \href{https://doi.org/10.7151/dmgt.1301}{Defining sets in (proper) vertex colorings of the Cartesian product of a cycle with a complete graph}, \emph{Discuss. Math. Graph Theory} \textbf{26} (2006), 59--72.
+\bibitem{Brad} R.~C. Bradley, \href{https://doi.org/10.1016/j.dam.2015.03.006}{Snarks from a K\'aszonyi perspective: A survey}, \emph{Discrete Appl. Math.} \textbf{189} (2015), 8--29, Sect.~7.1.
+\bibitem{Hed} S.~T. Hedetniemi, \href{https://people.computing.clemson.edu/~hedet/domination.html}{Domination problems}, 1998, Questions 10 and 18.
+\bibitem{Dom} M. Chellali, O. Favaron, A. Hansberg and L. Volkmann, \href{https://doi.org/10.1007/s00373-011-1040-3}{$k$-Domination and $k$-independence in graphs: A survey}, \emph{Graphs Combin.} \textbf{28} (2012), 1--55, Problem 4. See also A. Hansberg and L. Volkmann, \href{https://doi.org/10.1007/978-3-030-51117-3_6}{Multiple domination}, in \emph{Topics in Domination in Graphs}, Springer, 2020, 151--203, Problem 2.2.
+\bibitem{Reg} F. Regonati and N. Zagaglia Salvi, \href{https://doi.org/10.21136/CMJ.1994.128459}{Some constructions of $\lambda$-minimal graphs}, \emph{Czechoslovak Math. J.} \textbf{44} (1994), 315--323.
+\bibitem{CT} K.~L. Collins and A.~N. Trenk, \href{https://doi.org/10.37236/1042}{The distinguishing chromatic number}, \emph{Electron. J. Combin.} \textbf{13} (2006), R16.
+\bibitem{LS} C. Laflamme and K. Seyffarth, \href{https://doi.org/10.37236/165}{Distinguishing chromatic numbers of bipartite graphs}, \emph{Electron. J. Combin.} \textbf{16} (2009), R76.
+\bibitem{Cran} D.~W. Cranston, \href{https://doi.org/10.37236/7170}{Proper distinguishing colorings with few colors for graphs with girth at least 5}, \emph{Electron. J. Combin.} \textbf{25} (2018), P3.5.
+\end{thebibliography}
+
+\end{document}

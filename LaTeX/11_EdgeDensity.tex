@@ -1,0 +1,200 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{The Mean Edge Density of Labeled Subgraphs of an Infinite Graph}{The Mean Edge Density of Labeled Subgraphs of an Infinite Graph}
+
+\paperabstract{For an infinite graph $G$, we consider the mean edge density of the distinct graphs on $[n]$ that occur as subgraphs of $G$. We prove that this mean converges to half a Tur\'an density. For induced subgraphs we construct a connected countable graph for which the set of subsequential limits of the means is the entire interval $[\frac14,\frac34]$. The construction uses two hereditary classes of graphs, with their relative sizes determined by the permitted lengths of cycle components.}{edge density, infinite graph, induced subgraph, enumeration}
+
+\section{Introduction}
+Cameron's Problem BCC12.5~\cite{cam} asks about the limiting mean density of distinct labeled subgraphs. We give answers for both natural conventions. Let $G$ be an infinite graph. For a graph class $\mathcal H$, denote by $\mathcal H(n)$ the set of graphs in $\mathcal H$ on $[n]=\{1,\ldots,n\}$. For $n\ge2$ write $N=\binom n2$ and assign a graph $H$ on $[n]$ density $e(H)/N$. We count each graph on $[n]$ once, regardless of the number of embeddings in $G$. We first treat ordinary subgraphs.
+
+\begin{theorem}
+Let $r$ be the supremum of all integers $s$ for which $G$ contains complete $s$-partite subgraphs with all parts of arbitrarily large equal size. Then the mean density tends to $\frac12(1-\frac1r)$, where $\frac{1}{\infty}=0$.
+\end{theorem}
+\begin{proof}
+For $r=\infty$ every finite graph occurs, and precisely half the graphs on $[n]$ contain a given edge. For $r=1$ a fixed complete bipartite graph is excluded and the Erd\H{o}s--Stone theorem~\cite{es} gives density $o(1)$. For $2\le r<\infty$ some fixed complete $(r+1)$-partite graph $F$ is excluded. Put $p=1-1/r$. Taking an arbitrary subset of the crossing edges of a fixed balanced $r$-partition already gives $2^{pN-O(n)}$ permitted graphs.
+
+By the graph case of the container theorem~\cite[Theorem~2.3]{st} and the Erd\H{o}s--Stone theorem, all $F$-free graphs on $[n]$ are subgraphs of a family of $2^{o(N)}$ graphs, each with at most $(p+o(1))N$ edges. Fix $0<\epsilon<p$. Those members of the family with fewer than $(p-\epsilon)N$ edges account for at most $2^{(p-\epsilon)N+o(N)}$ subgraphs. For any other member the number of edges in a uniform spanning subgraph is binomial with mean within $\epsilon N$ of $pN/2$ for large $n$. The proportion with edge count differing from $pN/2$ by more than $2\epsilon N$ is at most $2^{-\Omega_\epsilon(N)}$. Summing over the family and dividing by our lower bound gives $o(1)$ in both cases. The density is bounded by one, so convergence in probability gives convergence of the means.
+\end{proof}
+
+\begin{theorem}\label{osc}
+There is a connected countably infinite graph $G$ such that the set of subsequential limits of the mean densities of its labeled induced subgraphs is $[\frac14,\frac34]$.
+\end{theorem}
+
+We construct two classes in which almost all graphs have densities close to $\frac14$ and $\frac34$, respectively. To obtain a prescribed mean between these two values, we choose the ratio of the two class sizes. The following count allows us to do this at arbitrarily large orders without changing any graph of a previously chosen order.
+
+\section{Unions of Paths and Cycles}
+Let $A\subseteq\{3,4,\ldots\}$ and let $\mathcal Q_A$ consist of unions of paths, including isolated vertices, and cycles of lengths in $A$. This class is hereditary. If $q_A(k)$ is its labeled count, the labeled component formula gives
+\[
+ \sum_{k\ge0}q_A(k)\frac{z^k}{k!}
+ =P(z)\exp(C_A(z)),\quad
+ P(z)=\exp\left(\frac z2+\frac{z}{2(1-z)}\right),\quad
+ C_A(z)=\sum_{\ell\in A}\frac{z^\ell}{2\ell}.
+\]
+Indeed, the numbers of paths and cycles on $\ell$ labels are $\ell!/2$ and $\ell!/(2\ell)$ in their respective nontrivial ranges.
+
+\begin{lemma}\label{ratio}
+For fixed finite $A,B$, one has $q_A(k)/q_B(k)\to\exp(C_A(1)-C_B(1))$.
+\end{lemma}
+\begin{proof}
+Let $a_k=[z^k]\exp(z/(2(1-z)))$. For $k\ge1$,
+\[
+ a_k=\sum_{h=1}^k w_{k,h},\qquad
+ w_{k,h}=\frac{2^{-h}}{h!}\binom{k-1}{h-1}.
+\]
+These $a_k$ are nondecreasing for $k\ge1$ and at least $1/2$. Put $s=\lceil\sqrt{k}\rceil$. Since $w_{k,h+1}/w_{k,h}=(k-h)/(2h(h+1))\leq1/2$ for $h\geq s$, we have
+\[
+ \frac{\sum_{h=1}^k hw_{k,h}}{a_k}\leq s+\frac{w_{k,s}}{a_k}\sum_{j\geq1}j2^{-j}\leq s+2.
+\]
+Consequently $\frac{a_{k-1}}{a_k}=\sum_{h=1}^k\frac{w_{k,h}}{a_k}\frac{k-h}{k-1}\to1$ as $k\to\infty$.
+For each fixed $j$, $a_{k-j}/a_k\to1$, and these ratios are bounded by two even for $j=k$. The coefficients of $\exp(z/2+C_A(z))$ are nonnegative and sum to $\exp(1/2+C_A(1))$ when $A$ is finite. Convolution and dominated convergence give the stated ratio.
+\end{proof}
+
+\section{A Partition Which Is Typically Unique}
+Let $\mathcal R_A$ consist of graphs with a partition $(U,W)$ in which the first part induces a member of $\mathcal Q_A$, the second is independent and crossing edges are unrestricted. Put $\mathcal S_B=\{\overline H:H\in\mathcal R_B\}$. Counting with a distinguished partition gives
+\[
+ T_A(n)=\sum_{a=0}^n\binom na q_A(a)2^{a(n-a)}.
+\]
+For a uniformly chosen graph with a distinguished partition, $a/n\to1/2$ in probability uniformly in $A$. Indeed $1\le q_A(a)\le 2^{O(a\log(a+2))}$ by the degree bound, whereas the exponent $a(n-a)$ loses a quadratic term away from balance. \textbf{Lemma~\ref{ratio}} thus also gives $T_A(n)/T_B(n)\to\exp(C_A(1)-C_B(1))$ for fixed finite sets, by comparing summands with $a\ge n/3$.
+
+\begin{lemma}\label{unique}
+Uniformly in $A$, we have $|\mathcal R_A(n)|\sim T_A(n)$, and the density of a uniform graph in $\mathcal R_A(n)$ converges in probability to $\frac14$.
+\end{lemma}
+\begin{proof}
+Choose a graph together with a distinguished partition uniformly. By the preceding estimate we may assume $a=|U|$, $b=|W|$ are both at least $n/3$. We condition on the partition. With probability $1-o(1)$ the graph on $U$ has at least $a/2$ edges. Indeed $\mathcal Q_A$ contains $a!/2$ spanning paths, whereas the count of graphs with at most $a/2$ edges is at most $(a+1)(ea)^{a/2}$. Every vertex cover of the chosen graph then has at least $a/4$ vertices.
+
+For another partition, move $X\subseteq U$ to the independent side and $Y\subseteq W$ in the opposite direction. Write $x=|X|$, $y=|Y|$, $t=a-x$. Since $U\setminus X$ covers all edges of $U$, $t\ge a/4$. Edges between $X$ and $W\setminus Y$ must be absent. Each member of $Y$ can have at most two neighbors in $U\setminus X$. Independence of the two sets of crossing edges bounds the probability by
+\[
+ 2^{-x(b-y)}\big((1+t+t^2)2^{-t}\big)^y.
+\]
+For $y\ge b/2$ the bound is $2^{-\Omega(n^2)}$ even after summing over all choices. Otherwise it is at most $2^{-cn(x+y)}$ for some fixed $c>0$ and all large $n$. Summing over nonempty moves costs at most $(1+2^{-cn})^n-1=o(1)$. It follows that a proportion $1-o(1)$ of the graphs with a distinguished partition have no second partition. Hence forgetting the partition changes the count by a factor of $1+o(1)$. The number of crossing edges has the binomial distribution with parameters $ab$ and $\frac12$, and there are at most $a$ other edges. Since $a/n\to\frac12$ in probability, the density tends to $\frac14$. The uniqueness estimate transfers this limit to uniform graphs in $\mathcal R_A(n)$.
+\end{proof}
+
+\section{A Connected Graph with an Interval of Limits}
+Write $\mathcal R=\mathcal R_A\cup\mathcal S_B$ and let $\mathcal P$ be its closure under finite disjoint unions. Both classes are hereditary. We claim that, uniformly in $A,B$, the mean density $d_n$ in $\mathcal P(n)$ satisfies
+\begin{equation}\label{mixture}
+ d_n=\frac{|\mathcal R_A(n)|+3|\mathcal S_B(n)|}
+ {4(|\mathcal R_A(n)|+|\mathcal S_B(n)|)}+o(1).
+\end{equation}
+By \textbf{Lemma~\ref{unique}} and complementation, the two means are $\frac14+o(1)$ and $\frac34+o(1)$. The intersection of the two classes has size $o(|\mathcal R_A(n)|+|\mathcal S_B(n)|)$, since each graph in it has density at least $\frac12$ or at most $\frac12$ and is therefore exceptional in at least one class. It remains to show that $|\mathcal P(n)\setminus\mathcal R(n)|=o(|\mathcal R(n)|)$. Indeed
+\[
+ 2^{\lfloor n^2/4\rfloor}\le|\mathcal R(n)|\le 2^{n^2/4+O(n\log(n+2))}.
+\]
+If all pieces of a union have size at most $0.9n$, their squared sizes sum to at most $0.9n^2$. Even $n^n$ choices of a set partition then give a negligible count.
+
+For a largest piece of size $n-k>0.9n$, $k\ge1$, extend a distinguished partition by adding $k$ new vertices to its independent side. For all sufficiently large $n$, at least half the distinguished partitions counted by $T_A(n-k)$ have $|U|\ge(n-k)/3$, so
+\[
+ T_A(n)\ge \frac12 T_A(n-k)2^{(n-k)k/3}.
+\]
+The same inequality holds for $B$. By uniqueness, $|\mathcal R(n-k)|/|\mathcal R(n)|\le8\cdot2^{-(n-k)k/3}$. Allowing arbitrary graphs on the remaining vertices gives a relative contribution at most
+\[
+ 8\sum_{1\le k<n/10}\binom nk 2^{\binom k2-(n-k)k/3}=o(1).
+\]
+Thus the claim holds. Take countably many copies of each finite isomorphism type in $\mathcal R$, with no edges between them. Its finite induced subgraphs are exactly $\mathcal P$.
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{osc}}]
+Choose a sequence $(\lambda_j)_{j\geq1}$ in $(0,1)$ having $[0,1]$ as its set of subsequential limits. For instance, concatenate the lists $1/m,\ldots,(m-1)/m$ for $m=2,3,\ldots$. Start with $A=B=\varnothing$ and $n_0=2$. At stage $j$ add finitely many lengths greater than $n_{j-1}$ to one of $A$ and $B$ so that
+\[
+ \left|C_A(1)-C_B(1)-\log\frac{\lambda_j}{1-\lambda_j}\right|<\frac1j.
+\]
+Indeed, we can increase the difference by adding lengths to $A$ or decrease it by adding lengths to $B$. The terms $\frac{1}{2\ell}$ tend to zero and have divergent sum, so we may start with terms smaller than $\frac1j$ and stop as soon as we reach the target.
+
+For the current finite $A,B$, Lemmas~\ref{ratio} and~\ref{unique} give $|\mathcal R_A(n)|/|\mathcal S_B(n)|\to\exp(C_A(1)-C_B(1))$. Choose $n_j$ larger than $n_{j-1}$ and every length used so far, so that the logarithm of this ratio differs from $C_A(1)-C_B(1)$ by less than $\frac1j$. Later additions do not change either class at order $n_j$. Since $x\mapsto e^x/(1+e^x)$ has bounded derivative, $|\mathcal R_A(n_j)|/(|\mathcal R_A(n_j)|+|\mathcal S_B(n_j)|)=\lambda_j+o(1)$. Thus
+\[
+ d_{n_j}=\frac34-\frac{\lambda_j}{2}+o(1).
+\]
+This gives every limit in $[\frac14,\frac34]$, and~\eqref{mixture} excludes any other limit.
+
+Finally, add one universal vertex to the countable graph constructed above. This introduces at most $n|\mathcal P(n-1)|=o(|\mathcal P(n)|)$ new labeled graphs by the extension estimate with $k=1$. Hence the means change by $o(1)$ and the resulting graph is connected.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{cam} P.~J. Cameron, \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/pjcatbcc.html}{Edge-density of infinite graphs}, BCC12.5, 1989.
+\bibitem{st} D. Saxton and A. Thomason, \href{https://arxiv.org/abs/1204.6595}{Hypergraph containers}, \emph{Invent. Math.} \textbf{201} (2015), 925--992.
+\bibitem{es} P. Erd\H os and A.~H. Stone, On the structure of linear graphs, \emph{Bull. Amer. Math. Soc.} \textbf{52} (1946), 1087--1091.
+\end{thebibliography}
+
+\end{document}

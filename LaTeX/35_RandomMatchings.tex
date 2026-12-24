@@ -1,0 +1,186 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Asymptotic Independence of Hamiltonian\\Unions of Random Perfect Matchings}{Asymptotic Independence of Hamiltonian Unions of Random Perfect Matchings}
+
+\paperabstract{Let $F$ be a fixed simple graph with $m$ edges. Assign to its vertices independent uniform perfect matchings of $K_{2n}$. If $p$ is the probability that the union of two such matchings is a Hamilton cycle, then the probability that this holds on every edge of $F$ is $p^m(1+O_F(n^{-1}))$. In particular, we answer Question BCC17.6. Our proof uses the spectrum of the perfect matching association scheme and a joint moment estimate for short alternating cycles.}{perfect matching, Hamilton cycle, asymptotic independence}
+
+\section{Introduction}
+Write $\mathcal M_n$ for the perfect matchings of $K_{2n}$ with uniform probability measure. Let $A(x,y)$ indicate that two matchings form a Hamilton cycle. For $n\ge2$ each row has $2^{n-1}(n-1)!$ ones, by cyclically arranging the edges of $x$, choosing an entry endpoint on each, and identifying global reversals. The formula for $n=2$ follows directly. Hence
+\[
+ p=\mathbb E A=\frac{2^{n-1}(n-1)!}{(2n-1)!!}
+ =\frac{4^n}{2n\binom{2n}n}\sim\frac{\sqrt\pi}{2\sqrt n}.
+\]
+\begin{theorem}\label{main}
+For fixed simple $F$ on $k$ vertices with $m$ edges and independent $M_i\in\mathcal M_n$ sampled uniformly,
+\[
+ \Pr(A(M_i,M_j)=1\ \text{for every }ij\in E(F))
+ =p^m(1+O_F(n^{-1})).
+\]
+\end{theorem}
+Taking $F=K_k$ answers BCC17.6 \cite{W}. The case $k=3$ is due to Kim and Wormald \cite{KW}. The averaging here is over all matching variables. A uniform extension estimate for prescribed host matchings, discussed in \cite{GS}, has different quantifiers.
+
+We first replace $A/p$ by a sum of a bounded number of its spectral projections. We then express the resulting kernel as a polynomial in the numbers of short alternating cycles. These counts on different edges of $F$ may involve a common matching. A joint factorial moment estimate will allow us to replace all the counts by independent Poisson variables.
+
+\section{Spectral Truncation}
+For a kernel $D$ let $T_D f(x)=\mathbb E_y D(x,y)f(y)$. Put $K=A/p$. We recall the spectrum with the normalization needed here. The permutation representation of $S_{2n}$ on $\mathcal M_n$ decomposes without multiplicities into modules $S^{2\lambda}$ for $\lambda\vdash n$. Each has a one-dimensional space fixed by the stabilizer of a matching. For relative cycle type $\mu$, the eigenvalues of the row-normalized relation are the spherical values $\omega^\lambda_\mu$. These facts and the zonal expansion are given in \cite[Chapter VII, Section 2]{M}:
+\[
+ J_\lambda^{(2)}
+ =\sum_{\mu\vdash n}\frac{2^{n-\ell(\mu)}n!}{z_\mu}
+ \omega^\lambda_\mu p_\mu,\qquad z_\mu=\prod_s s^{m_s(\mu)}m_s(\mu)! .
+\]
+Here $m_s$ counts parts of size $s$ and $p_\mu$ is a power-sum symmetric function. At $1^t$ this last function equals $t^{\ell(\mu)}$. Extracting the linear term in $t$ from the Jack evaluation formula \cite[Theorem 5.4]{S} therefore gives the eigenvalue at $\mu=(n)$:
+\[
+ r_\lambda=\frac{\prod_{(i,j)\in\lambda\setminus\{(1,1)\}}
+ [2(j-1)-(i-1)]}{2^{n-1}(n-1)!}.
+\]
+
+Retain in $K_L$ the spaces of defect $d=n-\lambda_1\le L$ for a fixed positive integer $L$. The factor for the cell $(3,2)$ vanishes, so only partitions with third row of length at most one contribute. Apart from the constant mode the others are $(a,b,1^c)$ with $a\ge b\ge1$. The second row has absolute product at most $2^{b-1}(b-1)!$, giving
+\[
+ |r_\lambda|\le 2^{-c-1}\frac{(a-1)!(b-1)!(c+1)!}{(n-1)!}
+ \le\frac{2^{-c-1}}{\binom{n-1}{a-1}}.
+\]
+For $d>L$ and $a-1>L$, both $a-1$ and $n-a$ are at least $L+1$. Thus $\binom{n-1}{a-1}\geq\binom{n-1}{L+1}$ and the bound is $O_L(n^{-L-1})$. For $a\le L+1$ we have $c\ge n-2L-2$, giving exponential decay. For $d\le L$ the bound is $O_L(n^{-d})$. There are only boundedly many retained shapes, and $\dim S^{2\lambda}=O_L(n^{2d})$ by specifying the entries below the first row of each standard tableau. Consequently
+\[
+ \|T_K-T_{K_L}\|_{\rm op}=O_L(n^{-L-1}),\qquad
+ \mathbb E |K_L|^2=\sum_{d\le L}(\dim S^{2\lambda})r_\lambda^2=O_L(1).
+\]
+
+\section{Polynomial Coordinates}
+Write $c_s(x,y)$ for the number of alternating components on $2s$ vertices, counting a shared edge as a two-color double edge. For any partition $\nu$ of size $d\le L$ put
+\[
+ B_\nu(x,y)=\prod_{s\le L}\binom{c_s(x,y)}{m_s(\nu)} .
+\]
+We include the empty partition, for which $B_\varnothing=1$. For fixed $x$ these functions form a basis of the stabilizer-invariant part of the retained spaces for $n>2L$. Indeed they count choices of component collections. Each is a sum of indicators $1_{Q\subseteq y}$ over partial matchings $Q$ on the endpoints of $d$ edges of $x$ giving the required components. Each indicator is fixed by permutations of the other $2n-2d$ points. By the symmetric group branching rule, a module with first row shorter than $2n-2d$ has no such invariant vector. Thus the functions lie in the specified spaces.
+
+For each partition $\eta$ of size at most $L$ take relative type $\eta$ augmented by one part $n-|\eta|>L$, realized by arranging the corresponding groups of matching edges in alternating cycles. At this type $B_\nu$ is zero unless $m_s(\nu)\leq m_s(\eta)$ for every $s$. When $|\nu|=|\eta|$ this requires $\nu=\eta$, in which case the entry is one. Thus ordering by size gives a triangular matrix with identity diagonal blocks. The number of functions equals the dimension, since each partition of size $d\le L$ can occur below the first row of $\lambda$ and supplies one invariant dimension. Equivariance of the projections and transitivity now give
+$K_L=\sum_\nu a_{\nu,n}B_\nu$ with coefficients independent of $x$.
+
+\section{Joint Moments}
+For fixed $k,L$, every fixed joint factorial moment of
+$c_s(M_i,M_j)$, $i<j$, $s\le L$, equals the corresponding moment of independent Poisson variables of means $1/(2s)$ up to $O(n^{-1})$. To see this, specify ordered distinct occurrences for each variable. For vertex-disjoint occurrences on $v$ vertices there are $(2n)_v/\prod(2s)$ placements, with a factor for each occurrence. Here $(2n)_v$ is the falling factorial and $2s$ is the number of color-preserving symmetries, including for the double edge. If $t_i$ prescribed edges lie in matching $i$, the probability is
+\[
+ \prod_i\prod_{j=0}^{t_i-1}(2n-2j-1)^{-1}.
+\]
+Since $\sum_i t_i=v$, the product is $(2n)^{-v}(1+O(n^{-1}))$. The number of placements therefore gives the product of the specified means, up to $O(n^{-1})$.
+
+For overlaps count repeated edges of the same color once, retaining different colors as distinct edges. Inconsistent specifications contribute zero. Every vertex in a consistent union has degree at least two. If a component containing two of the specified cycles were $2$-regular, both cycles would use all its colored edges. They would then correspond to the same pair of matchings and the same length, contrary to distinctness in that factorial moment. Hence the number $e$ of colored edges exceeds $v$. Each of the finitely many overlap types contributes $O(n^{v-e})=O(n^{-1})$. This also proves comparison for polynomial moments.
+
+In particular, for two matchings the Gram matrix of the $B_\nu$ converges to the corresponding Poisson Gram matrix. This limit is positive definite since the Poisson law has full support and the triangular evaluations establish independence there. The second moment bound thus gives $a_{\nu,n}=O_L(1)$. Every fixed absolute moment of $K_L$ is uniformly bounded by comparison of a sufficiently high even moment.
+
+Distinct edges have independent Poisson blocks in the comparison. Each polynomial has Poisson mean $1+O_L(n^{-1})$, since the actual mean is one by retention of the constant mode. Bounded coefficients and joint moment comparison give
+\[
+ \mathbb E\prod_{ij\in E(F)}K_L(M_i,M_j)=1+O_{F,L}(n^{-1}).
+\]
+
+\section{Transfer to Hamilton Cycles}
+\begin{proof}[Proof of \textbf{Theorem~\ref{main}}]
+We may assume $m\geq1$. Take $L=m$ and put $C=\max\{-n,\min\{K_L,n\}\}$. For every fixed positive integer $a$ and every even integer $Q>0$,
+\[
+ \|K_L-C\|_a^a
+ \leq \mathbb E\bigl(|K_L|^a\mathbf 1_{\{|K_L|>n\}}\bigr)
+ \leq n^{-Q}\mathbb E|K_L|^{a+Q}=O_{L,a,Q}(n^{-Q}).
+\]
+Taking $a=2$ and $Q=2L+2$, and using the fact that the kernel $L^2$-norm bounds the operator norm, we obtain $\|T_K-T_C\|_{\rm op}=O_L(n^{-L-1})$.
+
+Replace the factors $K$ by $C$ one at a time in the product over $E(F)$. For the replacement on $ij$, condition on all the matchings except $M_i,M_j$. Since $F$ is simple, the remaining factors can be written as $b f(M_i)g(M_j)$, where $b$ is constant under the conditioning. Both kernels have absolute value at most $n$ for large $n$, since $K=A/p$ and $1/p=O(\sqrt n)$. Thus $|b|\|f\|_2\|g\|_2\leq n^{m-1}$. The change in conditional expectation is at most
+\[
+ |b\langle f,T_{K-C}g\rangle|
+ \leq n^{m-1}\|T_K-T_C\|_{\rm op}=O_F(n^{-2}).
+\]
+
+Next replace $C$ by $K_L$. By H\"older's inequality, each replacement changes the expectation by at most $\|K_L-C\|_m\|K_L\|_m^{m-1}$, since $|C|\leq |K_L|$. The moment estimate above with $Q=2m$ bounds this by $O_F(n^{-2})$. Summing over the $m$ edges and applying the joint moment estimate gives $\mathbb E\prod_{ij\in E(F)}K(M_i,M_j)=1+O_F(n^{-1})$. Multiplying by $p^m$ proves the theorem.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{W} N. C. Wormald, \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf\#page=42}{Unions of random matchings}, BCC17.6, DM348 (1999).
+\bibitem{KW} J. H. Kim and N. C. Wormald, \href{https://doi.org/10.1006/jctb.2000.1991}{Random matchings which induce Hamilton cycles and Hamiltonian decompositions of random regular graphs}, JCTB 81 (2001), 20--44.
+\bibitem{GS} S. Glock and A. Sgueglia, \href{https://arxiv.org/abs/2510.01949}{On Kotzig's conjecture in random graphs}, arXiv:2510.01949.
+\bibitem{M} I. G. Macdonald, Symmetric Functions and Hall Polynomials, 2nd ed., Oxford University Press, 1995.
+\bibitem{S} R. P. Stanley, \href{https://math.mit.edu/~rstan/pubs/pubfiles/73.pdf}{Some combinatorial properties of Jack symmetric functions}, Adv. Math. 77 (1989), 76--115.
+\end{thebibliography}
+
+\end{document}

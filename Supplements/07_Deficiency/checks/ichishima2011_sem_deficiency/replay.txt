@@ -1,0 +1,18 @@
+M 12 interval 3 component candidates 1578 unique sum masks 938
+M 12 interval 4 component candidates 1785 unique sum masks 966
+M 12 interval 5 component candidates 1949 unique sum masks 996
+M 12 interval 6 component candidates 1949 unique sum masks 996
+M 12 interval 7 component candidates 1785 unique sum masks 966
+M 12 interval 8 component candidates 1578 unique sum masks 938
+M 12 valid local components 4124 complete sum complementary pairs 2912 NO
+M 13 interval 3 component candidates 2018 unique sum masks 1102
+M 13 interval 4 component candidates 2353 unique sum masks 1140
+M 13 interval 5 component candidates 2700 unique sum masks 1206
+M 13 interval 6 component candidates 2796 unique sum masks 1200
+M 13 interval 7 component candidates 2796 unique sum masks 1200
+M 13 interval 8 component candidates 2700 unique sum masks 1206
+M 13 interval 9 component candidates 2353 unique sum masks 1140
+M 13 interval 10 component candidates 2018 unique sum masks 1102
+M 13 valid local components 7241 complete sum complementary pairs 7740 NO
+PASS: infinite formula 500 examples, exact finite exclusion for M=12,13
+PASS: 500 instances of the improved 3r formula

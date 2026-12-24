@@ -1,0 +1,187 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Counting Line Graphs of Bipartite Graphs}{Counting Line Graphs of Bipartite Graphs}
+
+\paperabstract{Let $B_n$ be the $n$th Bell number and let $w$ be the positive solution of $we^w=n$. We prove that the number of labeled graphs of order $n$ that are line graphs of simple bipartite graphs is asymptotic to $\frac{1}{2}B_n^2\exp(-\frac{w^2}{2})$. The corresponding unlabeled count is asymptotic to this expression divided by $n!$. Both estimates hold also for connected graphs. This answers a question of Cameron. To pass from labeled to unlabeled graphs, we estimate the total contribution of nonidentity automorphisms in Burnside's lemma.}{line graph, bipartite graph, set partition, asymptotic enumeration}
+
+\section{Partitions and Bipartite Roots}
+A bipartite graph $H$ is a \emph{root} of $G$ if $G$ is its line graph. We require $H$ to be simple and omit its isolated vertices, which have no effect on $G$. Cameron~\cite[BCC15.18(b)]{bcc} asked how many graphs of order $n$ have such a root. The ordered partition model below is the minimally intersecting pair model of Pittel \cite{pittel}. Related incidence matrix classes were studied by Cameron, Prellberg and Stark \cite{cps}. We first count ordered pairs of partitions giving simple connected roots. To count isomorphism classes we must also account for permutations within each part and for interchanges of the two parts.
+
+\begin{theorem}
+Let $L_n,U_n$ count labeled and unlabeled graphs, respectively, on $n$ vertices that are line graphs of bipartite graphs. For the positive solution $w$ of $we^w=n$,
+\[
+ L_n\sim n!\,U_n\sim\frac{1}{2} B_n^2\exp(-w^2/2).
+\]
+The same holds for the connected counts.
+\end{theorem}
+
+Write $[n]=\{1,\ldots,n\}$. Take an ordered pair of partitions of $[n]$. Use their blocks as opposite shores and join the blocks containing each label $i$ by edge $i$. The resulting edge-labeled root is simple exactly when no two labels lie together in both partitions. Denote the number of such ordered pairs by $T_n$.
+
+Conversely, the line graph determines the isolate-free bipartite root, including its edge labels. Indeed each maximal clique of size at least two comes from the star of a vertex of degree at least two. Three pairwise incident edges without a common endpoint would form a triangle. Create one root vertex per such clique and attach each edge label to its corresponding stars, filling any missing endpoints with private leaves. A connected root with at least two edges has two distinct orders on the shores as partitions of its edge labels. A single isolated edge has only one such pair, an exception irrelevant to the connected limit.
+
+\section{The Simple and Connected Pairs}
+Put $K_0=e^w=n/w$ and choose $K,L$ independently with
+\[
+ \Pr(K=k)=\frac{k^n}{e\,k!\,B_n},\qquad k\geq1.
+\]
+Assign the $n$ labels independently and uniformly to $K L$ cells. Row and column equality give independent uniform partitions. In fact a specified partition into $j$ blocks has conditional probability $(k)_j/k^n$, where $(k)_j$ denotes a falling factorial. Averaging gives $1/B_n$ by summing $1/(k-j)!$. The normalizing identity follows by expanding $k^n$ in falling factorials.
+
+For $\epsilon=(\log n)^{-3}$, the probability that either size lies outside $[(1-\epsilon)K_0,(1+\epsilon)K_0]$ is at most $\exp(-\Omega(n\epsilon^2))$. To see this, write $f(x)=n\log x-x\log x+x$. It is maximized at $K_0$, and $f''(x)\leq-n/(4K_0^2)$ on $[K_0/2,2K_0]$. Outside the narrow interval the loss in this range is at least $n\epsilon^2/8$. Compare with the nearest integer to $K_0$ using Stirling's formula, whose logarithmic error is $O(\log n)$. Below $K_0/2$ the terms increase by the ratio test using $\log(1+1/k)\geq1/(k+1)$, and above $2K_0$ their successive ratio is at most $e^{w/2}/(2K_0)<1/2$.
+
+Call $k,l$ typical if both lie in this interval. For such $k,l$ put $M=kl$. Simplicity means distinct cells, of probability
+\[
+ \frac{(M)_n}{M^n}
+ =\exp\left(-\frac{n(n-1)}{2M}+O(n^3/M^2)\right)
+ =\exp(-w^2/2+o(1)).
+\]
+The error is uniform because $w^2\epsilon=o(1)$ and $w^4/n=o(1)$. Atypical sizes contribute negligibly even relative to this small probability. Hence $T_n\sim B_n^2e^{-w^2/2}$.
+
+Conditional on simplicity the occupied cells form a uniform $n$-subset. If the positive-degree subgraph is disconnected, some component containing an edge uses $a$ rows and $b$ columns with $s=a+b\leq(k+l)/2$. Its separation requires avoidance of $t=al+bk-2ab$ cells, of probability at most $e^{-nt/M}$. For $s\leq K_0/\log^2 n$ we have $nt/M\geq s(w-O(1))$ since $2ab\leq s^2/2$. Summing over choices of the $s$ slots costs at most $(e(k+l)/s)^s$, giving a summable bound $(C/s)^s$. For fixed $s$, requiring at least one internal edge improves this bound by the factor $ab(n/M)e^{t/M}=o(1)$, by exposing that edge first. Dominated convergence handles this range. For larger $s$ we have $t\geq(1/2-o(1))K_0s$, and $\exp(-\Omega(sw))$ dominates the $\exp(O(s\log\log n))$ choices. Therefore all but $o(T_n)$ pairs have connected roots. The connected pairs give two ordered pairs per line graph when $n\geq2$, and the number of disconnected line graphs is at most the number of remaining pairs. Thus $L_n\sim T_n/2$, with the same estimate in the connected case.
+
+\section{The Sizes of the Two Parts}
+We now count connected roots up to isomorphism, first distinguishing the two shores. We need a separate bound for atypical shore sizes, since a root with many automorphisms has fewer labelings. Any connected root on $k+l=v\leq n+1$ vertices can be encoded by an ordered rooted spanning tree, a shore for the root, and $r=n-v+1$ extra edges among $kl$ cells using the tree traversal as an indexing. There are at most $2\cdot4^v\binom{kl}{r}$ encodings. Set
+\[
+ A_n=\log n-2\log\log n,\quad x=k\log n/n,\quad y=l\log n/n,\quad z=x+y .
+\]
+For $r>0$ and $q=r/n$ the logarithm of the bound divided by $n$ is at most
+\[
+ O(1/n)+(v/n)\log4+q[A_n+1+\log(xy)-\log q].
+\]
+After subtracting $A_n$, this is at most $O(1)+2\log z-z/2$ for $z\geq1$ and $O(1)+\log z$ for $z\leq1$. Here $xy\leq z^2/4$, $(1-q)A_n\geq z/2-o(1)$ in the first range, and $q\geq1/2$ in the second. The case $r=0$ costs only $\exp(O(n))$ encodings. Thus $z$ can be restricted to a fixed compact subinterval of $(0,\infty)$ up to an exponentially smaller error. On it, $q\to1$ uniformly and $\log(xy)$ excludes either coordinate approaching zero. On the resulting compact rectangle the bound becomes
+\[
+ A_n+1+\log x+\log y-x-y+o(1).
+\]
+The added term has unique maximum $-1$ at $(1,1)$. Stirling's formula and the preceding concentration give $\log(T_n/n!)=n(A_n-1)+o(n)$. Since $\log n/w\to1$, the contribution outside
+\[
+ 0.9K_0\leq k,l\leq1.1K_0 \tag{1}
+\]
+is $o(T_n/n!)$, even after summing over the $O(n^2)$ size pairs.
+
+\section{The Automorphism Sum}
+For $k,l$ satisfying (1), put $M=kl$. The group $S_k\times S_l$ acts on the $n$-subsets of the $kl$ cells by permuting rows and columns. Connected roots with distinguished shores correspond to orbits of subsets inducing connected graphs without isolated vertices. To apply Burnside's lemma, fix permutations of the two shores moving $a,b$ slots. Write $f=(k-a)(l-b)$, $t=M-f$ and $h=\max(a,b)$. Each moving cell orbit has length at least two. If an invariant $n$-set has no empty moved row or column then at least $h$ moving cells are occupied. Let $q_j$ count collections of moving orbits of total size $j$.
+
+To count invariant sets, choose whole moving orbits and then fill the remaining positions from the $f$ fixed cells. For $f\geq M/100$ put $p=n/(f-n+1)$. The fixed-set probability subject to the nonempty support condition is at most
+\[
+ \sum_{j\geq h} q_j\frac{\binom f{n-j}}{\binom Mn}
+ \leq(f/M)^n\sum_{j\geq h}q_jp^j .
+\]
+Here $\binom{f}{n}/\binom{M}{n}\leq(f/M)^n$, and the ratio of successive numerators as $j$ increases is at most $p$. Take $Z=\sqrt{K_0}/(Cw)$ for a sufficiently large fixed $C$, so $Zp\leq1/\sqrt{K_0}$. With $d$ running over moving orbit lengths the last sum is at most
+\[
+ Z^{-h}\prod_d(1+(Zp)^d)\leq Z^{-h}\exp(t/(2K_0)).
+\]
+There are at most $k^a l^b$ permutation pairs of these support sizes. Use $(f/M)^n\leq e^{-n(a/k+b/l)}$, $\log k-n/k\leq0.1w+O(1)$ and likewise for $l$, $t/K_0=O(a+b)$, and $h\geq(a+b)/2$. Since $\log Z=w/2-O(\log w)$ the total for this support is at most $e^{-0.1w(a+b)}$ for large $n$. Summing over nonzero supports gives $o(1)$.
+
+For $f<M/100$ replace $f$ in the binomial numerator by $\lfloor M/100\rfloor$, keep the moving orbits and take $Z=1$. With this replacement $p=O(n/M)$ and $\prod_d(1+p^d)\leq\exp(Mp^2/2)=\exp(O(w^2))$. The upper bound is therefore $100^{-n}\exp(O(w^2))$. Even multiplication by $k!l!\leq\exp(2.2n+o(n))$ gives $o(1)$.
+
+By Burnside's lemma the nonidentity contribution for fixed sizes is thus $o(1)\binom{kl}n/(k!l!)$ uniformly. The cell model gives the exact identity
+\[
+ \sum_{k,l\geq1}\frac{\binom{kl}n}{k!l!}=e^2 T_n/n!.
+\]
+Indeed, expanding the probability of simplicity in the cell model gives $T_n/B_n^2=\sum_{k,l}\frac{(kl)_n}{e^2k!l!B_n^2}$. Thus the total nonidentity contribution in (1) is $o(T_n/n!)$. The identity contribution for connected positive-degree matrices across all sizes equals the connected ordered pair count divided by $n!$, by labeling the edges and then the two shores. Its part outside (1) is at most the unlabeled tail already bounded. Hence the connected count with shores distinguished is asymptotic to $T_n/n!$.
+
+Forgetting the shore order halves this answer asymptotically. Indeed only $k=l$ permits a shore interchange. The map on cells is $(i,j)\mapsto(\alpha(j),\beta(i))$ with at most $k$ fixed cells. At $u=\sqrt{n/M}$ its orbit generating function bounds the number of invariant subsets of size $n$ by
+\[
+ u^{-n}\exp(ku+Mu^2/2)=\exp\bigl((n/2)\log(M/n)+O(n)\bigr).
+\]
+Even after summing over $(k!)^2=\exp(O(n))$ maps this is $o(\binom Mn)$ uniformly. A shore-symmetric ordered isomorphism class contributes exactly $(k!)^2$ to the sum of interchange counts over labeled matrices, by orbit--stabilizer and the coset of interchanges. Dividing by this factor and summing as above bounds all fixed classes by $o(T_n/n!)$. It follows that the number $C_n$ of unlabeled connected line graphs satisfies $C_n\sim T_n/(2n!)$.
+
+\section{Allowing Disconnected Roots}
+For $g_n=B_n^2e^{-W(n)^2/2}/(2n!)$, where $W(n)=w$, we have $C_n\sim g_n$. The cell distribution for $m-1$ gives $B_m/B_{m-1}=\mathbb E K\geq c m/\log m$. Since $W'(x)\leq1/x$, it follows that $g_{m-1}/g_m=O(\log^2 m/m)$. Thus for $1\leq j\leq n/2$,
+\[
+ C_{n-j}/C_n\leq2(C\log^2 n/n)^j .
+\]
+Each fixed term $C_j C_{n-j}/C_n$ tends to zero. For sufficiently large $j\leq\eta n$ the bound $C_j\leq(C'j/\log^2 j)^j$ from the logarithmic equivalent makes this ratio at most $2^{1-j}$, choosing $\eta>0$ small and using monotonicity of $j/\log^2 j$. For $\eta n\leq j\leq n/2$ the logarithm of the ratio is $-nH(j/n)+o(n)$ uniformly, where $H(u)=-u\log u-(1-u)\log(1-u)$ is bounded away from zero on $[\eta,1/2]$. Therefore $\sum_{j=1}^{n-1} C_j C_{n-j}=o(C_n)$.
+
+Choosing one component overcounts disconnected roots, so $U_n\leq C_n+\sum_{j=1}^{n-1} C_j U_{n-j}$. Choose $n_0$ so that the convolution is at most $C_n/2$ for $n\geq n_0$. Choose $K\geq2$ with $U_j\leq KC_j$ for $j<n_0$. Inductively, $U_n\leq C_n+KC_n/2\leq KC_n$. Applying this bound once more to the recurrence gives $C_n\leq U_n\leq C_n+o(C_n)$, as desired.
+
+\Needspace{23\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{3}
+\bibitem{bcc} P. J. Cameron, \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/pjcatbcc.html}{Counting classes of graphs}, BCC15.18(b), 1995.
+\bibitem{pittel} B. Pittel, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v7i1r5}{Where the typical set partitions meet and join}, Electron. J. Combin. \textbf{7} (2000), R5.
+\bibitem{cps} P. J. Cameron, T. Prellberg and D. Stark, \href{https://doi.org/10.37236/1111}{Asymptotics for incidence matrix classes}, Electron. J. Combin. \textbf{13} (2006), R85.
+\end{thebibliography}
+
+\end{document}

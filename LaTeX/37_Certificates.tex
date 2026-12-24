@@ -1,0 +1,195 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,booktabs,array,enumitem,lmodern}
+\setlist{topsep=4pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\definecolor{ink}{gray}{0.05}
+\definecolor{accent}{RGB}{24,83,100}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\begin{document}
+
+\paperheading{Equitable Labelings of Cycle Blocks\\and Alpha-Valuations of Bipartite Unions}{Equitable Labelings of Cycle Blocks and Alpha-Valuations of Bipartite Unions}
+
+\paperabstract{We prove that a triangular cactus has a $3$-equitable labeling if and only if it has an even number of triangles. For a chain of cycles of arbitrary lengths, the corresponding condition is that its size is not congruent to three modulo six. We use a common induction on rooted graphs with finite certificates for the two sufficiency proofs. We also prove that the one-point union of $n$ copies of $K_{2,k}$ at a vertex in the part of size two admits an $\alpha$-valuation if and only if $n\leq2k$, attaining Wallner's upper bound.}{equitable labeling, cactus, chain of cycles, alpha-valuation}
+
+\section{Equitable Labelings and Finite Certificates}
+A 3-equitable labeling assigns $0,1,2$ to vertices and gives each edge the absolute difference of its endpoint labels. The three vertex counts must differ pairwise by at most one, as must the three edge counts. In every cycle the number of edges labeled 1 is even, since these are precisely the parity changes. Consequently an edge-disjoint union of cycles with $q\equiv3\pmod6$ edges cannot be 3-equitable. Each edge class would have odd size $q/3$.
+
+For counts $n_0,n_1,n_2$ of total $N$, put $x=3n_0-N$ and $y=3n_1-N$. The third offset is $3n_2-N=-x-y$. Thus the counts are balanced if and only if the largest and smallest of $x,y,-x-y$ differ by at most three. The offsets add over disjoint sets.
+
+In both proofs a state records the offsets and, when necessary, an additional integer. For a rooted graph, a \emph{profile} is a triple $(P_0,P_1,P_2)$ of finite sets of states. We say that the graph realizes the profile if, for each $i$, it admits a labeling with root label $i$ for every state in $P_i$. We do not require that the sets contain all attainable states.
+
+\begin{lemma}\label{closure}
+Suppose that a family of rooted graphs is generated from initial graphs by specified operations. Group the graphs into classes so that each operation determines the output class from the input classes. For each class store a collection of profiles. Suppose each initial graph realizes a stored profile of its class. If every allowed operation on stored profiles produces a triple containing a stored profile of the output class coordinatewise, then every graph in the family realizes a stored profile of its class.
+\end{lemma}
+\begin{proof}
+Induct on the number of operations. In the last operation choose a realized profile for each input graph. Every output state obtained by combining states of these profiles is attained by combining the corresponding labelings. Hence every state of the contained profile is attained at the required root label.
+\end{proof}
+
+The two tables and the corresponding programs \texttt{check.mjs} verify the hypotheses of \textbf{Lemma~\ref{closure}} and are part of the proofs.
+
+\subsection{Triangular cacti}
+\begin{theorem}
+A connected graph all of whose blocks are triangles is 3-equitable if and only if its number $t$ of triangles is even. In the affirmative case any one prescribed vertex may receive 0 or, by reflection, 2.
+\end{theorem}
+\begin{proof}
+This answers the conjecture attributed to Cahit in \cite{gallian}. Necessity follows from $q=3t$. Root the graph at the prescribed vertex. For sufficiency use just two distinct labels on each triangle. Call a triangle of label range one a $B$-triangle, and one of range two a $C$-triangle. Their edge-count vectors are $(1,2,0)$ and $(1,0,2)$, respectively. Store $(x,y,e)$, where the offsets count only the $2t$ nonroot vertices and $e=\#C-\#B$. The edges balance precisely when $e=0$. Keep
+\[
+ \max(|x|,|y|,|x+y|)\le4,\qquad |e|\le2.
+\]
+The single vertex realizes the zero state at every label. Two rooted graphs can be joined at the root by adding their states at the same root label. Alternatively, use disjoint rooted graphs with root labels $a,b$, add a new root of label $r$ and make the three roots a triangle. Require $|\{a,b,r\}|=2$. Add the two states and then add
+\[
+ \big(3([a=0]+[b=0])-2,\ 3([a=1]+[b=1])-2,\ \epsilon\big),
+\]
+where brackets are indicators and $\epsilon$ is $-1$ for $B$ and $1$ for $C$. The old roots now count as vertices. The block-cut tree shows these two operations suffice. For each triangle incident with the root build the two branches at its other vertices, then merge all the resulting triangles at the prescribed root.
+
+The file \texttt{profiles.json} in \texttt{cahit1990\_triangles} contains, by residue of $t$ modulo six, $2,2,3,1,2,3$ profiles. The checker verifies the single-vertex inclusion. For each ordered pair of profiles and both operations it forms every allowed sum, discards out-of-range states and checks containment of some stored profile at the new residue. The new triangle counts are $t_1+t_2$ and $t_1+t_2+1$, respectively. All $2\cdot13^2=338$ tests pass. By \textbf{Lemma~\ref{closure}} every rooted cactus realizes a listed profile. In every even residue each listed profile contains at root label zero a state with $e=0$ and spread at most three among $x+3,y,-x-y$. Adding the root subtracts a further one from all three offsets, leaving the spread unchanged. This proves sufficiency.
+\end{proof}
+
+\subsection{Chains of arbitrary cycles}
+\begin{theorem}
+Let a nonempty chain of cycles be formed by identifying a single vertex of each successive pair, with distinct attachment vertices on every internal cycle and no further identifications. It has a 3-equitable labeling if and only if $q\not\equiv3\pmod6$, where $q$ is its total edge count.
+\end{theorem}
+For $n$ copies of $C_t$ the criterion is $nt\not\equiv3\pmod6$. The odd-$t$ clause printed in the final conjecture of Bapat and Limaye \cite{bl} needs a correction when $3\mid t$. For example, five triangles in a chain have 15 edges and fail the parity test although $5\not\equiv3\pmod6$. For odd $t$ divisible by three the required condition is precisely that $n$ be even.
+
+\begin{proof}
+Only sufficiency remains. Specify an input and output vertex on each cycle, choosing auxiliary vertices on the end cycles as necessary. Let $a,b$ denote the two positive path lengths between them. An edge with prescribed endpoint labels can be replaced by a seven-edge path with two new vertices of each label and a net gain of two edges of each label. The entry in row $i$ and column $j$ below lists the six internal labels in order for an edge with endpoint labels $i,j$.
+\[
+ \begin{array}{c|ccc}
+ &0&1&2\\\hline
+ 0&211200&211200&211200\\
+ 1&202110&110220&211200\\
+ 2&112020&202110&211200
+ \end{array}
+\]
+Thus either arc can be lengthened by six any number of times. Reduce its length to the representative in $1,\ldots,6$ modulo six. If both lengths reduce to one, retain seven on one arc to avoid a two-edge cycle. Up to reversal this leaves the twenty pairs $1\le a\le b\le6$, $a+b\ge3$, and $(1,7)$.
+
+Use the output vertex as current root, now counting every vertex. The state is $(x,y,u,v)$ with two vertex offsets and two edge offsets. Keep all six offsets in $[-4,4]$, and index the profiles by vertex count modulo three and edge count modulo six. At the initial single vertex of label $i$ the state is
+\[
+ (3[i=0]-1,\ 3[i=1]-1,\ 0,\ 0).
+\]
+For a cycle of length $m=a+b$ enumerate words $w_0,\ldots,w_{m-1}$ over the three labels. Its local offsets count vertices $1,\ldots,m-1$ and all $m$ cyclic differences. Group by $(w_0,w_a)$. Given a state in class $w_0$, add the local offsets and place the result in class $w_a$ if within range. Local offsets outside $[-8,8]$ can never give a retained sum. The residue pair increases by $(m-1,m)$.
+
+In \texttt{bapat2004\_cyclic\_snakes} the table has 35 profiles. The checker tests the initial inclusion, enumerates $\sum_{(a,b)}3^{a+b}=901719$ words and verifies all $35\cdot21=735$ containments at the new residues. Every listed profile with edge residue different from three contains a state in some root class in which both offset triples have spread at most three. Thus \textbf{Lemma~\ref{closure}} gives both balance conditions for the reduced chain. Restoring the suppressed six-edge increments preserves both residues and balance.
+\end{proof}
+
+\section{A Sharp Bound for One-point Unions}
+Let $G_{n,k}$ consist of $n$ copies of $K_{2,k}$ sharing only a vertex $c$ on the shore of size two. Write $d_i$ for the other vertex on this shore in copy $i$. An $\alpha$-valuation is an injection into $[0,q]\cap\mathbb Z$, $q=2kn$, separating the shores by a threshold and realizing each difference $1,\ldots,q$ once.
+
+\begin{theorem}
+For $n,k\ge1$, the graph $G_{n,k}$ admits an $\alpha$-valuation if and only if $n\le2k$. Thus equality is attained for every $k$ in Question 3 of Wallner \cite{wallner}.
+\end{theorem}
+\begin{proof}
+We recall the upper bound from \cite{wallner}. Reflect all labels if necessary so that $c,d_i$ form the low shore. Let $h$ label $c$ and let $t$ be the maximum low label. If $t-h\ge k+1$, the vertex labeled $t$ is some $d_i$. For $\delta=1,\ldots,k+1$ in turn, a difference $\delta$ with lower end $t-a<t$ has upper end $t+\delta-a$ strictly between $t$ and $t+\delta$. By induction that high vertex already neighbors the vertex labeled $t$. Its only other neighbor is $c$, impossible since $a\le\delta-1\le k$ gives $t-a>h$. Hence all $k+1$ differences require the vertex labeled $t$, exceeding its degree. This proves $t-h\le k$. Replacing low labels $z$ by $t-z$ and high labels by $q+t+1-z$ reverses the difference interval and gives $h\le k$. Consequently $n\le t\le2k$.
+
+We need a pairing of $[1,4l]$ with each distance in $[D,D+l-1]$ used twice, for $D=1,2$. Length zero means the empty pairing. For $D=1$ use two-fold Skolem sequences \cite{adh}. For $D=2$ and $l\ge3$, Simpson's theorem \cite{simpson} gives an ordinary Langford pairing for $l\equiv0,3\pmod4$ and a hooked one otherwise. Duplicate the ordinary pairing on consecutive intervals. The hooked pairing uses $[1,2l-1]\cup\{2l+1\}$, so reflect it by $z\mapsto4l+1-z$ to fill the complement. For $l=1$ use $(1,3),(2,4)$, and for $l=2$ use $(1,3),(6,8),(2,5),(4,7)$.
+
+If $n=1$, take low labels $0,1$ and high labels $2,4,\ldots,2k$. Otherwise write $n=2s$ or $2s-1$, so $s\le k$. Use the low labels $0,\ldots,2s$, omitting $s-1$ when $n$ is odd. Label $c$ by $s$. We shall partition the desired differences $[1,q]$ into pairs so that each low vertex other than $c$ receives exactly $k$ pairs. For a pair $z,z+d$ choose one entry $x$ and give a high vertex label $s+x$. Its second neighbor must have label $s-d$ if $x=z$, and $s+d$ if $x=z+d$. In either case its two incident differences are exactly the given pair.
+
+On $[1,2s]$ use $(i,i+s)$ for $1\le i\le s$ and choose the larger entries. On $[q-2s+1,q]$ translate these pairs and choose the smaller entries. This gives $s$ pairs each to labels $2s$ and 0. All chosen entries lie in $[s+1,q-s]$ since $q\ge4s$.
+
+Fill the middle interval with successive translated pairing blocks as follows. For each repeated distance choose the smaller entry of one pair and the larger of the other.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+$n$ & $k-s$ blocks & $s$ blocks & Extra pairs\\
+\midrule
+$2s$ & distances $1,\ldots,s$ & distances $1,\ldots,s-1$ & none\\
+$2s-1$ & distances $2,\ldots,s$ & distances $2,\ldots,s-1$ & $k$ adjacent pairs\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the odd row choose the larger entry in each extra pair, assigning them all to $s+1$. The lengths used in the two rows are respectively
+\[
+ 4s(k-s)+4s(s-1),\qquad 4(s-1)(k-s)+4s(s-2)+2k,
+\]
+both equal to $q-4s$ in their cases. Each retained low label other than $s$ receives exactly $k$ pairs. Indeed distance $s$ receives $k-s$ per sign here and $s$ per sign at the ends. Smaller distances present in both blocks receive $k$ per sign. For odd $n$ the missing sign at distance one corresponds to the omitted label. All chosen entries are distinct and yield high labels in $[2s+1,q]$. The threshold $2s$ separates the shores, completing the construction.
+\end{proof}
+
+The two profile tables are in \texttt{cahit1990\_triangles} and \texttt{bapat2004\_cyclic\_snakes}, respectively. The separate program \texttt{check.py} in \texttt{wallner2026} verifies the pairing construction on the $342$ pairs with $1\leq k\leq18$ and $1\leq n\leq2k$.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{gallian} J. A. Gallian, \href{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf}{A dynamic survey of graph labeling}, version 29 (2026), p. 119, reporting I. Cahit, Utilitas Math. \textbf{37} (1990), 189--198.
+\bibitem{bl} M. Bapat and N. B. Limaye, \href{https://combinatorialpress.com/article/jcmcc/Volume\%20048/vol-048-paper\%2013.pdf}{Some families of 3-equitable graphs}, JCMCC \textbf{48} (2004), p. 196.
+\bibitem{wallner} J. Wallner, \href{https://doi.org/10.66977/xsci.2611.0067}{The one-point union of copies of $C_4$ and a conjecture on alpha-valuations}, XSci preprint (2026), Theorem 2 and Question 3.
+\bibitem{adh} Alkasasbeh, Dyer and Howell, \href{https://doi.org/10.61091/ars159-11}{Graceful labellings of variable windmills using Skolem-type sequences}, Ars Combin. \textbf{159} (2024), 109--131.
+\bibitem{simpson} J. E. Simpson, \href{https://doi.org/10.1016/0012-365X(83)90008-0}{Langford sequences, perfect and hooked}, Discrete Math. \textbf{44} (1983), 97--104.
+\end{thebibliography}
+
+\end{document}
